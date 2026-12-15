@@ -1,0 +1,31 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# testing
+/coverage
+
+# env (jangan commit kunci)
+.env
+.env*.local
+
+# vercel
+.vercel
+
+# supabase cli
+supabase/.temp
+supabase/.branches
+
+# misc
+.DS_Store
+Thumbs.db
+*.pem
+npm-debug.log*

@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Transaksi — Dompet Keluarga</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0F9D8A',
+        'brand-teal-soft': '#E6F7F5',
+        'income': '#15803D',
+        'income-container': '#DCFCE7',
+        'on-income-container': '#14532D',
+        'expense': '#DC2626',
+        'expense-container': '#FEE2E2',
+        'on-expense-container': '#7F1D1D',
+        'transfer': '#2563EB',
+        'transfer-container': '#DBEAFE',
+        'on-transfer-container': '#1E3A8A',
+        'warning': '#C2410C',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'cat-food-bg': '#FEF3C7',
+        'cat-food-fg': '#B45309',
+        'cat-transport-bg': '#E0F2FE',
+        'cat-transport-fg': '#0369A1',
+        'cat-bills-bg': '#FCE7F3',
+        'cat-bills-fg': '#BE185D',
+        'cat-edu-bg': '#EDE9FE',
+        'cat-edu-fg': '#6D28D9',
+        'cat-health-bg': '#DCFCE7',
+        'cat-health-fg': '#15803D',
+        'cat-shopping-bg': '#FFEDD5',
+        'cat-shopping-fg': '#C2410C',
+        'light-primary': '#00685B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6F5EF',
+        'light-on-primary-container': '#003730',
+        'light-secondary': '#3E665D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BDE9DE',
+        'light-on-secondary-container': '#1B3D36',
+        'light-tertiary': '#95442C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBD1',
+        'light-on-tertiary-container': '#5C1906',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5FBF8',
+        'light-on-background': '#171D1B',
+        'light-surface': '#F5FBF8',
+        'light-surface-dim': '#D6DBD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF5F2',
+        'light-surface-container': '#EAEFEC',
+        'light-surface-container-high': '#E4E9E6',
+        'light-surface-container-highest': '#DEE4E1',
+        'light-on-surface': '#171D1B',
+        'light-surface-variant': '#D8E5E1',
+        'light-on-surface-variant': '#4A5653',
+        'light-outline': '#6D7A76',
+        'light-outline-variant': '#DCE4E1',
+        'light-inverse-surface': '#2C3230',
+        'light-inverse-on-surface': '#ECF2EF',
+        'light-inverse-primary': '#65DAC4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-inverse-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-inverse-surface flex flex-col justify-end relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Dimmed Backdrop Header Hint -->
+    <div class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between text-light-inverse-on-surface opacity-70">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-title text-label-md" data-design-text-token="label-md">B</span>
+        <span class="font-title text-title-sm" data-design-text-token="title-sm">Halo, Budi</span>
+      </div>
+      <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">Rp148.750.000</span>
+    </div>
+
+    <!-- Bottom Sheet -->
+    <main class="bg-light-surface-container-lowest rounded-t-xl px-page-margin pt-gutter-md pb-gutter-xl shadow-[0_-8px_32px_rgba(0,0,0,0.18)] flex flex-col gap-gutter-md">
+      <!-- Drag Handle + Title -->
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <span class="w-10 h-1 rounded-full bg-light-outline-variant"></span>
+        <div class="w-full flex items-center justify-between">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Tambah Transaksi</h1>
+          <a href="../beranda/Beranda.html" aria-label="Tutup" class="w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Segmented Tabs: Pengeluaran / Pemasukan / Transfer -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Jenis Transaksi" class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-md bg-light-surface-container-low">
+          <button role="tab" type="button" data-type="expense" aria-selected="true" class="type-tab py-gutter-sm px-gutter-sm rounded-sm bg-light-surface-container-lowest text-expense shadow-sm transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Pengeluaran</span>
+          </button>
+          <button role="tab" type="button" data-type="income" aria-selected="false" class="type-tab py-gutter-sm px-gutter-sm rounded-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Pemasukan</span>
+          </button>
+          <button role="tab" type="button" data-type="transfer" aria-selected="false" class="type-tab py-gutter-sm px-gutter-sm rounded-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Transfer</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Input Field -->
+      <div class="relative">
+        <span class="material-symbols-outlined text-title-md text-brand-teal absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">bolt</span>
+        <input id="quick-input" type="text" value="Ketik cepat: bensin 50rb" aria-label="Ketik cepat transaksi" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded-md bg-brand-teal-soft border border-light-outline-variant font-body text-body-md text-light-on-primary-container focus:outline-none focus:ring-2 focus:ring-brand-teal">
+      </div>
+
+      <!-- Large Amount Display -->
+      <div class="bg-light-surface-container-low rounded-lg p-gutter-md flex items-center justify-between">
+        <div>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Nominal</span>
+          <p id="amount-display" class="font-display text-display-lg-mobile text-expense tabular-nums" data-design-text-token="display-lg-mobile">Rp50.000</p>
+        </div>
+        <button id="clear-amount" type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Reset</button>
+      </div>
+
+      <!-- Category Grid with Icons -->
+      <section aria-label="Pilih Kategori">
+        <p class="font-label text-label-md text-light-on-surface-variant mb-gutter-sm" data-design-text-token="label-md">Kategori</p>
+        <div class="grid grid-cols-4 gap-gutter-sm">
+          <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-light-surface-container-low border border-transparent">
+            <span class="w-9 h-9 rounded-md bg-cat-food-bg text-cat-food-fg flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Makan</span>
+          </button>
+
+          <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-light-primary-container border border-brand-teal">
+            <span class="w-9 h-9 rounded-md bg-cat-transport-bg text-cat-transport-fg flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_gas_station</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">Transport</span>
+          </button>
+
+          <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-light-surface-container-low border border-transparent">
+            <span class="w-9 h-9 rounded-md bg-cat-shopping-bg text-cat-shopping-fg flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Belanja</span>
+          </button>
+
+          <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-light-surface-container-low border border-transparent">
+            <span class="w-9 h-9 rounded-md bg-cat-bills-bg text-cat-bills-fg flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Tagihan</span>
+          </button>
+
+          <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-light-surface-container-low border border-transparent">
+            <span class="w-9 h-9 rounded-md bg-cat-edu-bg text-cat-edu-fg flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Edukasi</span>
+          </button>
+
+          <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-light-surface-container-low border border-transparent">
+            <span class="w-9 h-9 rounded-md bg-cat-health-bg text-cat-health-fg flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">medical_services</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Sehat</span>
+          </button>
+
+          <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-light-surface-container-low border border-transparent">
+            <span class="w-9 h-9 rounded-md bg-transfer-container text-transfer flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">movie</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Hiburan</span>
+          </button>
+
+          <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-light-surface-container-low border border-transparent">
+            <span class="w-9 h-9 rounded-md bg-light-surface-container text-light-on-surface-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Lainnya</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Wallet, Date, Member, Note & Receipt Photo -->
+      <section class="grid grid-cols-3 gap-gutter-sm">
+        <button type="button" class="flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant">
+          <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">account_balance_wallet</span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">GoPay</span>
+        </button>
+        <button type="button" class="flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant">
+          <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">calendar_today</span>
+          <span class="font-label text-label-sm text-light-on-surface tabular-nums" data-design-text-token="label-sm">14 Des</span>
+        </button>
+        <button type="button" class="flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant">
+          <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Budi</span>
+        </button>
+      </section>
+
+      <div class="grid grid-cols-3 gap-gutter-sm items-center">
+        <input type="text" placeholder="Catatan..." value="Isi Pertamax motor" aria-label="Catatan transaksi" class="col-span-2 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-brand-teal">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">photo_camera</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Struk</span>
+        </button>
+      </div>
+
+      <!-- Number Keypad -->
+      <div class="grid grid-cols-3 gap-gutter-xs">
+        <button type="button" data-key="1" class="keypad-btn py-gutter-sm rounded-md bg-light-surface-container-low font-title text-title-md text-light-on-surface hover:bg-light-surface-container">1</button>
+        <button type="button" data-key="2" class="keypad-btn py-gutter-sm rounded-md bg-light-surface-container-low font-title text-title-md text-light-on-surface hover:bg-light-surface-container">2</button>
+        <button type="button" data-key="3" class="keypad-btn py-gutter-sm rounded-md bg-light-surface-container-low font-title text-title-md text-light-on-surface hover:bg-light-surface-container">3</button>
+        <button type="button" data-key="4" class="keypad-btn py-gutter-sm rounded-md bg-light-surface-container-low font-title text-title-md text-light-on-surface hover:bg-light-surface-container">4</button>
+        <button type="button" data-key="5" class="keypad-btn py-gutter-sm rounded-md bg-light-surface-container-low font-title text-title-md text-light-on-surface hover:bg-light-surface-container">5</button>
+        <button type="button" data-key="6" class="keypad-btn py-gutter-sm rounded-md bg-light-surface-container-low font-title text-title-md text-light-on-surface hover:bg-light-surface-container">6</button>
+        <button type="button" data-key="7" class="keypad-btn py-gutter-sm rounded-md bg-light-surface-container-low font-title text-title-md text-light-on-surface hover:bg-light-surface-container">7</button>
+        <button type="button" data-key="8" class="keypad-btn py-gutter-sm rounded-md bg-light-surface-container-low font-title text-title-md text-light-on-surface hover:bg-light-surface-container">8</button>
+        <button type="button" data-key="9" class="keypad-btn py-gutter-sm rounded-md bg-light-surface-container-low font-title text-title-md text-light-on-surface hover:bg-light-surface-container">9</button>
+        <button type="button" data-key="000" class="keypad-btn py-gutter-sm rounded-md bg-light-surface-container-low font-title text-title-md text-light-on-surface hover:bg-light-surface-container">000</button>
+        <button type="button" data-key="0" class="keypad-btn py-gutter-sm rounded-md bg-light-surface-container-low font-title text-title-md text-light-on-surface hover:bg-light-surface-container">0</button>
+        <button type="button" id="backspace-btn" aria-label="Hapus digit" class="py-gutter-sm rounded-md bg-light-surface-container-low font-title text-title-md text-light-on-surface hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">backspace</span>
+        </button>
+      </div>
+
+      <!-- Primary Submit -->
+      <a href="../transaksi/Transaksi.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary shadow-sm hover:opacity-90 transition-colors duration-state-change ease-state-change">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Simpan Transaksi</span>
+      </a>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let raw = '50000';
+      const display = document.getElementById('amount-display');
+      const formatRp = (val) => {
+        const num = parseInt(val || '0', 10);
+        return 'Rp' + num.toLocaleString('id-ID');
+      };
+
+      document.querySelectorAll('.keypad-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-key');
+          raw = raw === '0' ? k : raw + k;
+          if (raw.length > 10) raw = raw.slice(0, 10);
+          display.textContent = formatRp(raw);
+        });
+      });
+
+      document.getElementById('backspace-btn').addEventListener('click', () => {
+        raw = raw.length > 1 ? raw.slice(0, -1) : '0';
+        display.textContent = formatRp(raw);
+      });
+
+      document.getElementById('clear-amount').addEventListener('click', () => {
+        raw = '0';
+        display.textContent = formatRp(raw);
+      });
+
+      const colorMap = { expense: 'text-expense', income: 'text-income', transfer: 'text-transfer' };
+      document.querySelectorAll('.type-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.type-tab').forEach(t => {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'type-tab py-gutter-sm px-gutter-sm rounded-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change';
+          });
+          const type = tab.getAttribute('data-type');
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'type-tab py-gutter-sm px-gutter-sm rounded-sm bg-light-surface-container-lowest shadow-sm transition-colors duration-state-change ease-state-change ' + colorMap[type];
+          display.className = 'font-display text-display-lg-mobile tabular-nums ' + colorMap[type];
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

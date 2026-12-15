@@ -1,0 +1,402 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investasi — Dompet Keluarga</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0F9D8A',
+        'brand-teal-soft': '#E6F7F5',
+        'income': '#15803D',
+        'income-container': '#DCFCE7',
+        'on-income-container': '#14532D',
+        'expense': '#DC2626',
+        'expense-container': '#FEE2E2',
+        'on-expense-container': '#7F1D1D',
+        'transfer': '#2563EB',
+        'transfer-container': '#DBEAFE',
+        'on-transfer-container': '#1E3A8A',
+        'warning': '#C2410C',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'cat-food-bg': '#FEF3C7',
+        'cat-food-fg': '#B45309',
+        'cat-transport-bg': '#E0F2FE',
+        'cat-transport-fg': '#0369A1',
+        'cat-bills-bg': '#FCE7F3',
+        'cat-bills-fg': '#BE185D',
+        'cat-edu-bg': '#EDE9FE',
+        'cat-edu-fg': '#6D28D9',
+        'cat-health-bg': '#DCFCE7',
+        'cat-health-fg': '#15803D',
+        'cat-shopping-bg': '#FFEDD5',
+        'cat-shopping-fg': '#C2410C',
+        'light-primary': '#00685B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6F5EF',
+        'light-on-primary-container': '#003730',
+        'light-secondary': '#3E665D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BDE9DE',
+        'light-on-secondary-container': '#1B3D36',
+        'light-tertiary': '#95442C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBD1',
+        'light-on-tertiary-container': '#5C1906',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5FBF8',
+        'light-on-background': '#171D1B',
+        'light-surface': '#F5FBF8',
+        'light-surface-dim': '#D6DBD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF5F2',
+        'light-surface-container': '#EAEFEC',
+        'light-surface-container-high': '#E4E9E6',
+        'light-surface-container-highest': '#DEE4E1',
+        'light-on-surface': '#171D1B',
+        'light-surface-variant': '#D8E5E1',
+        'light-on-surface-variant': '#4A5653',
+        'light-outline': '#6D7A76',
+        'light-outline-variant': '#DCE4E1',
+        'light-inverse-surface': '#2C3230',
+        'light-inverse-on-surface': '#ECF2EF',
+        'light-inverse-primary': '#65DAC4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Responsive Left Sidebar -->
+    <aside class="hidden md:flex md:w-20 lg:w-64 shrink-0 flex-col bg-light-surface-container-lowest border-r border-light-outline-variant min-h-[1024px] sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-gutter-lg py-gutter-xl flex items-center gap-gutter-md justify-center lg:justify-start">
+        <span class="w-10 h-10 rounded-md bg-brand-teal text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance_wallet</span>
+        </span>
+        <div class="hidden lg:block">
+          <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Dompet Keluarga</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Keluarga Santoso</p>
+        </div>
+      </div>
+
+      <nav aria-label="Menu Utama" class="flex-1 px-gutter-md pb-gutter-xl flex flex-col gap-gutter-xs">
+        <a href="../beranda-desktop/BerandaDesktop.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface justify-center lg:justify-start">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+          <span class="hidden lg:inline font-label text-label-lg" data-design-text-token="label-lg">Beranda</span>
+        </a>
+        <a href="../transaksi-desktop/TransaksiDesktop.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface justify-center lg:justify-start">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+          <span class="hidden lg:inline font-label text-label-lg" data-design-text-token="label-lg">Transaksi</span>
+        </a>
+        <a href="../anggaran-desktop/AnggaranDesktop.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface justify-center lg:justify-start">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">pie_chart</span>
+          <span class="hidden lg:inline font-label text-label-lg" data-design-text-token="label-lg">Anggaran</span>
+        </a>
+        <a href="../investasi-desktop/InvestasiDesktop.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-light-primary-container text-light-on-primary-container justify-center lg:justify-start">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">trending_up</span>
+          <span class="hidden lg:inline font-label text-label-lg" data-design-text-token="label-lg">Investasi</span>
+        </a>
+        <a href="../target-tabungan/TargetTabungan.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface justify-center lg:justify-start">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">savings</span>
+          <span class="hidden lg:inline font-label text-label-lg" data-design-text-token="label-lg">Target Tabungan</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface justify-center lg:justify-start">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">swap_horizontal_circle</span>
+          <span class="hidden lg:inline font-label text-label-lg" data-design-text-token="label-lg">Utang &amp; Piutang</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface justify-center lg:justify-start">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volunteer_activism</span>
+          <span class="hidden lg:inline font-label text-label-lg" data-design-text-token="label-lg">Zakat &amp; Sedekah</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface justify-center lg:justify-start">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+          <span class="hidden lg:inline font-label text-label-lg" data-design-text-token="label-lg">Laporan</span>
+        </a>
+        <a href="#" class="mt-auto flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface justify-center lg:justify-start">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+          <span class="hidden lg:inline font-label text-label-lg" data-design-text-token="label-lg">Pengaturan</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 pb-24 md:pb-gutter-xl">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg lg:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md flex-1 min-w-[200px] max-w-md">
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input type="search" placeholder="Cari produk investasi..." aria-label="Cari investasi" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-brand-teal">
+          </div>
+          <button type="button" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">calendar_month</span>
+            <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">Desember 2026</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" aria-label="Sembunyikan saldo" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+          </button>
+          <button type="button" aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-expense"></span>
+          </button>
+          <div class="hidden sm:flex -space-x-2" aria-label="Anggota keluarga">
+            <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary border-2 border-light-surface-container-lowest flex items-center justify-center font-title text-label-md" data-design-text-token="label-md">B</div>
+            <div class="w-9 h-9 rounded-full bg-cat-bills-bg text-cat-bills-fg border-2 border-light-surface-container-lowest flex items-center justify-center font-title text-label-md" data-design-text-token="label-md">S</div>
+            <div class="w-9 h-9 rounded-full bg-cat-transport-bg text-cat-transport-fg border-2 border-light-surface-container-lowest flex items-center justify-center font-title text-label-md" data-design-text-token="label-md">R</div>
+          </div>
+          <a href="../tambah-transaksi-desktop/TambahTransaksiDesktop.html" class="inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-lg rounded-md bg-light-primary text-light-on-primary shadow-sm hover:opacity-90 shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah Transaksi</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="px-gutter-lg lg:px-gutter-xl pt-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Portofolio Investasi</h1>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg" data-design-text-token="label-lg">Beli</button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg" data-design-text-token="label-lg">Jual</button>
+          </div>
+        </div>
+
+        <!-- Portfolio Summary Cards -->
+        <section aria-label="Ringkasan Portofolio" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(23,29,27,0.05)] border border-light-outline-variant">
+            <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Nilai Portofolio</p>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-gutter-xs" data-design-text-token="headline-lg">Rp62.400.000</p>
+          </article>
+
+          <article class="h-full bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(23,29,27,0.05)] border border-light-outline-variant">
+            <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Keuntungan</p>
+            <div class="flex items-center gap-gutter-sm mt-gutter-xs">
+              <p class="font-headline text-headline-lg text-income tabular-nums" data-design-text-token="headline-lg">+Rp5.840.000</p>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-income-container text-on-income-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+10,3%</span>
+            </div>
+          </article>
+
+          <article class="h-full bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(23,29,27,0.05)] border border-light-outline-variant">
+            <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Modal Pokok</p>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-gutter-xs" data-design-text-token="headline-lg">Rp56.560.000</p>
+          </article>
+        </section>
+
+        <!-- Middle Row: Value History Chart + Allocation Donut -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="lg:col-span-2 bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(23,29,27,0.05)] border border-light-outline-variant flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-gutter-md">
+              <div>
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Riwayat Nilai Portofolio</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pertumbuhan 6 bulan terakhir</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-income-container text-on-income-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+10,3% YTD</span>
+            </div>
+
+            <div class="w-full h-44">
+              <svg viewBox="0 0 600 160" class="w-full h-full overflow-visible" role="img" aria-label="Grafik riwayat nilai portofolio">
+                <defs>
+                  <linearGradient id="portGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0F9D8A" stop-opacity="0.22"></stop>
+                    <stop offset="100%" stop-color="#0F9D8A" stop-opacity="0.0"></stop>
+                  </linearGradient>
+                </defs>
+                <path d="M0,130 C90,122 150,104 230,94 C310,84 390,72 470,50 C530,36 565,30 600,20 L600,160 L0,160 Z" fill="url(#portGrad)"></path>
+                <path d="M0,130 C90,122 150,104 230,94 C310,84 390,72 470,50 C530,36 565,30 600,20" fill="none" stroke="#0F9D8A" stroke-width="3" stroke-linecap="round"></path>
+                <circle cx="600" cy="20" r="5" fill="#0F9D8A" stroke="#FFFFFF" stroke-width="2"></circle>
+              </svg>
+            </div>
+            <div class="flex items-center justify-between text-light-on-surface-variant mt-gutter-sm">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Jul</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Agu</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Sep</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Okt</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Nov</span>
+              <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Des</span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(23,29,27,0.05)] border border-light-outline-variant flex flex-col justify-between gap-gutter-md">
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Alokasi Aset</h2>
+            <div class="flex items-center justify-center">
+              <div class="relative w-32 h-32 flex items-center justify-center">
+                <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90" role="img" aria-label="Donut chart alokasi aset">
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#EAEFEC" stroke-width="14"></circle>
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#0F9D8A" stroke-width="14" stroke-dasharray="107 239" stroke-dashoffset="0"></circle>
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#2563EB" stroke-width="14" stroke-dasharray="67 239" stroke-dashoffset="-107"></circle>
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#B45309" stroke-width="14" stroke-dasharray="41 239" stroke-dashoffset="-174"></circle>
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#6D28D9" stroke-width="14" stroke-dasharray="24 239" stroke-dashoffset="-215"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">4 Aset</span>
+                  <span class="font-title text-title-sm text-light-on-surface tabular-nums" data-design-text-token="title-sm">100%</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between"><span class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm"><span class="w-2.5 h-2.5 rounded-full bg-brand-teal"></span>Reksa Dana</span><span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">45%</span></div>
+              <div class="flex items-center justify-between"><span class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm"><span class="w-2.5 h-2.5 rounded-full bg-transfer"></span>Saham</span><span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">28%</span></div>
+              <div class="flex items-center justify-between"><span class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm"><span class="w-2.5 h-2.5 rounded-full bg-cat-food-fg"></span>Emas</span><span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">17%</span></div>
+              <div class="flex items-center justify-between"><span class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm"><span class="w-2.5 h-2.5 rounded-full bg-cat-edu-fg"></span>Deposito</span><span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">10%</span></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Holdings Table -->
+        <section aria-label="Daftar Kepemilikan Aset">
+          <article class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(23,29,27,0.05)] border border-light-outline-variant overflow-x-auto">
+            <h2 class="font-title text-title-lg text-light-on-surface mb-gutter-md" data-design-text-token="title-lg">Kepemilikan Aset</h2>
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant text-light-on-surface-variant">
+                  <th class="py-gutter-sm pr-gutter-md font-label text-label-sm" data-design-text-token="label-sm">Produk</th>
+                  <th class="py-gutter-sm pr-gutter-md font-label text-label-sm" data-design-text-token="label-sm">Jenis</th>
+                  <th class="py-gutter-sm pr-gutter-md font-label text-label-sm" data-design-text-token="label-sm">Unit / Lot</th>
+                  <th class="py-gutter-sm pr-gutter-md text-right font-label text-label-sm" data-design-text-token="label-sm">Nilai Saat Ini</th>
+                  <th class="py-gutter-sm text-right font-label text-label-sm" data-design-text-token="label-sm">Imbal Hasil</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="py-gutter-md pr-gutter-md font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Sucorinvest Equity Fund</td>
+                  <td class="py-gutter-md pr-gutter-md font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Reksa Dana Saham</td>
+                  <td class="py-gutter-md pr-gutter-md font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">11.420 Unit</td>
+                  <td class="py-gutter-md pr-gutter-md text-right font-title text-title-sm text-light-on-surface tabular-nums" data-design-text-token="title-sm">Rp28.100.000</td>
+                  <td class="py-gutter-md text-right"><span class="inline-block px-gutter-sm py-0.5 rounded-full bg-income-container text-on-income-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+14,2%</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-md pr-gutter-md font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">BBCA · Bank Central Asia</td>
+                  <td class="py-gutter-md pr-gutter-md font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Saham</td>
+                  <td class="py-gutter-md pr-gutter-md font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">12 Lot</td>
+                  <td class="py-gutter-md pr-gutter-md text-right font-title text-title-sm text-light-on-surface tabular-nums" data-design-text-token="title-sm">Rp12.480.000</td>
+                  <td class="py-gutter-md text-right"><span class="inline-block px-gutter-sm py-0.5 rounded-full bg-income-container text-on-income-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+8,5%</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-md pr-gutter-md font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Emas Antam Digital</td>
+                  <td class="py-gutter-md pr-gutter-md font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Emas</td>
+                  <td class="py-gutter-md pr-gutter-md font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">7,2 gram</td>
+                  <td class="py-gutter-md pr-gutter-md text-right font-title text-title-sm text-light-on-surface tabular-nums" data-design-text-token="title-sm">Rp10.620.000</td>
+                  <td class="py-gutter-md text-right"><span class="inline-block px-gutter-sm py-0.5 rounded-full bg-income-container text-on-income-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+12,1%</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-md pr-gutter-md font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">TLKM · Telkom Indonesia</td>
+                  <td class="py-gutter-md pr-gutter-md font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Saham</td>
+                  <td class="py-gutter-md pr-gutter-md font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">18 Lot</td>
+                  <td class="py-gutter-md pr-gutter-md text-right font-title text-title-sm text-light-on-surface tabular-nums" data-design-text-token="title-sm">Rp5.000.000</td>
+                  <td class="py-gutter-md text-right"><span class="inline-block px-gutter-sm py-0.5 rounded-full bg-expense-container text-on-expense-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">-3,4%</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-md pr-gutter-md font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Deposito Berjangka BCA</td>
+                  <td class="py-gutter-md pr-gutter-md font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Deposito</td>
+                  <td class="py-gutter-md pr-gutter-md font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">6 Bulan</td>
+                  <td class="py-gutter-md pr-gutter-md text-right font-title text-title-sm text-light-on-surface tabular-nums" data-design-text-token="title-sm">Rp6.200.000</td>
+                  <td class="py-gutter-md text-right"><span class="inline-block px-gutter-sm py-0.5 rounded-full bg-income-container text-on-income-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+4,5%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav aria-label="Navigasi Mobile" class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm pt-gutter-sm pb-gutter-md">
+      <div class="grid grid-cols-5 items-end">
+        <a href="../beranda-desktop/BerandaDesktop.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Beranda</span>
+        </a>
+        <a href="../transaksi-desktop/TransaksiDesktop.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">receipt_long</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Transaksi</span>
+        </a>
+        <a href="../tambah-transaksi-desktop/TambahTransaksiDesktop.html" aria-label="Tambah Transaksi" class="flex flex-col items-center">
+          <span class="w-14 h-14 -mt-6 rounded-full bg-brand-teal text-light-on-primary shadow-[0_6px_16px_rgba(15,157,138,0.35)] flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">add</span>
+          </span>
+        </a>
+        <a href="../anggaran-desktop/AnggaranDesktop.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">pie_chart</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Anggaran</span>
+        </a>
+        <a href="../lainnya/Lainnya.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">grid_view</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Lainnya</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>
