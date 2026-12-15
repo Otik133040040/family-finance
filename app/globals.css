@@ -1,26 +1,288 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Mode gelap tidak ada di MVP (PRD §6); varian dibiarkan agar kelas dark: dari shadcn tetap valid. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system "Dompet Keluarga" (design/stitch/dompet_keluarga_design_system.md).
+ * Nama token SAMA dengan konfigurasi Tailwind di HTML Stitch, jadi kelas seperti
+ * bg-light-background, text-title-sm, rounded-md, shadow-card bisa disalin apa adanya.
+ * Jangan menulis hex di komponen; pakai token ini (AGENTS.md aturan 9).
+ */
+@theme {
+  /* ---- Warna merek & uang ---- */
+  --color-brand-teal: #0f9d8a;
+  --color-brand-teal-soft: #e6f7f5;
+  --color-income: #15803d;
+  --color-income-container: #dcfce7;
+  --color-on-income-container: #14532d;
+  --color-expense: #dc2626;
+  --color-expense-container: #fee2e2;
+  --color-on-expense-container: #7f1d1d;
+  --color-transfer: #2563eb;
+  --color-transfer-container: #dbeafe;
+  --color-on-transfer-container: #1e3a8a;
+  --color-warning: #c2410c;
+  --color-warning-container: #ffedd5;
+  --color-on-warning-container: #7c2d12;
+
+  /* ---- Warna kategori (categories.color) ---- */
+  --color-cat-food-bg: #fef3c7;
+  --color-cat-food-fg: #b45309;
+  --color-cat-transport-bg: #e0f2fe;
+  --color-cat-transport-fg: #0369a1;
+  --color-cat-bills-bg: #fce7f3;
+  --color-cat-bills-fg: #be185d;
+  --color-cat-edu-bg: #ede9fe;
+  --color-cat-edu-fg: #6d28d9;
+  --color-cat-health-bg: #dcfce7;
+  --color-cat-health-fg: #15803d;
+  --color-cat-shopping-bg: #ffedd5;
+  --color-cat-shopping-fg: #c2410c;
+
+  /* ---- Skema terang Material (awalan light- seperti di Stitch) ---- */
+  --color-light-primary: #00685b;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #d6f5ef;
+  --color-light-on-primary-container: #003730;
+  --color-light-secondary: #3e665d;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #bde9de;
+  --color-light-on-secondary-container: #1b3d36;
+  --color-light-tertiary: #95442c;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #ffdbd1;
+  --color-light-on-tertiary-container: #5c1906;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+  --color-light-background: #f5fbf8;
+  --color-light-on-background: #171d1b;
+  --color-light-surface: #f5fbf8;
+  --color-light-surface-dim: #d6dbd8;
+  --color-light-surface-bright: #ffffff;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #eff5f2;
+  --color-light-surface-container: #eaefec;
+  --color-light-surface-container-high: #e4e9e6;
+  --color-light-surface-container-highest: #dee4e1;
+  --color-light-on-surface: #171d1b;
+  --color-light-surface-variant: #d8e5e1;
+  --color-light-on-surface-variant: #4a5653;
+  --color-light-outline: #6d7a76;
+  --color-light-outline-variant: #dce4e1;
+  --color-light-inverse-surface: #2c3230;
+  --color-light-inverse-on-surface: #ecf2ef;
+  --color-light-inverse-primary: #65dac4;
+
+  /* ---- Tipografi (Inter, angka tabular-nums) ---- */
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 44px;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 30px;
+  --text-headline-lg--letter-spacing: -0.3px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 26px;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-headline-md--font-weight: 600;
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 24px;
+  --text-title-lg--letter-spacing: -0.1px;
+  --text-title-lg--font-weight: 600;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+  --text-title-sm: 14px;
+  --text-title-sm--line-height: 20px;
+  --text-title-sm--letter-spacing: 0px;
+  --text-title-sm--font-weight: 600;
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 22px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-body-sm--letter-spacing: 0.1px;
+  --text-body-sm--font-weight: 400;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.1px;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+
+  /* ---- Jarak ---- */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 20px;
+  --spacing-page-margin: 16px;
+
+  /* ---- Bayangan ---- */
+  --shadow-card: 0 2px 12px rgba(23, 29, 27, 0.05);
+  --shadow-fab: 0 6px 16px rgba(15, 157, 138, 0.35);
+  --shadow-sheet: 0 -8px 32px rgba(0, 0, 0, 0.18);
+  --shadow-dialog: 0 20px 50px rgba(0, 0, 0, 0.28);
+
+  /* ---- Gerak: 120ms tap/tab, 250ms sheet & progress ---- */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
 }
 
+@utility duration-state-change {
+  transition-duration: 120ms;
+}
+@utility duration-surface-enter {
+  transition-duration: 250ms;
+}
+@utility duration-surface-exit {
+  transition-duration: 150ms;
+}
+
+/* Nilai yang merujuk variabel runtime (font dari next/font, warna shadcn) harus inline. */
 @theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-display: var(--font-sans);
+  --font-headline: var(--font-sans);
+  --font-title: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-label: var(--font-sans);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radius Stitch: sm 8, DEFAULT/md 12, lg 16 (kartu), xl 24 (bottom sheet), full. */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --radius-3xl: 32px;
+  --radius-4xl: 40px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Variabel shadcn dipetakan ke warna Stitch. */
+:root {
+  --radius: 12px;
+  --background: var(--color-light-background);
+  --foreground: var(--color-light-on-surface);
+  --card: var(--color-light-surface-container-lowest);
+  --card-foreground: var(--color-light-on-surface);
+  --popover: var(--color-light-surface-container-lowest);
+  --popover-foreground: var(--color-light-on-surface);
+  --primary: var(--color-light-primary);
+  --primary-foreground: var(--color-light-on-primary);
+  --secondary: var(--color-light-primary-container);
+  --secondary-foreground: var(--color-light-on-primary-container);
+  --muted: var(--color-light-surface-container-low);
+  --muted-foreground: var(--color-light-on-surface-variant);
+  --accent: var(--color-brand-teal-soft);
+  --accent-foreground: var(--color-light-on-primary-container);
+  --destructive: var(--color-light-error);
+  --border: var(--color-light-outline-variant);
+  --input: var(--color-light-outline-variant);
+  --ring: var(--color-brand-teal);
+  --chart-1: var(--color-brand-teal);
+  --chart-2: var(--color-transfer);
+  --chart-3: var(--color-warning);
+  --chart-4: var(--color-cat-edu-fg);
+  --chart-5: var(--color-cat-bills-fg);
+  --sidebar: var(--color-light-surface-container-lowest);
+  --sidebar-foreground: var(--color-light-on-surface);
+  --sidebar-primary: var(--color-light-primary);
+  --sidebar-primary-foreground: var(--color-light-on-primary);
+  --sidebar-accent: var(--color-brand-teal-soft);
+  --sidebar-accent-foreground: var(--color-light-on-primary-container);
+  --sidebar-border: var(--color-light-outline-variant);
+  --sidebar-ring: var(--color-brand-teal);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  [hidden] {
+    display: none !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Material Symbols Outlined (dimuat di app/layout.tsx), sama seperti di Stitch. */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0;
+}
+.material-symbols-outlined[data-filled="true"] {
+  font-variation-settings: "FILL" 1;
 }

@@ -64,7 +64,7 @@
         "id": "2",
         "title": "Fondasi: shadcn/ui, design system, format uang & tanggal (BUILD_PLAN Langkah 1)",
         "description": "Pasang dependensi inti, shadcn/ui, seluruh token design system Stitch di globals.css, font & ikon, serta utilitas uang/tanggal dengan tes Vitest.",
-        "status": "pending",
+        "status": "done",
         "priority": "high",
         "dependencies": [
           "1"
@@ -77,106 +77,114 @@
             "title": "Install dependensi inti dan Vitest",
             "description": "Tambahkan pustaka yang ditetapkan PRD §4.",
             "details": "npm install @supabase/ssr @supabase/supabase-js zod react-hook-form @hookform/resolvers date-fns recharts sonner; dev: vitest. Script `test`: vitest run; vitest.config.ts dengan alias @/ dan environment node. Pastikan `npm run lint && npm run typecheck && npm test` bisa dijalankan.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 2,
             "testStrategy": "npm test berjalan (minimal satu tes contoh).",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T17:16:18.007Z"
           },
           {
             "id": 2,
             "title": "Inisialisasi shadcn/ui dan komponen dasar",
             "description": "Siapkan components/ui untuk Tailwind v4.",
             "details": "npx shadcn init; tambah button, input, label, dialog, sheet, select, popover, calendar, tabs, dropdown-menu, sonner, skeleton, progress, avatar, alert-dialog, tooltip. Calendar memakai locale id dari date-fns.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 2,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T17:16:18.106Z"
           },
           {
             "id": 3,
             "title": "Token warna di @theme",
             "description": "Pindahkan semua warna Stitch ke app/globals.css.",
             "details": "Minimal: brand-teal #0F9D8A (aksen, tab aktif, FAB), primary #00685B (tombol berteks), background #F5FBF8, kartu #FFFFFF, income #15803D, expense #DC2626, transfer #2563EB, warning #C2410C, beserta varian *-container; warna kategori food/transport/bills/edu/health/shopping (bg + fg, mis. bg-cat-food-bg); surface-container-*, outline, outline-variant, on-surface, on-surface-variant sesuai Stitch. Petakan variabel shadcn (--primary, --background, --card, --border, --ring, --destructive) ke token ini.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               2
             ],
             "parentTaskId": 2,
             "testStrategy": "Kelas text-income, bg-expense-container, bg-cat-food-bg ter-generate dan tampil di /dev/tokens.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T17:16:18.207Z"
           },
           {
             "id": 4,
             "title": "Tipografi, radius, bayangan, gerak",
             "description": "Lengkapi token non-warna dari design system.",
             "details": "Inter via next/font/google; skala teks display-lg 36/28px s.d. label-sm 11px sesuai Stitch; utilitas tabular-nums untuk angka. Radius: kartu 16px, baris/input 12px, bottom sheet 24px, pill/avatar full; --radius shadcn diselaraskan. Bayangan kartu: 0 2px 12px rgba(23,29,27,0.05) + border 1px outline-variant. Durasi gerak: 120ms tap/tab, 250ms sheet & progress bar.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               3
             ],
             "parentTaskId": 2,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T17:16:18.294Z"
           },
           {
             "id": 5,
             "title": "Material Symbols dan komponen Icon",
             "description": "Ikon sesuai desain (restaurant, payments, ...).",
             "details": "Muat font Material Symbols Outlined (variable, FILL axis). components/ui/icon.tsx: <Icon name=\"restaurant\" filled? size? className? />, aria-hidden default, label opsional.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               4
             ],
             "parentTaskId": 2,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T17:16:18.384Z"
           },
           {
             "id": 6,
             "title": "lib/money.ts: konstanta & skema nominal",
             "description": "Satu sumber batas nominal.",
             "details": "MAX_AMOUNT = 999_999_999_999 (PRD §7.1); amountSchema zod (integer, > 0, ≤ MAX_AMOUNT) dan nonNegativeAmountSchema (≥ 0) untuk saldo awal/anggaran. Parser input teks \"50.000\" → 50000.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 2,
             "testStrategy": "Tes batas: 0, 1, MAX_AMOUNT, MAX_AMOUNT+1, desimal, negatif, string berformat.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T17:16:18.483Z"
           },
           {
             "id": 7,
             "title": "lib/format.ts + tes",
             "description": "Format uang dan tanggal Indonesia.",
             "details": "formatRupiah(n, {sign?: 'income'|'expense'|'transfer'}) → Rp1.500.000, +Rp8.500.000, -Rp45.000, transfer tanpa tanda; tanpa spasi, titik ribuan, tanpa desimal; nilai negatif → -Rp…. formatRupiahCompact → Rp18,5 jt / 11,2 jt (dan rb/M bila perlu). formatPercent → +4,5%. formatTanggal → 14 Des 2026; formatTanggalRelatif → Hari ini / Kemarin / 12 Des 2026; formatJam → 12:30; formatJatuhTempo → Jatuh tempo 20 Des. Semua di zona Asia/Jakarta.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 2,
             "testStrategy": "Tes setiap contoh di PRD §6; Hari ini/Kemarin di sekitar tengah malam WIB (UTC+7).",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T17:16:18.576Z"
           },
           {
             "id": 8,
             "title": "lib/dates.ts + tes",
             "description": "Batas waktu dan bulan terpilih di Asia/Jakarta.",
             "details": "startOfMonthWIB/endOfMonthWIB(YYYY-MM) sebagai timestamptz; todayWIB(); parseMonthParam('?bulan=YYYY-MM') dengan default bulan berjalan WIB dan validasi format; clampMonth(maks bulan berjalan atau +1 bulan untuk Anggaran); prev/nextMonth; monthsBack(n) untuk grafik; resolveOccurredAt(date): tanggal = hari ini → jam sekarang WIB, selain itu 12:00 WIB; isFutureDateWIB().",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 2,
             "testStrategy": "Tes pergantian bulan/tahun, Desember→Januari, 31 Jan 23:30 WIB, tanggal masa depan.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T17:16:18.669Z"
           },
           {
             "id": 9,
             "title": "Halaman sementara /dev/tokens",
             "description": "Pratinjau visual design system.",
             "details": "Tampilkan palet warna, skala teks, radius, bayangan, contoh Icon dan contoh formatRupiah. Dihapus di task rilis MVP.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               3,
               4,
@@ -184,10 +192,11 @@
               7
             ],
             "parentTaskId": 2,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T17:16:18.761Z"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-15T17:16:18.761Z"
       },
       {
         "id": "3",
@@ -1946,9 +1955,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-15T16:59:39.751Z",
+      "lastModified": "2026-12-15T17:16:18.762Z",
       "taskCount": 22,
-      "completedCount": 3,
+      "completedCount": 4,
       "tags": [
         "master"
       ]

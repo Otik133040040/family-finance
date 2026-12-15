@@ -8,6 +8,9 @@ Banyak anggota keluarga, masing-masing login email+password, data digabung per k
 
 ## Stack (jangan ganti tanpa diminta)
 - Next.js 16 App Router + TypeScript strict. Gunakan `proxy.ts` (bukan `middleware.ts`) untuk refresh sesi Supabase.
+- **Cache Components aktif** (`cacheComponents: true` di `next.config.ts`). Di Server Component, membaca waktu sekarang (`new Date()`, `todayWIB()` tanpa argumen) atau data per-request harus didahului `await io()`/`await connection()` di dalam `<Suspense>`; baca `node_modules/next/dist/docs/` sebelum memakai API Next.js.
+- Ikon UI = Material Symbols lewat `<Icon name="…" />` (`components/ui/icon.tsx`). Lucide hanya dipakai di dalam komponen shadcn bawaan.
+- Tanggal: `lib/dates.ts` (WIB = UTC+7 tetap) dan `lib/format.ts`; jangan memakai `toLocaleString` atau zona waktu mesin.
 - Tailwind CSS v4 (token di `app/globals.css` via `@theme`), shadcn/ui, Material Symbols Outlined, font Inter via `next/font`.
 - Supabase: `@supabase/ssr` + `@supabase/supabase-js`. Env: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 - react-hook-form + zod, date-fns (locale `id`), Recharts, Vitest.
