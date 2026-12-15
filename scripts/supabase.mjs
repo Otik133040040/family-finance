@@ -42,12 +42,16 @@ const command = process.argv[2];
 if (command === "push") {
   supabase(["db", "push", `--remote=${need("SUPABASE_DB_URL")}`, ...process.argv.slice(3)]);
 } else if (command === "types") {
-  need("SUPABASE_ACCESS_TOKEN");
+  // Langsung dari koneksi database: tidak perlu access token maupun Docker.
   const out = supabase(
-    ["gen", "types", "typescript", "--project-id", need("SUPABASE_PROJECT_REF"), "--schema", "public"],
+    ["gen", "types", "typescript", `--remote=${need("SUPABASE_DB_URL")}`, "--schema", "public"],
     { capture: true },
   );
   writeFileSync("lib/database.types.ts", out);
+  // Rapikan supaya diff git mudah dibaca.
+  spawnSync(process.execPath, ["node_modules/prettier/bin/prettier.cjs", "--write", "lib/database.types.ts"], {
+    stdio: "ignore",
+  });
   console.log("lib/database.types.ts diperbarui.");
 } else {
   console.error("Pemakaian: node scripts/supabase.mjs push | types");

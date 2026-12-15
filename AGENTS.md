@@ -57,7 +57,7 @@ design/stitch/              # desain referensi (HTML Stitch), hanya dibaca
 - `npm run dev` — jalankan lokal (http://localhost:3000)
 - `npm run lint`, `npm run typecheck`, `npm test`
 - `npm run db:push` — `supabase db push --db-url` dengan kredensial dari `.env.db.local` (tanpa `supabase login`/`link`; lihat `.env.db.example`)
-- `npm run db:types` — `supabase gen types typescript --project-id` → `lib/database.types.ts` (butuh `SUPABASE_ACCESS_TOKEN` di `.env.db.local`)
+- `npm run db:types` — `supabase gen types typescript --remote=<db-url>` → `lib/database.types.ts` (koneksi dari `.env.db.local`, tanpa access token)
 - `npm run test:db` — uji RLS/integritas di `supabase/tests/*.sql` terhadap database (selalu di-rollback); `-- --preload=supabase/migrations/<file>.sql` untuk menguji migrasi sebelum di-push
 - `npm run tm -- <perintah>` — Task Master (`list`, `next`, `show <id>`, `set-status`)
 - `.env.db.local` berisi kunci rahasia khusus CLI: jangan dibaca oleh kode aplikasi dan jangan di-commit.

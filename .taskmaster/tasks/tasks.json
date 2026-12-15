@@ -437,7 +437,7 @@
         "id": "5",
         "title": "Supabase client, proxy, dan helper sesi (BUILD_PLAN Langkah 2)",
         "description": "Client Supabase browser/server bertipe, proxy.ts untuk refresh sesi, helper sesi/peran, dan pemetaan error.",
-        "status": "pending",
+        "status": "done",
         "priority": "high",
         "dependencies": [
           "2",
@@ -451,59 +451,64 @@
             "title": "Client browser dan server",
             "description": "lib/supabase/client.ts dan server.ts.",
             "details": "createBrowserClient<Database> dan createServerClient<Database> dengan cookies() async (getAll/setAll).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 5,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T17:23:44.521Z"
           },
           {
             "id": 2,
             "title": "proxy.ts + lib/supabase/proxy.ts",
             "description": "Refresh sesi di setiap request (PRD §3 proteksi rute).",
             "details": "updateSession memakai getClaims()/getUser(); matcher mengecualikan aset statis. Belum login di rute (app) → redirect /masuk (cek keluarga tetap di layout).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 5,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T17:24:08.566Z"
           },
           {
             "id": 3,
             "title": "Generate tipe database",
             "description": "lib/database.types.ts dari skema terbaru.",
             "details": "npm run db:types setelah 0002; jangan diedit manual (AGENTS).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 5,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T17:24:31.722Z"
           },
           {
             "id": 4,
             "title": "Helper sesi dan peran",
             "description": "lib/queries/session.ts.",
             "details": "getCurrentMember() → { user, member, family } | null, di-cache per request (React cache). requireMember() (redirect /masuk atau /onboarding) dan requireOwner() untuk Server Action.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1,
               3
             ],
             "parentTaskId": 5,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T17:24:55.013Z"
           },
           {
             "id": 5,
             "title": "Pemetaan error ke Bahasa Indonesia",
             "description": "lib/errors.ts.",
             "details": "Petakan error Supabase Auth dan Postgres (unique, FK restrict, check constraint, raise exception RPC) ke pesan ramah; pola hasil Server Action { ok, error, fieldErrors }.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 5,
             "testStrategy": "Tes Vitest pemetaan kode error umum.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T17:25:17.187Z"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-15T17:25:17.187Z"
       },
       {
         "id": "6",
@@ -1955,9 +1960,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-15T17:16:18.762Z",
+      "lastModified": "2026-12-15T17:25:17.188Z",
       "taskCount": 22,
-      "completedCount": 4,
+      "completedCount": 5,
       "tags": [
         "master"
       ]
