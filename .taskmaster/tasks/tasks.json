@@ -18,7 +18,8 @@
             "details": "Paket `family-finance`: --ts --tailwind --eslint --app --use-npm --no-src-dir --import-alias \"@/*\" --turbopack.",
             "status": "done",
             "dependencies": [],
-            "parentTaskId": 1
+            "parentTaskId": 1,
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -29,7 +30,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 1
+            "parentTaskId": 1,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -40,7 +42,8 @@
             "dependencies": [
               2
             ],
-            "parentTaskId": 1
+            "parentTaskId": 1,
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -51,7 +54,8 @@
             "dependencies": [
               3
             ],
-            "parentTaskId": 1
+            "parentTaskId": 1,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -76,7 +80,8 @@
             "status": "pending",
             "dependencies": [],
             "parentTaskId": 2,
-            "testStrategy": "npm test berjalan (minimal satu tes contoh)."
+            "testStrategy": "npm test berjalan (minimal satu tes contoh).",
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -87,7 +92,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 2
+            "parentTaskId": 2,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -99,7 +105,8 @@
               2
             ],
             "parentTaskId": 2,
-            "testStrategy": "Kelas text-income, bg-expense-container, bg-cat-food-bg ter-generate dan tampil di /dev/tokens."
+            "testStrategy": "Kelas text-income, bg-expense-container, bg-cat-food-bg ter-generate dan tampil di /dev/tokens.",
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -110,7 +117,8 @@
             "dependencies": [
               3
             ],
-            "parentTaskId": 2
+            "parentTaskId": 2,
+            "parentId": "undefined"
           },
           {
             "id": 5,
@@ -121,7 +129,8 @@
             "dependencies": [
               4
             ],
-            "parentTaskId": 2
+            "parentTaskId": 2,
+            "parentId": "undefined"
           },
           {
             "id": 6,
@@ -133,7 +142,8 @@
               1
             ],
             "parentTaskId": 2,
-            "testStrategy": "Tes batas: 0, 1, MAX_AMOUNT, MAX_AMOUNT+1, desimal, negatif, string berformat."
+            "testStrategy": "Tes batas: 0, 1, MAX_AMOUNT, MAX_AMOUNT+1, desimal, negatif, string berformat.",
+            "parentId": "undefined"
           },
           {
             "id": 7,
@@ -145,7 +155,8 @@
               1
             ],
             "parentTaskId": 2,
-            "testStrategy": "Tes setiap contoh di PRD §6; Hari ini/Kemarin di sekitar tengah malam WIB (UTC+7)."
+            "testStrategy": "Tes setiap contoh di PRD §6; Hari ini/Kemarin di sekitar tengah malam WIB (UTC+7).",
+            "parentId": "undefined"
           },
           {
             "id": 8,
@@ -157,7 +168,8 @@
               1
             ],
             "parentTaskId": 2,
-            "testStrategy": "Tes pergantian bulan/tahun, Desember→Januari, 31 Jan 23:30 WIB, tanggal masa depan."
+            "testStrategy": "Tes pergantian bulan/tahun, Desember→Januari, 31 Jan 23:30 WIB, tanggal masa depan.",
+            "parentId": "undefined"
           },
           {
             "id": 9,
@@ -171,7 +183,8 @@
               5,
               7
             ],
-            "parentTaskId": 2
+            "parentTaskId": 2,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -180,7 +193,7 @@
         "id": "3",
         "title": "Setup Supabase & Vercel (docs/SETUP.md bagian 3–5)",
         "description": "Buat proyek Supabase, atur Auth, jalankan migrasi awal, isi env lokal, hubungkan repo GitHub ke Vercel.",
-        "status": "pending",
+        "status": "in-progress",
         "priority": "high",
         "dependencies": [
           "1"
@@ -195,7 +208,8 @@
             "details": "Region terdekat (Singapura). Auth → Providers → Email: matikan Confirm email; panjang password minimal 8. Catat Project URL & publishable key.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 3
+            "parentTaskId": 3,
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -206,7 +220,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 3
+            "parentTaskId": 3,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -218,29 +233,34 @@
               2
             ],
             "parentTaskId": 3,
-            "testStrategy": "Table Editor menampilkan families, members, wallets, categories, transactions, budgets; view wallet_balances ada."
+            "testStrategy": "Table Editor menampilkan families, members, wallets, categories, transactions, budgets; view wallet_balances ada.",
+            "parentId": "undefined"
           },
           {
             "id": 4,
             "title": "Env lokal dan .env.example",
             "description": "Konfigurasi koneksi tanpa membocorkan kunci.",
             "details": ".env.local berisi NEXT_PUBLIC_SUPABASE_URL & NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (diabaikan git); .env.example tanpa nilai di-commit.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
-            "parentTaskId": 3
+            "parentTaskId": 3,
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T16:18:06.286Z"
           },
           {
             "id": 5,
             "title": "Hubungkan Vercel",
             "description": "Auto-deploy dari GitHub, preview per branch.",
             "details": "Import repo di Vercel (Framework Next.js), isi env yang sama untuk Production & Preview, deploy.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               4
             ],
-            "parentTaskId": 3
+            "parentTaskId": 3,
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T16:18:06.329Z"
           },
           {
             "id": 6,
@@ -251,7 +271,8 @@
             "dependencies": [
               5
             ],
-            "parentTaskId": 3
+            "parentTaskId": 3,
+            "parentId": "undefined"
           },
           {
             "id": 7,
@@ -262,10 +283,11 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 3
+            "parentTaskId": 3,
+            "parentId": "undefined"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-15T16:18:06.329Z"
       },
       {
         "id": "4",
@@ -287,7 +309,8 @@
             "status": "pending",
             "dependencies": [],
             "parentTaskId": 4,
-            "testStrategy": "Anggota: update role/family_id/user_id → error; update display_name orang lain → 0 baris. Pemilik: update role sendiri → error; delete diri → 0 baris."
+            "testStrategy": "Anggota: update role/family_id/user_id → error; update display_name orang lain → 0 baris. Pemilik: update role sendiri → error; delete diri → 0 baris.",
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -297,7 +320,8 @@
             "status": "pending",
             "dependencies": [],
             "parentTaskId": 4,
-            "testStrategy": "Hapus member bertransaksi → error FK; update created_by → error; updated_at berubah setelah update."
+            "testStrategy": "Hapus member bertransaksi → error FK; update created_by → error; updated_at berubah setelah update.",
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -307,7 +331,8 @@
             "status": "pending",
             "dependencies": [],
             "parentTaskId": 4,
-            "testStrategy": "Insert amount 1000000000000 → error."
+            "testStrategy": "Insert amount 1000000000000 → error.",
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -317,7 +342,8 @@
             "status": "pending",
             "dependencies": [],
             "parentTaskId": 4,
-            "testStrategy": "allocation total 90 → error; kunci tambahan → error; ubah kind kategori terpakai → error."
+            "testStrategy": "allocation total 90 → error; kunci tambahan → error; ubah kind kategori terpakai → error.",
+            "parentId": "undefined"
           },
           {
             "id": 5,
@@ -327,7 +353,8 @@
             "status": "pending",
             "dependencies": [],
             "parentTaskId": 4,
-            "testStrategy": "10 kode salah lalu kode benar dalam 1 jam → ditolak; setelah 1 jam → berhasil."
+            "testStrategy": "10 kode salah lalu kode benar dalam 1 jam → ditolak; setelah 1 jam → berhasil.",
+            "parentId": "undefined"
           },
           {
             "id": 6,
@@ -337,7 +364,8 @@
             "status": "pending",
             "dependencies": [],
             "parentTaskId": 4,
-            "testStrategy": "Anggota: insert/update wallets & categories → 0 baris/ditolak; pemilik berhasil. Arsip dompet bersaldo → error."
+            "testStrategy": "Anggota: insert/update wallets & categories → 0 baris/ditolak; pemilik berhasil. Arsip dompet bersaldo → error.",
+            "parentId": "undefined"
           },
           {
             "id": 7,
@@ -347,7 +375,8 @@
             "status": "pending",
             "dependencies": [],
             "parentTaskId": 4,
-            "testStrategy": "Bandingkan dengan hitungan manual dari data uji 3 bulan."
+            "testStrategy": "Bandingkan dengan hitungan manual dari data uji 3 bulan.",
+            "parentId": "undefined"
           },
           {
             "id": 8,
@@ -363,7 +392,8 @@
               5,
               6
             ],
-            "parentTaskId": 4
+            "parentTaskId": 4,
+            "parentId": "undefined"
           },
           {
             "id": 9,
@@ -375,7 +405,8 @@
               7,
               8
             ],
-            "parentTaskId": 4
+            "parentTaskId": 4,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -400,7 +431,8 @@
             "details": "createBrowserClient<Database> dan createServerClient<Database> dengan cookies() async (getAll/setAll).",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 5
+            "parentTaskId": 5,
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -411,7 +443,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 5
+            "parentTaskId": 5,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -420,7 +453,8 @@
             "details": "npm run db:types setelah 0002; jangan diedit manual (AGENTS).",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 5
+            "parentTaskId": 5,
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -432,7 +466,8 @@
               1,
               3
             ],
-            "parentTaskId": 5
+            "parentTaskId": 5,
+            "parentId": "undefined"
           },
           {
             "id": 5,
@@ -442,7 +477,8 @@
             "status": "pending",
             "dependencies": [],
             "parentTaskId": 5,
-            "testStrategy": "Tes Vitest pemetaan kode error umum."
+            "testStrategy": "Tes Vitest pemetaan kode error umum.",
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -466,7 +502,8 @@
             "details": "app/(auth)/layout.tsx; AuthCard dengan logo; form react-hook-form + zodResolver; tombol dengan state loading; label untuk semua input (aksesibilitas).",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 6
+            "parentTaskId": 6,
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -478,7 +515,8 @@
               1
             ],
             "parentTaskId": 6,
-            "testStrategy": "Daftar email baru → /onboarding; daftar email yang sama → pesan."
+            "testStrategy": "Daftar email baru → /onboarding; daftar email yang sama → pesan.",
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -489,7 +527,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 6
+            "parentTaskId": 6,
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -500,7 +539,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 6
+            "parentTaskId": 6,
+            "parentId": "undefined"
           },
           {
             "id": 5,
@@ -511,7 +551,8 @@
             "dependencies": [
               4
             ],
-            "parentTaskId": 6
+            "parentTaskId": 6,
+            "parentId": "undefined"
           },
           {
             "id": 6,
@@ -523,7 +564,8 @@
               2
             ],
             "parentTaskId": 6,
-            "testStrategy": "Setelah buat: user pemilik, 14 kategori, dompet Kas."
+            "testStrategy": "Setelah buat: user pemilik, 14 kategori, dompet Kas.",
+            "parentId": "undefined"
           },
           {
             "id": 7,
@@ -534,7 +576,8 @@
             "dependencies": [
               6
             ],
-            "parentTaskId": 6
+            "parentTaskId": 6,
+            "parentId": "undefined"
           },
           {
             "id": 8,
@@ -546,7 +589,8 @@
               3,
               6
             ],
-            "parentTaskId": 6
+            "parentTaskId": 6,
+            "parentId": "undefined"
           },
           {
             "id": 9,
@@ -557,7 +601,8 @@
             "dependencies": [
               8
             ],
-            "parentTaskId": 6
+            "parentTaskId": 6,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -581,7 +626,8 @@
             "details": "Tab Beranda · Transaksi · (+) · Anggaran · Lainnya; tombol + bulat di tengah membuka Tambah Transaksi (/transaksi/baru); konten padding 16px dan ruang bawah 96px; tab aktif brand-teal, transisi 120ms.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 7
+            "parentTaskId": 7,
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -592,7 +638,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 7
+            "parentTaskId": 7,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -603,7 +650,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 7
+            "parentTaskId": 7,
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -616,7 +664,8 @@
               5,
               6
             ],
-            "parentTaskId": 7
+            "parentTaskId": 7,
+            "parentId": "undefined"
           },
           {
             "id": 5,
@@ -626,7 +675,8 @@
             "status": "pending",
             "dependencies": [],
             "parentTaskId": 7,
-            "testStrategy": "Tes komponen: tersembunyi → Rp•••••; state bertahan setelah reload."
+            "testStrategy": "Tes komponen: tersembunyi → Rp•••••; state bertahan setelah reload.",
+            "parentId": "undefined"
           },
           {
             "id": 6,
@@ -635,7 +685,8 @@
             "details": "Helper server parse + clamp (Beranda/Transaksi maks bulan berjalan WIB, Anggaran maks +1 bulan). HP: chip/tombol ‹ › di header halaman; desktop: top bar. Link navigasi mempertahankan param bulan.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 7
+            "parentTaskId": 7,
+            "parentId": "undefined"
           },
           {
             "id": 7,
@@ -646,7 +697,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 7
+            "parentTaskId": 7,
+            "parentId": "undefined"
           },
           {
             "id": 8,
@@ -657,7 +709,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 7
+            "parentTaskId": 7,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -681,7 +734,8 @@
             "details": "listWallets({ includeArchived }) join wallet_balances; urut sort_order; total saldo dompet aktif.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 8
+            "parentTaskId": 8,
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -693,7 +747,8 @@
               1
             ],
             "parentTaskId": 8,
-            "testStrategy": "Tes Vitest aturan arsip (fungsi murni canArchiveWallet)."
+            "testStrategy": "Tes Vitest aturan arsip (fungsi murni canArchiveWallet).",
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -702,7 +757,8 @@
             "details": "Ketik angka → tampil Rp50.000; inputMode numeric; batas MAX_AMOUNT; mengembalikan number; dipakai di dompet, transaksi desktop, anggaran.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 8
+            "parentTaskId": 8,
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -713,7 +769,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 8
+            "parentTaskId": 8,
+            "parentId": "undefined"
           },
           {
             "id": 5,
@@ -726,7 +783,8 @@
               3,
               4
             ],
-            "parentTaskId": 8
+            "parentTaskId": 8,
+            "parentId": "undefined"
           },
           {
             "id": 6,
@@ -737,7 +795,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 8
+            "parentTaskId": 8,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -762,7 +821,8 @@
             "status": "pending",
             "dependencies": [],
             "parentTaskId": 9,
-            "testStrategy": "Tes Vitest skema: transfer tanpa tujuan, kategori pada transfer, tanggal besok, amount batas."
+            "testStrategy": "Tes Vitest skema: transfer tanpa tujuan, kategori pada transfer, tanggal besok, amount batas.",
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -771,7 +831,8 @@
             "details": "Warna merah/hijau/biru (token expense/income/transfer); ganti tab mereset kategori yang tidak cocok; transisi 120ms.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 9
+            "parentTaskId": 9,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -781,7 +842,8 @@
             "status": "pending",
             "dependencies": [],
             "parentTaskId": 9,
-            "testStrategy": "Tes Vitest reducer keypad (tambah digit, 000, hapus, batas, reset)."
+            "testStrategy": "Tes Vitest reducer keypad (tambah digit, 000, hapus, batas, reset).",
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -792,7 +854,8 @@
             "dependencies": [
               2
             ],
-            "parentTaskId": 9
+            "parentTaskId": 9,
+            "parentId": "undefined"
           },
           {
             "id": 5,
@@ -803,7 +866,8 @@
             "dependencies": [
               2
             ],
-            "parentTaskId": 9
+            "parentTaskId": 9,
+            "parentId": "undefined"
           },
           {
             "id": 6,
@@ -814,7 +878,8 @@
             "dependencies": [
               5
             ],
-            "parentTaskId": 9
+            "parentTaskId": 9,
+            "parentId": "undefined"
           },
           {
             "id": 7,
@@ -825,7 +890,8 @@
             "dependencies": [
               5
             ],
-            "parentTaskId": 9
+            "parentTaskId": 9,
+            "parentId": "undefined"
           },
           {
             "id": 8,
@@ -836,7 +902,8 @@
             "dependencies": [
               5
             ],
-            "parentTaskId": 9
+            "parentTaskId": 9,
+            "parentId": "undefined"
           },
           {
             "id": 9,
@@ -849,7 +916,8 @@
               2,
               8
             ],
-            "parentTaskId": 9
+            "parentTaskId": 9,
+            "parentId": "undefined"
           },
           {
             "id": 10,
@@ -864,7 +932,8 @@
               7,
               9
             ],
-            "parentTaskId": 9
+            "parentTaskId": 9,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -888,7 +957,8 @@
             "details": "Filter bulan (?bulan), anggota, dompet, kategori (termasuk terarsip), q (ilike note atau nama kategori); join kategori/dompet/tujuan/anggota; urut occurred_at desc; 50 per halaman (cursor/offset).",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 10
+            "parentTaskId": 10,
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -899,7 +969,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 10
+            "parentTaskId": 10,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -910,7 +981,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 10
+            "parentTaskId": 10,
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -921,7 +993,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 10
+            "parentTaskId": 10,
+            "parentId": "undefined"
           },
           {
             "id": 5,
@@ -933,7 +1006,8 @@
               3,
               4
             ],
-            "parentTaskId": 10
+            "parentTaskId": 10,
+            "parentId": "undefined"
           },
           {
             "id": 6,
@@ -944,7 +1018,8 @@
             "dependencies": [
               5
             ],
-            "parentTaskId": 10
+            "parentTaskId": 10,
+            "parentId": "undefined"
           },
           {
             "id": 7,
@@ -955,7 +1030,8 @@
             "dependencies": [
               5
             ],
-            "parentTaskId": 10
+            "parentTaskId": 10,
+            "parentId": "undefined"
           },
           {
             "id": 8,
@@ -967,7 +1043,8 @@
               3,
               4
             ],
-            "parentTaskId": 10
+            "parentTaskId": 10,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -992,7 +1069,8 @@
             "status": "pending",
             "dependencies": [],
             "parentTaskId": 11,
-            "testStrategy": "Tes setiap rumus dan kasus tepi §7.1."
+            "testStrategy": "Tes setiap rumus dan kasus tepi §7.1.",
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -1003,7 +1081,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 11
+            "parentTaskId": 11,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -1012,7 +1091,8 @@
             "details": "Sparkline kekayaan 6 bulan (HP), TrendChart pemasukan vs pengeluaran 12 bulan (desktop), DonutChart dengan total di tengah. Hormati useHideAmounts (label sumbu, tooltip, total).",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 11
+            "parentTaskId": 11,
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -1024,7 +1104,8 @@
               2,
               3
             ],
-            "parentTaskId": 11
+            "parentTaskId": 11,
+            "parentId": "undefined"
           },
           {
             "id": 5,
@@ -1035,7 +1116,8 @@
             "dependencies": [
               2
             ],
-            "parentTaskId": 11
+            "parentTaskId": 11,
+            "parentId": "undefined"
           },
           {
             "id": 6,
@@ -1047,7 +1129,8 @@
               2,
               3
             ],
-            "parentTaskId": 11
+            "parentTaskId": 11,
+            "parentId": "undefined"
           },
           {
             "id": 7,
@@ -1058,7 +1141,8 @@
             "dependencies": [
               2
             ],
-            "parentTaskId": 11
+            "parentTaskId": 11,
+            "parentId": "undefined"
           },
           {
             "id": 8,
@@ -1072,7 +1156,8 @@
               6,
               7
             ],
-            "parentTaskId": 11
+            "parentTaskId": 11,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -1097,7 +1182,8 @@
             "status": "pending",
             "dependencies": [],
             "parentTaskId": 12,
-            "testStrategy": "Tes batas 79,9/80/99,9/100%, anggaran 0, tanpa anggaran."
+            "testStrategy": "Tes batas 79,9/80/99,9/100%, anggaran 0, tanpa anggaran.",
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -1107,7 +1193,8 @@
             "status": "pending",
             "dependencies": [],
             "parentTaskId": 12,
-            "testStrategy": "Tes pemasukan 0, sisa negatif, BCA→Tabungan dihitung, Tabungan→Deposito tidak dihitung, Tabungan→Kas tidak mengurangi."
+            "testStrategy": "Tes pemasukan 0, sisa negatif, BCA→Tabungan dihitung, Tabungan→Deposito tidak dihitung, Tabungan→Kas tidak mengurangi.",
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -1118,7 +1205,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 12
+            "parentTaskId": 12,
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -1129,7 +1217,8 @@
             "dependencies": [
               3
             ],
-            "parentTaskId": 12
+            "parentTaskId": 12,
+            "parentId": "undefined"
           },
           {
             "id": 5,
@@ -1140,7 +1229,8 @@
             "dependencies": [
               3
             ],
-            "parentTaskId": 12
+            "parentTaskId": 12,
+            "parentId": "undefined"
           },
           {
             "id": 6,
@@ -1151,7 +1241,8 @@
             "dependencies": [
               2
             ],
-            "parentTaskId": 12
+            "parentTaskId": 12,
+            "parentId": "undefined"
           },
           {
             "id": 7,
@@ -1162,7 +1253,8 @@
             "dependencies": [
               6
             ],
-            "parentTaskId": 12
+            "parentTaskId": 12,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -1186,7 +1278,8 @@
             "details": "Ubah display_name & avatar_color milik sendiri; ubah password (password baru min 8 + konfirmasi, updateUser); tombol Keluar.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 13
+            "parentTaskId": 13,
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -1195,7 +1288,8 @@
             "details": "Field nama keluarga (1–80); hanya pemilik.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 13
+            "parentTaskId": 13,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -1204,7 +1298,8 @@
             "details": "Daftar anggota dengan avatar inisial, peran (Pemilik/Anggota/Tanpa login). Kode undangan dengan tombol Salin (clipboard + toast) dan \"Buat kode baru\" (rpc regenerate_invite_code, konfirmasi bahwa kode lama tidak berlaku).",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 13
+            "parentTaskId": 13,
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -1215,7 +1310,8 @@
             "dependencies": [
               3
             ],
-            "parentTaskId": 13
+            "parentTaskId": 13,
+            "parentId": "undefined"
           },
           {
             "id": 5,
@@ -1224,7 +1320,8 @@
             "details": "Tab Pengeluaran/Pemasukan; tambah, ubah nama, pilih ikon dari daftar Material Symbols relevan, warna (food, transport, bills, edu, health, shopping), bucket alokasi (kebutuhan/keinginan/tabungan/investasi, hanya pengeluaran) — memenuhi F7 \"setiap kategori bisa diberi bucket\".",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 13
+            "parentTaskId": 13,
+            "parentId": "undefined"
           },
           {
             "id": 6,
@@ -1235,7 +1332,8 @@
             "dependencies": [
               5
             ],
-            "parentTaskId": 13
+            "parentTaskId": 13,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -1264,7 +1362,8 @@
             "details": "Telusuri setiap butir kriteria penerimaan Tahap 1; catat yang belum terpenuhi sebagai subtask/issue; perbaiki.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 14
+            "parentTaskId": 14,
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -1273,7 +1372,8 @@
             "details": "Semua teks UI Bahasa Indonesia sentence case; semua nominal lewat formatRupiah/Money dengan tabular-nums; tanggal \"14 Des 2026\"/\"Hari ini\"/\"Kemarin\"; tidak ada hex di komponen.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 14
+            "parentTaskId": 14,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -1282,7 +1382,8 @@
             "details": "aria-label untuk semua tombol ikon; label semua input; fokus terlihat; target sentuh ≥ 44px; kontras AA (cek warna teal/oranye di atas putih); navigasi keyboard Dialog/Sheet.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 14
+            "parentTaskId": 14,
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -1291,7 +1392,8 @@
             "details": "error.tsx & not-found.tsx ramah dalam Bahasa Indonesia; metadata judul \"<Halaman> — Dompet Keluarga\"; favicon & ikon dasar.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 14
+            "parentTaskId": 14,
+            "parentId": "undefined"
           },
           {
             "id": 5,
@@ -1300,7 +1402,8 @@
             "details": "Grep repo: tidak ada service_role/secret; semua Server Action memvalidasi zod dan mengambil family_id dari sesi; struk hanya via signed URL 1 jam; jalankan supabase/tests; uji manual 2 akun di 2 keluarga.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 14
+            "parentTaskId": 14,
+            "parentId": "undefined"
           },
           {
             "id": 6,
@@ -1309,7 +1412,8 @@
             "details": "Uji DevTools throttling Fast 4G; periksa query N+1; uji di Chrome, Edge, Safari macOS, Safari iOS 16+ pada lebar 390/820/1440.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 14
+            "parentTaskId": 14,
+            "parentId": "undefined"
           },
           {
             "id": 7,
@@ -1325,7 +1429,8 @@
               5,
               6
             ],
-            "parentTaskId": 14
+            "parentTaskId": 14,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -1349,7 +1454,8 @@
             "details": "family_id + RLS seperti 0001; check due_day 1–31, nominal ≤ MAX; FK kategori/dompet milik keluarga (trigger); npm run db:push && db:types; tambah tes di supabase/tests.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 15
+            "parentTaskId": 15,
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -1358,7 +1464,8 @@
             "details": "nextDueDate(bill): monthly/yearly maju 1 periode dengan due_day dibatasi ke hari terakhir bulan; once → nonaktif setelah dibayar. Status: ≤ 3 hari lagi (oranye), lewat jatuh tempo (merah).",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 15
+            "parentTaskId": 15,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -1369,7 +1476,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 15
+            "parentTaskId": 15,
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -1381,7 +1489,8 @@
               2,
               3
             ],
-            "parentTaskId": 15
+            "parentTaskId": 15,
+            "parentId": "undefined"
           },
           {
             "id": 5,
@@ -1392,7 +1501,8 @@
             "dependencies": [
               2
             ],
-            "parentTaskId": 15
+            "parentTaskId": 15,
+            "parentId": "undefined"
           },
           {
             "id": 6,
@@ -1403,7 +1513,8 @@
             "dependencies": [
               2
             ],
-            "parentTaskId": 15
+            "parentTaskId": 15,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -1427,7 +1538,8 @@
             "details": "family_id + RLS; check holding.wallet_id bertipe investment; nominal ≤ MAX; tes supabase/tests.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 16
+            "parentTaskId": 16,
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -1436,7 +1548,8 @@
             "details": "Total nilai, modal pokok, keuntungan (Rp & %), alokasi per asset_type, imbal hasil per produk (hijau/merah), kas belum diinvestasikan per dompet (wallet_balances − Σbeli + Σjual).",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 16
+            "parentTaskId": 16,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -1448,7 +1561,8 @@
               1,
               2
             ],
-            "parentTaskId": 16
+            "parentTaskId": 16,
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -1459,7 +1573,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 16
+            "parentTaskId": 16,
+            "parentId": "undefined"
           },
           {
             "id": 5,
@@ -1470,7 +1585,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 16
+            "parentTaskId": 16,
+            "parentId": "undefined"
           },
           {
             "id": 6,
@@ -1483,7 +1599,8 @@
               5
             ],
             "parentTaskId": 16,
-            "testStrategy": "Transfer Rp5 jt ke dompet investasi → kekayaan +0 (pindah dompet); beli Rp5 jt → kekayaan tetap; perbarui nilai jadi Rp5,2 jt → kekayaan +Rp200 rb."
+            "testStrategy": "Transfer Rp5 jt ke dompet investasi → kekayaan +0 (pindah dompet); beli Rp5 jt → kekayaan tetap; perbarui nilai jadi Rp5,2 jt → kekayaan +Rp200 rb.",
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -1507,7 +1624,8 @@
             "details": "family_id + RLS; nominal ≤ MAX; tes supabase/tests.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 17
+            "parentTaskId": 17,
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -1516,7 +1634,8 @@
             "details": "Sesuai rumus PRD §7.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 17
+            "parentTaskId": 17,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -1528,7 +1647,8 @@
               1,
               2
             ],
-            "parentTaskId": 17
+            "parentTaskId": 17,
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -1539,7 +1659,8 @@
             "dependencies": [
               3
             ],
-            "parentTaskId": 17
+            "parentTaskId": 17,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -1563,7 +1684,8 @@
             "details": "Bulanan/tahunan: pemasukan, pengeluaran, sisa; per kategori, per anggota, per dompet; periode sebelumnya untuk perbandingan (selisih & %; pembagi nol ditangani).",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 18
+            "parentTaskId": 18,
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -1574,7 +1696,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 18
+            "parentTaskId": 18,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -1585,7 +1708,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 18
+            "parentTaskId": 18,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -1609,7 +1733,8 @@
             "details": "family_id + RLS; nominal ≤ MAX; tes supabase/tests.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 19
+            "parentTaskId": 19,
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -1618,7 +1743,8 @@
             "details": "Sisa = pokok − total pembayaran; status lunas otomatis.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 19
+            "parentTaskId": 19,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -1630,7 +1756,8 @@
               1,
               2
             ],
-            "parentTaskId": 19
+            "parentTaskId": 19,
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -1641,7 +1768,8 @@
             "dependencies": [
               2
             ],
-            "parentTaskId": 19
+            "parentTaskId": 19,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -1666,7 +1794,8 @@
             "details": "family_id + RLS; tes supabase/tests.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 20
+            "parentTaskId": 20,
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -1675,7 +1804,8 @@
             "details": "Gunakan kekayaan bersih & sisa utang (task 19) sebagai nilai awal yang bisa diubah.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 20
+            "parentTaskId": 20,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -1687,7 +1817,8 @@
               1,
               2
             ],
-            "parentTaskId": 20
+            "parentTaskId": 20,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -1711,7 +1842,8 @@
             "details": "Parse CSV (pemisah koma/titik koma, tanggal format Indonesia); pemetaan kolom tanggal, keterangan, nominal, tipe, kategori, dompet; cocokkan nama kategori/dompet.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 21
+            "parentTaskId": 21,
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -1722,7 +1854,8 @@
             "dependencies": [
               1
             ],
-            "parentTaskId": 21
+            "parentTaskId": 21,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -1731,7 +1864,8 @@
             "details": "Semua tabel keluarga (tanpa data auth) ke JSON; transaksi ke CSV.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 21
+            "parentTaskId": 21,
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -1742,7 +1876,8 @@
             "dependencies": [
               3
             ],
-            "parentTaskId": 21
+            "parentTaskId": 21,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -1766,7 +1901,8 @@
             "details": "Ikon 192, 512, maskable; apple-touch-icon.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 22
+            "parentTaskId": 22,
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -1775,7 +1911,8 @@
             "details": "Daftarkan SW di client; cache /offline; jangan cache data keuangan.",
             "status": "pending",
             "dependencies": [],
-            "parentTaskId": 22
+            "parentTaskId": 22,
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -1787,7 +1924,8 @@
               1,
               2
             ],
-            "parentTaskId": 22
+            "parentTaskId": 22,
+            "parentId": "undefined"
           }
         ],
         "updatedAt": "2026-12-15T15:08:24.463Z"
@@ -1795,13 +1933,12 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-15T15:08:24.463Z",
+      "lastModified": "2026-12-15T16:18:06.329Z",
       "taskCount": 22,
       "completedCount": 1,
       "tags": [
         "master"
-      ],
-      "description": "Dompet Keluarga — tugas dari PRD.md v1.1 dan docs/BUILD_PLAN.md"
+      ]
     }
   }
 }

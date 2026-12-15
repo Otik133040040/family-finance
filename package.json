@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "tm": "npx -y -p task-master-ai@0.43.1 -p @supabase/supabase-js@2.119.2 task-master"
   },
   "dependencies": {
     "next": "16.5.1",
