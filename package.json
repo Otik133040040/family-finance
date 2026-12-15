@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "tm": "npx -y -p task-master-ai@0.43.1 -p @supabase/supabase-js@2.119.2 task-master",
     "db:push": "node scripts/supabase.mjs push",
-    "db:types": "node scripts/supabase.mjs types"
+    "db:types": "node scripts/supabase.mjs types",
+    "test:db": "node scripts/test-db.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -20,10 +21,12 @@
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "pg": "^8.23.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

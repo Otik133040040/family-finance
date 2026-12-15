@@ -26,6 +26,13 @@ Buat halaman /dev/tokens sementara yang menampilkan semua warna dan contoh teks 
 ```
 **Cek:** `/dev/tokens` tampil warna teal/hijau/merah/biru; `npm test` lulus.
 
+### Langkah 1a — Supabase & hardening database (sudah dikerjakan)
+- Supabase dibuat lewat integrasi Vercel Marketplace; kredensial CLI di `.env.db.local` (lihat `.env.db.example`), tanpa `supabase login`/`link`.
+- `npm run db:push` menerapkan `0001_init.sql` dan `0002_hardening.sql` (PRD §7.1: kunci peran, dompet/kategori khusus pemilik, batas nominal, alokasi, batas percobaan gabung, RPC `net_worth_series` & `monthly_totals`).
+- `npm run test:db` menjalankan uji RLS di `supabase/tests/` (transaksi selalu di-rollback). Migrasi baru bisa diuji dulu: `npm run test:db -- --preload=supabase/migrations/<file>.sql`.
+
+**Cek:** `npm run test:db` lulus.
+
 ### Langkah 2 — Supabase client + database
 ```
 Baca AGENTS.md, PRD.md bagian 3 dan 7, dan supabase/migrations/0001_init.sql.
@@ -42,7 +49,7 @@ Jangan buat UI dulu.
 Baca AGENTS.md dan PRD.md bagian 3 dan F1, F2.
 Buat halaman /masuk, /daftar, /lupa-password, /reset-password dan /onboarding dengan gaya design system (kartu putih rounded-lg di atas background mint, logo "Dompet Keluarga" dengan ikon account_balance_wallet, tombol primary).
 - Daftar: nama, email, password (min 8) → supabase.auth.signUp dengan data { full_name } → langsung redirect ke /onboarding (konfirmasi email sudah dimatikan).
-- Onboarding: dua pilihan (Tabs): "Buat keluarga baru" (nama keluarga → rpc create_family(p_family_name, p_display_name)) dan "Gabung keluarga" (kode undangan → rpc join_family). Tampilkan pesan error dari RPC dalam Bahasa Indonesia.
+- Onboarding: dua pilihan (Tabs): "Buat keluarga baru" (nama keluarga → rpc create_family(p_family_name, p_display_name)) dan "Gabung keluarga" (kode undangan → rpc join_family). join_family mengembalikan NULL jika kode salah → tampilkan "Kode undangan tidak ditemukan"; error lain (sudah tergabung, terlalu banyak percobaan) tampilkan pesannya dalam Bahasa Indonesia.
 - Layout app/(app)/layout.tsx: jika tidak login → /masuk; jika belum punya member → /onboarding. Halaman auth/onboarding: jika sudah lengkap → /.
 - Semua aksi pakai Server Actions + zod.
 Buat halaman / sementara yang hanya menampilkan "Halo, {nama}" dan tombol Keluar.
@@ -137,19 +144,19 @@ Audit seluruh fitur Tahap 1 terhadap checklist kriteria penerimaan di PRD; buat 
 ### Langkah 12 — Tagihan
 ```
 Baca AGENTS.md dan PRD.md F11 serta tabel bills di bagian 7.
-Buat migrasi baru supabase/migrations/0002_bills.sql (tabel bills dengan family_id + RLS seperti 0001), jalankan db:types. Buat /tagihan (daftar, tambah/ubah, tombol Bayar yang membuat transaksi expense lalu memajukan next_due_date), tampilkan "Tagihan Mendatang" (3 terdekat) di Beranda seperti desain, dan badge jumlah tagihan ≤3 hari di ikon notifikasi.
+Buat migrasi baru supabase/migrations/0003_bills.sql (tabel bills dengan family_id + RLS seperti 0001, uji di supabase/tests/), jalankan db:types. Buat /tagihan (daftar, tambah/ubah, tombol Bayar yang membuat transaksi expense lalu memajukan next_due_date), tampilkan "Tagihan Mendatang" (3 terdekat) di Beranda seperti desain, dan badge jumlah tagihan ≤3 hari di ikon notifikasi.
 ```
 
 ### Langkah 13 — Investasi
 ```
 Baca AGENTS.md, PRD.md F9 serta tabel investment_* di bagian 7, design/stitch/5._investasi/code.html dan design/stitch/5._investasi_desktop/code.html.
-Buat migrasi 0003_investments.sql (investment_holdings, investment_valuations, investment_trades + RLS). Buat /investasi persis seperti desain: total portofolio, keuntungan, modal pokok, grafik riwayat 6 bulan, donut alokasi aset, daftar/tabel kepemilikan. Tombol Beli/Jual (Dialog) dengan opsi membuat transfer dari dompet bank. Aksi "Perbarui nilai" per produk. Ubah perhitungan kekayaan bersih dan saldo dompet bertipe investment sesuai PRD bagian 7.
+Buat migrasi 0004_investments.sql (investment_holdings, investment_valuations, investment_trades + RLS). Buat /investasi persis seperti desain: total portofolio, keuntungan, modal pokok, grafik riwayat 6 bulan, donut alokasi aset, daftar/tabel kepemilikan. Tombol Beli/Jual (Dialog) dengan opsi membuat transfer dari dompet bank. Aksi "Perbarui nilai" per produk. Ubah perhitungan kekayaan bersih dan saldo dompet bertipe investment sesuai PRD bagian 7.
 ```
 
 ### Langkah 14 — Target tabungan
 ```
 Baca AGENTS.md, PRD.md F10, design/stitch/6._target_tabungan/code.html.
-Buat migrasi 0004_goals.sql (savings_goals, goal_contributions + RLS). Buat /target sesuai desain HP; versi desktop pakai grid 2–3 kolom kartu yang sama di dalam AppShell. Tambah target, tambah setoran (opsional transfer ke dompet tabungan), tandai selesai. Hitung "Saran nabung" sesuai rumus PRD, dengan tes Vitest.
+Buat migrasi 0005_goals.sql (savings_goals, goal_contributions + RLS). Buat /target sesuai desain HP; versi desktop pakai grid 2–3 kolom kartu yang sama di dalam AppShell. Tambah target, tambah setoran (opsional transfer ke dompet tabungan), tandai selesai. Hitung "Saran nabung" sesuai rumus PRD, dengan tes Vitest.
 ```
 
 ### Langkah 15 — Laporan
@@ -164,12 +171,12 @@ Buat /laporan: pilih Bulanan/Tahunan + periode; ringkasan pemasukan/pengeluaran/
 
 ### Langkah 16 — Utang & piutang
 ```
-Baca AGENTS.md dan PRD.md F13. Migrasi 0005_debts.sql (debts, debt_payments + RLS). Buat /utang dengan tab Utang/Piutang, sisa, cicilan, jatuh tempo; masukkan ke kekayaan bersih.
+Baca AGENTS.md dan PRD.md F13. Migrasi 0006_debts.sql (debts, debt_payments + RLS). Buat /utang dengan tab Utang/Piutang, sisa, cicilan, jatuh tempo; masukkan ke kekayaan bersih.
 ```
 
 ### Langkah 17 — Zakat & sedekah
 ```
-Baca AGENTS.md dan PRD.md F14. Migrasi 0006_zakat.sql. Buat /zakat: kalkulator zakat maal (harta − utang jatuh tempo, nisab 85 g emas × harga emas yang diisi manual, 2,5%), zakat fitrah (jumlah jiwa × nominal per jiwa), catatan pembayaran (otomatis membuat transaksi kategori Zakat & Sedekah), total per tahun.
+Baca AGENTS.md dan PRD.md F14. Migrasi 0007_zakat.sql. Buat /zakat: kalkulator zakat maal (harta − utang jatuh tempo, nisab 85 g emas × harga emas yang diisi manual, 2,5%), zakat fitrah (jumlah jiwa × nominal per jiwa), catatan pembayaran (otomatis membuat transaksi kategori Zakat & Sedekah), total per tahun.
 ```
 
 ### Langkah 18 — Impor & backup

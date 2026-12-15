@@ -193,7 +193,7 @@
         "id": "3",
         "title": "Setup Supabase & Vercel (docs/SETUP.md bagian 3–5)",
         "description": "Buat proyek Supabase, atur Auth, jalankan migrasi awal, isi env lokal, hubungkan repo GitHub ke Vercel.",
-        "status": "in-progress",
+        "status": "done",
         "priority": "high",
         "dependencies": [
           "1"
@@ -291,18 +291,18 @@
             "parentId": "undefined"
           }
         ],
-        "updatedAt": "2026-12-15T16:49:10.532Z"
+        "updatedAt": "2026-12-15T16:51:27.662Z"
       },
       {
         "id": "4",
         "title": "Migrasi 0002_hardening.sql: integritas data & RLS (PRD §2, §7.1, §10)",
         "description": "Tutup celah peran dan integritas data di level database, tambah RPC riwayat kekayaan bersih, dan tulis uji RLS otomatis.",
-        "status": "pending",
+        "status": "done",
         "priority": "high",
         "dependencies": [
           "3"
         ],
-        "details": "PRD §10: RLS adalah batas keamanan utama — setiap aturan hak akses harus berlaku walau Supabase dipanggil langsung dari browser dengan publishable key. Celah di 0001_init.sql yang ditemukan:\n- members_update hanya mengecek family_id → anggota bisa `update members set role='owner'`.\n- transactions.member_id `on delete set null` (PRD minta restrict).\n- transactions.created_by/family_id bisa diubah lewat update.\n- Tidak ada check untuk families.allocation, batas nominal, categories.kind, rate limit join_family.\n- transactions.updated_at tidak diperbarui otomatis.\n- PRD §2/§7.1 (v1.2, diputuskan): kelola dompet & kategori khusus pemilik, tetapi policy insert/update wallets/categories di 0001 mengizinkan semua anggota.\nJangan mengubah 0001_init.sql; semua perubahan di file baru. Setelah ini penomoran migrasi Tahap 2/3 bergeser (0003_bills … 0007_zakat).",
+        "details": "PRD §10: RLS adalah batas keamanan utama — setiap aturan hak akses harus berlaku walau Supabase dipanggil langsung dari browser dengan publishable key. Celah di 0001_init.sql yang ditemukan:\n- members_update hanya mengecek family_id → anggota bisa `update members set role='owner'`.\n- transactions.member_id `on delete set null` (PRD minta restrict).\n- transactions.created_by/family_id bisa diubah lewat update.\n- Tidak ada check untuk families.allocation, batas nominal, categories.kind, rate limit join_family.\n- (Koreksi: transactions.updated_at ternyata sudah diperbarui oleh trigger check_transaction_refs di 0001.)\n- PRD §2/§7.1 (v1.2, diputuskan): kelola dompet & kategori khusus pemilik, tetapi policy insert/update wallets/categories di 0001 mengizinkan semua anggota.\nJangan mengubah 0001_init.sql; semua perubahan di file baru. Setelah ini penomoran migrasi Tahap 2/3 bergeser (0003_bills … 0007_zakat).",
         "testStrategy": "Skrip di supabase/tests/ (2 keluarga; pemilik & anggota) lulus untuk semua skenario subtask. Termasuk uji F2: `update members set role='owner'` dari akun anggota ditolak.",
         "subtasks": [
           {
@@ -310,84 +310,91 @@
             "title": "Kunci kolom members dan aturan pemilik",
             "description": "Cegah eskalasi peran dan perpindahan keluarga lewat client (PRD §2, §7.1).",
             "details": "Trigger BEFORE UPDATE members: tolak perubahan role, user_id, family_id kecuali dari fungsi security definer; anggota non-pemilik hanya boleh mengubah display_name/avatar_color baris miliknya; pemilik boleh mengubah display_name anggota lain dan anggota tanpa login. Pemilik tidak bisa menurunkan perannya sendiri, menghapus dirinya, atau keluar. Tepat satu owner per keluarga (unique partial index family_id where role='owner').",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 4,
             "testStrategy": "Anggota: update role/family_id/user_id → error; update display_name orang lain → 0 baris. Pemilik: update role sendiri → error; delete diri → 0 baris.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T16:59:39.057Z"
           },
           {
             "id": 2,
             "title": "Integritas transaksi",
             "description": "member_id restrict, kolom immutable, updated_at otomatis.",
             "details": "FK transactions.member_id → on delete restrict (anggota bertransaksi tidak bisa dihapus, login maupun tanpa login). Trigger: created_by & family_id tidak bisa diubah setelah insert; updated_at = now() saat update. Opsional: tolak occurred_at di masa depan (toleransi beberapa menit).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 4,
             "testStrategy": "Hapus member bertransaksi → error FK; update created_by → error; updated_at berubah setelah update.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T16:59:39.133Z"
           },
           {
             "id": 3,
             "title": "Batas nominal",
             "description": "Maksimal Rp999.999.999.999 agar aman di number JavaScript.",
             "details": "Check constraint: transactions.amount ≤ 999999999999; budgets.amount ≤ 999999999999; wallets.opening_balance antara -999999999999 dan 999999999999.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 4,
             "testStrategy": "Insert amount 1000000000000 → error.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T16:59:39.223Z"
           },
           {
             "id": 4,
             "title": "Constraint allocation dan kunci kind kategori",
             "description": "Validasi families.allocation; categories.kind tidak berubah bila terpakai.",
             "details": "Check: allocation berisi tepat kunci kebutuhan, tabungan, investasi, keinginan; masing-masing integer 0–100; total 100. Trigger: tolak update categories.kind jika kategori dipakai transactions atau budgets. Bucket hanya untuk kind expense.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 4,
             "testStrategy": "allocation total 90 → error; kunci tambahan → error; ubah kind kategori terpakai → error.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T16:59:39.306Z"
           },
           {
             "id": 5,
             "title": "Rate limit join_family",
             "description": "Cegah tebak kode undangan (PRD §3).",
             "details": "Tabel join_attempts (user_id, attempted_at, success) dengan RLS tanpa policy client. join_family mencatat percobaan; jika ≥ 10 percobaan gagal dalam 1 jam → raise 'Terlalu banyak percobaan, coba lagi nanti'. Kode dicocokkan tanpa peka huruf besar/kecil (upper(trim)).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 4,
             "testStrategy": "10 kode salah lalu kode benar dalam 1 jam → ditolak; setelah 1 jam → berhasil.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T16:59:39.397Z"
           },
           {
             "id": 6,
             "title": "Dompet & kategori khusus pemilik",
             "description": "Terapkan keputusan PRD v1.2 §7.1: tambah/ubah/arsip/hapus dompet & kategori hanya pemilik.",
             "details": "Drop lalu buat ulang policy wallets_insert/update dan categories_insert/update dengan syarat family_id = my_family_id() and is_family_owner(); select tetap untuk semua anggota. Tambah penjagaan DB: arsip dompet hanya jika saldo 0 dan bukan dompet aktif terakhir (trigger BEFORE UPDATE is_archived, PRD §7.1, F3).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 4,
             "testStrategy": "Anggota: insert/update wallets & categories → 0 baris/ditolak; pemilik berhasil. Arsip dompet bersaldo → error.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T16:59:39.475Z"
           },
           {
             "id": 7,
             "title": "RPC net_worth_series",
             "description": "Riwayat kekayaan bersih per akhir bulan WIB (PRD §7).",
             "details": "net_worth_series(p_months int) returns table(month date, net_worth bigint): saldo awal semua dompet (termasuk terarsip) + efek transaksi dengan occurred_at ≤ akhir bulan WIB. security invoker (hormati RLS), grant ke authenticated. Pertimbangkan juga monthly_totals(p_months) untuk pemasukan/pengeluaran per bulan (tren 12 bulan).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 4,
             "testStrategy": "Bandingkan dengan hitungan manual dari data uji 3 bulan.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T16:59:39.568Z"
           },
           {
             "id": 8,
             "title": "Uji RLS otomatis di supabase/tests/",
             "description": "Bukti aturan berlaku saat Supabase dipanggil langsung (PRD §10, §11).",
             "details": "Skrip SQL (pgTAP via `supabase test db`, atau set local role authenticated + request.jwt.claims). Fixture: keluarga A (pemilik + anggota) dan keluarga B. Skenario: isolasi select/insert/update/delete semua tabel & storage receipts antar keluarga; hak ubah/hapus transaksi (pembuat atau pemilik); semua skenario subtask 1–6.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1,
               2,
@@ -397,23 +404,25 @@
               6
             ],
             "parentTaskId": 4,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T16:59:39.658Z"
           },
           {
             "id": 9,
             "title": "Perbarui BUILD_PLAN, jalankan db:push dan db:types",
             "description": "Tambahkan langkah hardening di BUILD_PLAN dan geser nomor migrasi Tahap 2/3.",
             "details": "0003_bills, 0004_investments, 0005_goals, 0006_debts, 0007_zakat. Jalankan npm run db:push lalu npm run db:types.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               7,
               8
             ],
             "parentTaskId": 4,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T16:59:39.750Z"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-15T16:59:39.750Z"
       },
       {
         "id": "5",
@@ -575,7 +584,7 @@
             "id": 7,
             "title": "/onboarding: Gabung keluarga",
             "description": "rpc join_family (F2).",
-            "details": "Input kode 8 karakter (tidak peka huruf besar/kecil) → rpc join_family. Pesan: \"Kode undangan tidak ditemukan\", \"Anda sudah tergabung dalam keluarga\", pesan rate limit dari 0002.",
+            "details": "Input kode 8 karakter (tidak peka huruf besar/kecil) → rpc join_family. Kontrak 0002: kode salah mengembalikan NULL (bukan error, agar percobaan tercatat) → tampilkan \"Kode undangan tidak ditemukan\". Error lain: \"Anda sudah tergabung dalam keluarga\", \"Terlalu banyak percobaan. Coba lagi dalam 1 jam\".",
             "status": "pending",
             "dependencies": [
               6
@@ -1080,7 +1089,7 @@
             "id": 2,
             "title": "lib/queries/dashboard.ts",
             "description": "Agregat untuk bulan terpilih.",
-            "details": "Kekayaan bersih sekarang (dompet aktif), net_worth_series 6 bulan, monthly totals 12 bulan, pengeluaran per kategori bulan ini & lalu, 5 transaksi terbaru. Paralelkan query (Promise.all).",
+            "details": "Kekayaan bersih sekarang (dompet aktif), net_worth_series 6 bulan, monthly totals 12 bulan, pengeluaran per kategori bulan ini & lalu, 5 transaksi terbaru. Paralelkan query (Promise.all). RPC tersedia (0002): net_worth_series(p_months, p_end_month) dan monthly_totals(p_months, p_end_month), bulan dalam WIB.",
             "status": "pending",
             "dependencies": [
               1
@@ -1937,9 +1946,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-15T16:49:10.533Z",
+      "lastModified": "2026-12-15T16:59:39.751Z",
       "taskCount": 22,
-      "completedCount": 1,
+      "completedCount": 3,
       "tags": [
         "master"
       ]

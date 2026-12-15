@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Berkas buatan ekstensi editor, bukan kode proyek:
+    ".github/modernize/**",
   ]),
 ]);
 

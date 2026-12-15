@@ -45,7 +45,7 @@ design/stitch/              # desain referensi (HTML Stitch), hanya dibaca
 4. **Tanggal** dihitung di zona `Asia/Jakarta`. Format: `14 Des 2026`, `Hari ini`, `Kemarin`.
 5. **Teks UI 100% Bahasa Indonesia.** Nama variabel, fungsi, dan file dalam bahasa Inggris.
 6. **Keamanan.** Semua akses data lewat Supabase client dengan sesi user (RLS yang menjaga). Jangan pernah memakai secret/service_role key di kode app. Validasi setiap input Server Action dengan zod. Ambil `family_id` dari `my_family_id()`/data member, jangan dari input client.
-7. **Database.** Perubahan skema = file migrasi baru di `supabase/migrations/`, lalu `npm run db:types`. Setiap tabel baru wajib `family_id` + RLS seperti di `0001_init.sql`.
+7. **Database.** Perubahan skema = file migrasi baru di `supabase/migrations/`, lalu `npm run db:types`. Setiap tabel baru wajib `family_id` + RLS seperti di `0001_init.sql`, hak kolom seperti `0002_hardening.sql`, dan uji di `supabase/tests/` (`npm run test:db`).
 8. **Baca di Server Component, tulis lewat Server Action** + `revalidatePath`. Komponen interaktif/grafik saja yang `'use client'`.
 9. **Warna** pakai token (`text-income`, `bg-expense-container`, `bg-cat-food-bg`, …). Jangan hardcode hex di komponen.
 10. Kerjakan **satu langkah dari BUILD_PLAN** per sesi, jalankan `npm run lint && npm run typecheck && npm test` sebelum selesai, lalu commit.
@@ -55,6 +55,7 @@ design/stitch/              # desain referensi (HTML Stitch), hanya dibaca
 - `npm run lint`, `npm run typecheck`, `npm test`
 - `npm run db:push` — `supabase db push --db-url` dengan kredensial dari `.env.db.local` (tanpa `supabase login`/`link`; lihat `.env.db.example`)
 - `npm run db:types` — `supabase gen types typescript --project-id` → `lib/database.types.ts` (butuh `SUPABASE_ACCESS_TOKEN` di `.env.db.local`)
+- `npm run test:db` — uji RLS/integritas di `supabase/tests/*.sql` terhadap database (selalu di-rollback); `-- --preload=supabase/migrations/<file>.sql` untuk menguji migrasi sebelum di-push
 - `npm run tm -- <perintah>` — Task Master (`list`, `next`, `show <id>`, `set-status`)
 - `.env.db.local` berisi kunci rahasia khusus CLI: jangan dibaca oleh kode aplikasi dan jangan di-commit.
 
