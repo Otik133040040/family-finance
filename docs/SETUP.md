@@ -9,21 +9,12 @@ Waktu: ±45 menit. Semua layanan memakai paket gratis.
 4. **Supabase CLI**: dipakai lewat `npx supabase ...` (tidak perlu install global).
 
 ## 1. Buat proyek Next.js
+Sudah dikerjakan di repo ini (Next.js 16, paket `family-finance`). `create-next-app` menolak folder yang sudah berisi file, jadi proyek dibuat di folder sementara lalu disalin ke root repo:
 ```bash
-npx create-next-app@latest dompet-keluarga --ts --tailwind --eslint --app --use-npm --no-src-dir --import-alias "@/*"
-cd dompet-keluarga
+npx create-next-app@latest family-finance --ts --tailwind --eslint --app --use-npm --no-src-dir --import-alias "@/*" --turbopack --no-react-compiler --skip-install
 ```
-Lalu salin isi paket PRD ini ke folder proyek:
-```
-dompet-keluarga/
-  AGENTS.md
-  CLAUDE.md
-  PRD.md
-  docs/SETUP.md, docs/BUILD_PLAN.md
-  design/stitch/...
-  supabase/migrations/0001_init.sql
-```
-Buka foldernya di VS Code: `code .`
+Yang disalin: `app/`, `public/`, `package.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `next-env.d.ts`. `README.md` dan `.gitignore` milik repo dipertahankan; blok aturan Next.js dari `AGENTS.md` bawaan ditempel di akhir `AGENTS.md` (blok itu ditulis ulang oleh `next dev`).
+Lalu `npm install` dan buka foldernya di VS Code: `code .`
 
 ## 2. GitHub
 1. Buat akun di https://github.com (jika belum).
