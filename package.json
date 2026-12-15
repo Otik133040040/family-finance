@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "tm": "npx -y -p task-master-ai@0.43.1 -p @supabase/supabase-js@2.119.2 task-master"
+    "tm": "npx -y -p task-master-ai@0.43.1 -p @supabase/supabase-js@2.119.2 task-master",
+    "db:push": "node scripts/supabase.mjs push",
+    "db:types": "node scripts/supabase.mjs types"
   },
   "dependencies": {
     "next": "16.5.1",

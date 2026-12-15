@@ -53,8 +53,10 @@ design/stitch/              # desain referensi (HTML Stitch), hanya dibaca
 ## Perintah
 - `npm run dev` — jalankan lokal (http://localhost:3000)
 - `npm run lint`, `npm run typecheck`, `npm test`
-- `npm run db:push` — `supabase db push` ke proyek yang sudah di-link
-- `npm run db:types` — `supabase gen types typescript --linked > lib/database.types.ts`
+- `npm run db:push` — `supabase db push --db-url` dengan kredensial dari `.env.db.local` (tanpa `supabase login`/`link`; lihat `.env.db.example`)
+- `npm run db:types` — `supabase gen types typescript --project-id` → `lib/database.types.ts` (butuh `SUPABASE_ACCESS_TOKEN` di `.env.db.local`)
+- `npm run tm -- <perintah>` — Task Master (`list`, `next`, `show <id>`, `set-status`)
+- `.env.db.local` berisi kunci rahasia khusus CLI: jangan dibaca oleh kode aplikasi dan jangan di-commit.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

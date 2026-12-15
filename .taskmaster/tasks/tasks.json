@@ -206,35 +206,38 @@
             "title": "Buat proyek Supabase dan atur Auth",
             "description": "Proyek gratis, email + password tanpa konfirmasi.",
             "details": "Region terdekat (Singapura). Auth → Providers → Email: matikan Confirm email; panjang password minimal 8. Catat Project URL & publishable key.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 3,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T16:22:27.752Z"
           },
           {
             "id": 2,
             "title": "Link Supabase CLI dan script db",
             "description": "npm run db:push dan db:types tersedia.",
             "details": "npx supabase login; npx supabase link --project-ref …; package.json: `db:push` = supabase db push, `db:types` = supabase gen types typescript --linked > lib/database.types.ts.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 3,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T16:49:10.452Z"
           },
           {
             "id": 3,
             "title": "Jalankan migrasi 0001_init.sql",
             "description": "Skema Tahap 1 + RLS + bucket receipts.",
             "details": "npm run db:push. Periksa bucket privat `receipts` (5 MB, jpg/png/webp).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               2
             ],
             "parentTaskId": 3,
             "testStrategy": "Table Editor menampilkan families, members, wallets, categories, transactions, budgets; view wallet_balances ada.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T16:49:10.532Z"
           },
           {
             "id": 4,
@@ -267,12 +270,13 @@
             "title": "URL Configuration Auth",
             "description": "Tautan reset password mengarah ke situs yang benar.",
             "details": "Supabase → Auth → URL Configuration: Site URL produksi; Redirect URLs: http://localhost:3000/** dan https://<proyek>*.vercel.app/** (preview).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               5
             ],
             "parentTaskId": 3,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-15T16:25:24.664Z"
           },
           {
             "id": 7,
@@ -287,7 +291,7 @@
             "parentId": "undefined"
           }
         ],
-        "updatedAt": "2026-12-15T16:18:06.329Z"
+        "updatedAt": "2026-12-15T16:49:10.532Z"
       },
       {
         "id": "4",
@@ -1933,7 +1937,7 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-15T16:18:06.329Z",
+      "lastModified": "2026-12-15T16:49:10.533Z",
       "taskCount": 22,
       "completedCount": 1,
       "tags": [
