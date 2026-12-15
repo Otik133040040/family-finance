@@ -1,6 +1,7 @@
 # PRD — Dompet Keluarga
 
-> Product Requirements Document · versi 1.1 · 15 Des 2026
+> Product Requirements Document · versi 1.2 · 15 Des 2026
+> v1.2: keputusan hak kelola dompet & kategori (khusus pemilik), aturan transfer di amplop alokasi, dan saldo dompet investasi (menutup pertanyaan terbuka #7).
 > v1.1: menutup celah keamanan peran & data, menambah aturan kasus tepi (§7.1), alur callback auth, dan pertanyaan terbuka baru.
 > Aplikasi pencatat keuangan keluarga Indonesia. Satu web app responsif (HP, tablet, laptop) di Vercel + Supabase.
 > Dokumen ini ditulis supaya bisa dibaca manusia **dan** dipakai sebagai konteks oleh AI coding agent (Claude Code / Copilot) di VS Code.
@@ -168,11 +169,12 @@ Skema SQL Tahap 1 ada di `supabase/migrations/0001_init.sql`, ditambah `0002_har
 
 **Rumus penting**
 - **Saldo dompet**: dari view `wallet_balances`.
-- **Kekayaan bersih (Tahap 1)**: jumlah saldo semua dompet yang tidak diarsipkan. **Tahap 2**: saldo dompet non-investasi + nilai `investment_holdings` − sisa utang (Tahap 3) + sisa piutang (Tahap 3).
+- **Kekayaan bersih (Tahap 1)**: jumlah saldo semua dompet yang tidak diarsipkan. **Tahap 2**: saldo dompet non-investasi + saldo dompet investasi (lihat di bawah) − sisa utang (Tahap 3) + sisa piutang (Tahap 3).
+- **Saldo dompet investasi (Tahap 2)**: kas belum diinvestasikan + nilai investasi. Kas = saldo dari transaksi (`wallet_balances`) − total beli + total jual (`investment_trades`). Nilai investasi = jumlah `current_value` holding di dompet itu. Transfer ke dompet investasi menambah kas; membeli memindahkan kas ke holding tanpa mengubah kekayaan bersih; kekayaan bersih baru berubah saat nilai diperbarui.
 - **Perubahan bulan ini** (`+Rp6.450.000`, `+4,5%`): kekayaan bersih sekarang dibanding akhir bulan lalu.
 - **Pemasukan/Pengeluaran/Sisa bulan ini**: jumlah transaksi income/expense di bulan terpilih (transfer tidak dihitung). Sisa = pemasukan − pengeluaran.
 - **Pemakaian anggaran**: jumlah expense di kategori itu pada bulan itu ÷ anggaran. Status: < 80% normal (teal), 80–99% "Mendekati batas"/"Hampir penuh" (oranye), ≥ 100% "Melebihi batas RpX" (merah).
-- **Amplop alokasi gaji**: alokasi = total pemasukan bulan ini × persen. Terpakai untuk *kebutuhan/keinginan* = expense di kategori dengan bucket itu. Terpakai untuk *tabungan/investasi* = expense di kategori bucket itu + transfer masuk ke dompet bertipe `savings`/`investment`. Sisa = alokasi − terpakai.
+- **Amplop alokasi gaji**: alokasi = total pemasukan bulan ini × persen. Terpakai untuk *kebutuhan/keinginan* = expense di kategori dengan bucket itu. Terpakai untuk *tabungan/investasi* = expense di kategori bucket itu + transfer masuk ke dompet bertipe `savings`/`investment` **dari dompet yang bukan** `savings`/`investment` (pindah antar dompet tabungan/investasi tidak dihitung, supaya tidak dobel). Transfer keluar dari dompet tabungan/investasi tidak mengurangi terpakai. Sisa = alokasi − terpakai.
 - **Insight** ("Pengeluaran makan naik 30% dari bulan lalu"): kategori dengan kenaikan persen terbesar dibanding bulan lalu (minimal Rp100.000 selisih). Jika tidak ada, sembunyikan kartu.
 - **Saran nabung** (Tahap 2): (target − terkumpul) ÷ sisa bulan sampai tanggal target, dibulatkan ke atas ke Rp25.000. Jika tanggal target sudah lewat atau tinggal < 1 bulan → sisa kekurangan ditampilkan sekaligus. Jika sudah tercapai → "Target tercapai".
 - **Kekayaan bersih pada tanggal tertentu** (untuk "perubahan bulan ini" dan grafik 6 bulan): saldo awal semua dompet + efek transaksi dengan `occurred_at` ≤ akhir bulan itu (WIB). View `wallet_balances` hanya memberi saldo *sekarang*, jadi riwayat dihitung lewat fungsi SQL/RPC (mis. `net_worth_series(p_months int)`) atau query agregat per bulan, bukan dengan memanggil view berulang. Untuk riwayat, semua dompet (termasuk yang sekarang diarsipkan) ikut dihitung.
@@ -188,6 +190,7 @@ Skema SQL Tahap 1 ada di `supabase/migrations/0001_init.sql`, ditambah `0002_har
 - `transactions.amount` dan nominal lain: maksimal Rp999.999.999.999 (validasi zod + check constraint), supaya aman di `number` JavaScript.
 - `receipt_path` harus diawali `{family_id}/` milik user (validasi di Server Action).
 - Pembatasan percobaan `join_family` (lihat §3).
+- `wallets` dan `categories`: tambah, ubah, arsipkan, hapus **khusus pemilik** (policy `is_family_owner()`). Anggota hanya membaca dan memakainya saat mencatat transaksi.
 
 **Dompet & kategori yang diarsipkan**
 - Tidak muncul di pilihan saat mencatat transaksi baru, tetapi tetap tampil pada transaksi lama, laporan, dan filter.
@@ -284,7 +287,7 @@ Format: **[ID] Fitur** — kriteria yang harus benar sebelum fitur dianggap sele
 - [ ] User dari keluarga A tidak bisa melihat data keluarga B dengan cara apa pun (dijamin RLS; diuji dengan 2 akun).
 
 **F3. Dompet**
-- [ ] Tambah/ubah/arsipkan dompet: nama, tipe (Tunai, Bank, E-Wallet, Investasi, Tabungan), saldo awal.
+- [ ] Pemilik bisa tambah/ubah/arsipkan dompet (anggota hanya melihat): nama, tipe (Tunai, Bank, E-Wallet, Investasi, Tabungan), saldo awal.
 - [ ] Saldo tiap dompet dihitung otomatis dari transaksi.
 - [ ] Beranda menampilkan kartu dompet sesuai desain (label tipe, nama, saldo) + "Lihat semua" ke `/dompet`.
 - [ ] Dompet yang punya transaksi tidak bisa dihapus, hanya diarsipkan. Arsip hanya jika saldo Rp0; dompet terarsip bisa dipulihkan.
@@ -336,7 +339,7 @@ Format: **[ID] Fitur** — kriteria yang harus benar sebelum fitur dianggap sele
 **F8. Lainnya & pengaturan**
 - [ ] Halaman Lainnya (HP/tablet) sesuai desain: kartu keluarga (nama, daftar anggota), menu ke semua fitur.
 - [ ] Pengaturan: ubah nama tampilan, ubah password, nama keluarga (pemilik), logout.
-- [ ] Kelola kategori: tambah, ubah nama/ikon/warna/bucket, arsipkan.
+- [ ] Kelola kategori (khusus pemilik): tambah, ubah nama/ikon/warna/bucket, arsipkan.
 
 ### Tahap 2
 
@@ -346,7 +349,7 @@ Format: **[ID] Fitur** — kriteria yang harus benar sebelum fitur dianggap sele
 - [ ] Daftar Kepemilikan Aset: nama produk, jenis, unit/lot/gram, nilai saat ini, imbal hasil % (hijau/merah).
 - [ ] Tombol Beli / Jual: mencatat trade; opsi otomatis membuat transfer dari dompet bank ke dompet investasi (atau sebaliknya).
 - [ ] "Perbarui nilai": input nilai terkini per produk; tersimpan di riwayat. Grafik "Riwayat Nilai Portofolio" 6 bulan dari riwayat itu.
-- [ ] Saldo dompet bertipe Investasi di Beranda = total nilai holding di dompet itu.
+- [ ] Saldo dompet bertipe Investasi = kas belum diinvestasikan + nilai holding (rumus di §7). Halaman Investasi dan kartu dompet menampilkan "Nilai investasi" dan "Kas belum diinvestasikan"; kas minus memberi peringatan, tidak diblokir.
 
 **F10. Target tabungan**
 - [ ] Total Terkumpul + jumlah target aktif.
@@ -400,4 +403,4 @@ Format: **[ID] Fitur** — kriteria yang harus benar sebelum fitur dianggap sele
 4. Domain sendiri atau cukup `*.vercel.app`?
 5. Pengalihan kepemilikan keluarga (mis. pemilik ingin menyerahkan ke pasangan) dan anggota keluar dari keluarga sendiri. (Saat ini: tidak ada; hanya pemilik yang bisa menghapus anggota.)
 6. Hapus akun / hapus keluarga beserta semua datanya (relevan untuk privasi). (Saat ini: tidak ada di MVP; minimal sediakan ekspor di Tahap 3.)
-7. Tahap 2: saldo dompet investasi = nilai holding, sehingga transfer ke dompet investasi tidak lagi langsung menambah saldonya. Perlu dipastikan selisih antara uang masuk (transfer) dan nilai holding ditampilkan sebagai "kas belum diinvestasikan" atau diabaikan.
+7. ~~Tahap 2: saldo dompet investasi vs nilai holding.~~ **Diputuskan (v1.2):** saldo dompet investasi = kas belum diinvestasikan + nilai holding (lihat rumus di §7).

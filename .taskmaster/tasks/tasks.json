@@ -1,0 +1,1807 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": "1",
+        "title": "Scaffold proyek Next.js 16",
+        "description": "Buat proyek Next.js 16 (TypeScript strict, Tailwind v4, ESLint, App Router) di root repo yang sudah berisi PRD dan desain.",
+        "status": "done",
+        "priority": "high",
+        "dependencies": [],
+        "details": "create-next-app dijalankan di folder sementara lalu disalin ke root repo (README.md dan .gitignore lama dipertahankan). Blok aturan Next.js ditempel di akhir AGENTS.md. Script typecheck = `next typegen && tsc --noEmit`. Commit 3e23b98, sudah di-push.",
+        "testStrategy": "npm run lint, typecheck, build lulus; npm run dev membalas HTTP 200 di /.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Jalankan create-next-app di folder sementara",
+            "description": "Hindari penolakan create-next-app pada folder yang tidak kosong.",
+            "details": "Paket `family-finance`: --ts --tailwind --eslint --app --use-npm --no-src-dir --import-alias \"@/*\" --turbopack.",
+            "status": "done",
+            "dependencies": [],
+            "parentTaskId": 1
+          },
+          {
+            "id": 2,
+            "title": "Salin hasil scaffold ke root repo",
+            "description": "Gabungkan tanpa menimpa berkas proyek.",
+            "details": "Salin app/, public/, package.json, tsconfig.json, next.config.ts, eslint.config.mjs, next-env.d.ts. Pertahankan README.md dan .gitignore; tempel blok nextjs-agent-rules ke AGENTS.md.",
+            "status": "done",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 1
+          },
+          {
+            "id": 3,
+            "title": "Script typecheck dan verifikasi",
+            "description": "Tipe rute Next.js dibuat sebelum tsc.",
+            "details": "`typecheck`: next typegen && tsc --noEmit. Jalankan lint, typecheck, build, dev.",
+            "status": "done",
+            "dependencies": [
+              2
+            ],
+            "parentTaskId": 1
+          },
+          {
+            "id": 4,
+            "title": "Perbarui docs/SETUP.md bagian 1, commit, push",
+            "description": "Dokumentasikan cara scaffold.",
+            "details": "Commit `chore: scaffold Next.js 16`, push ke origin/main.",
+            "status": "done",
+            "dependencies": [
+              3
+            ],
+            "parentTaskId": 1
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "2",
+        "title": "Fondasi: shadcn/ui, design system, format uang & tanggal (BUILD_PLAN Langkah 1)",
+        "description": "Pasang dependensi inti, shadcn/ui, seluruh token design system Stitch di globals.css, font & ikon, serta utilitas uang/tanggal dengan tes Vitest.",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [
+          "1"
+        ],
+        "details": "Rujukan: AGENTS.md, PRD §4 (stack), §6 (design system), §7.1 (aturan waktu & batas nominal), design/stitch/dompet_keluarga_design_system.md.\nPrinsip: nama token sama dengan Stitch supaya kelas HTML Stitch bisa disalin hampir apa adanya; tidak ada hex di komponen (AGENTS aturan 9); uang selalu lewat formatRupiah dan tabular-nums (aturan 3); tanggal dihitung di Asia/Jakarta (aturan 4). Mode gelap tidak di MVP.",
+        "testStrategy": "npm test lulus untuk lib/format.ts, lib/money.ts, lib/dates.ts. /dev/tokens menampilkan semua warna, skala teks, radius, bayangan. npm run lint && npm run typecheck lulus.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Install dependensi inti dan Vitest",
+            "description": "Tambahkan pustaka yang ditetapkan PRD §4.",
+            "details": "npm install @supabase/ssr @supabase/supabase-js zod react-hook-form @hookform/resolvers date-fns recharts sonner; dev: vitest. Script `test`: vitest run; vitest.config.ts dengan alias @/ dan environment node. Pastikan `npm run lint && npm run typecheck && npm test` bisa dijalankan.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 2,
+            "testStrategy": "npm test berjalan (minimal satu tes contoh)."
+          },
+          {
+            "id": 2,
+            "title": "Inisialisasi shadcn/ui dan komponen dasar",
+            "description": "Siapkan components/ui untuk Tailwind v4.",
+            "details": "npx shadcn init; tambah button, input, label, dialog, sheet, select, popover, calendar, tabs, dropdown-menu, sonner, skeleton, progress, avatar, alert-dialog, tooltip. Calendar memakai locale id dari date-fns.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 2
+          },
+          {
+            "id": 3,
+            "title": "Token warna di @theme",
+            "description": "Pindahkan semua warna Stitch ke app/globals.css.",
+            "details": "Minimal: brand-teal #0F9D8A (aksen, tab aktif, FAB), primary #00685B (tombol berteks), background #F5FBF8, kartu #FFFFFF, income #15803D, expense #DC2626, transfer #2563EB, warning #C2410C, beserta varian *-container; warna kategori food/transport/bills/edu/health/shopping (bg + fg, mis. bg-cat-food-bg); surface-container-*, outline, outline-variant, on-surface, on-surface-variant sesuai Stitch. Petakan variabel shadcn (--primary, --background, --card, --border, --ring, --destructive) ke token ini.",
+            "status": "pending",
+            "dependencies": [
+              2
+            ],
+            "parentTaskId": 2,
+            "testStrategy": "Kelas text-income, bg-expense-container, bg-cat-food-bg ter-generate dan tampil di /dev/tokens."
+          },
+          {
+            "id": 4,
+            "title": "Tipografi, radius, bayangan, gerak",
+            "description": "Lengkapi token non-warna dari design system.",
+            "details": "Inter via next/font/google; skala teks display-lg 36/28px s.d. label-sm 11px sesuai Stitch; utilitas tabular-nums untuk angka. Radius: kartu 16px, baris/input 12px, bottom sheet 24px, pill/avatar full; --radius shadcn diselaraskan. Bayangan kartu: 0 2px 12px rgba(23,29,27,0.05) + border 1px outline-variant. Durasi gerak: 120ms tap/tab, 250ms sheet & progress bar.",
+            "status": "pending",
+            "dependencies": [
+              3
+            ],
+            "parentTaskId": 2
+          },
+          {
+            "id": 5,
+            "title": "Material Symbols dan komponen Icon",
+            "description": "Ikon sesuai desain (restaurant, payments, ...).",
+            "details": "Muat font Material Symbols Outlined (variable, FILL axis). components/ui/icon.tsx: <Icon name=\"restaurant\" filled? size? className? />, aria-hidden default, label opsional.",
+            "status": "pending",
+            "dependencies": [
+              4
+            ],
+            "parentTaskId": 2
+          },
+          {
+            "id": 6,
+            "title": "lib/money.ts: konstanta & skema nominal",
+            "description": "Satu sumber batas nominal.",
+            "details": "MAX_AMOUNT = 999_999_999_999 (PRD §7.1); amountSchema zod (integer, > 0, ≤ MAX_AMOUNT) dan nonNegativeAmountSchema (≥ 0) untuk saldo awal/anggaran. Parser input teks \"50.000\" → 50000.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 2,
+            "testStrategy": "Tes batas: 0, 1, MAX_AMOUNT, MAX_AMOUNT+1, desimal, negatif, string berformat."
+          },
+          {
+            "id": 7,
+            "title": "lib/format.ts + tes",
+            "description": "Format uang dan tanggal Indonesia.",
+            "details": "formatRupiah(n, {sign?: 'income'|'expense'|'transfer'}) → Rp1.500.000, +Rp8.500.000, -Rp45.000, transfer tanpa tanda; tanpa spasi, titik ribuan, tanpa desimal; nilai negatif → -Rp…. formatRupiahCompact → Rp18,5 jt / 11,2 jt (dan rb/M bila perlu). formatPercent → +4,5%. formatTanggal → 14 Des 2026; formatTanggalRelatif → Hari ini / Kemarin / 12 Des 2026; formatJam → 12:30; formatJatuhTempo → Jatuh tempo 20 Des. Semua di zona Asia/Jakarta.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 2,
+            "testStrategy": "Tes setiap contoh di PRD §6; Hari ini/Kemarin di sekitar tengah malam WIB (UTC+7)."
+          },
+          {
+            "id": 8,
+            "title": "lib/dates.ts + tes",
+            "description": "Batas waktu dan bulan terpilih di Asia/Jakarta.",
+            "details": "startOfMonthWIB/endOfMonthWIB(YYYY-MM) sebagai timestamptz; todayWIB(); parseMonthParam('?bulan=YYYY-MM') dengan default bulan berjalan WIB dan validasi format; clampMonth(maks bulan berjalan atau +1 bulan untuk Anggaran); prev/nextMonth; monthsBack(n) untuk grafik; resolveOccurredAt(date): tanggal = hari ini → jam sekarang WIB, selain itu 12:00 WIB; isFutureDateWIB().",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 2,
+            "testStrategy": "Tes pergantian bulan/tahun, Desember→Januari, 31 Jan 23:30 WIB, tanggal masa depan."
+          },
+          {
+            "id": 9,
+            "title": "Halaman sementara /dev/tokens",
+            "description": "Pratinjau visual design system.",
+            "details": "Tampilkan palet warna, skala teks, radius, bayangan, contoh Icon dan contoh formatRupiah. Dihapus di task rilis MVP.",
+            "status": "pending",
+            "dependencies": [
+              3,
+              4,
+              5,
+              7
+            ],
+            "parentTaskId": 2
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "3",
+        "title": "Setup Supabase & Vercel (docs/SETUP.md bagian 3–5)",
+        "description": "Buat proyek Supabase, atur Auth, jalankan migrasi awal, isi env lokal, hubungkan repo GitHub ke Vercel.",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [
+          "1"
+        ],
+        "details": "Dikerjakan manual oleh pemilik proyek mengikuti docs/SETUP.md. PRD §3: registrasi langsung aktif (Confirm email dimatikan); lupa password tetap lewat email. PRD §4/§10: hanya publishable key di app; secret/service_role key tidak pernah di repo, env Vercel, atau kode. Catatan biaya: proyek Supabase gratis dijeda setelah ±1 minggu tanpa aktivitas.",
+        "testStrategy": "npm run db:push sukses; tabel & bucket receipts terlihat di dashboard; deploy Vercel hijau; .env.local tidak ter-commit.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat proyek Supabase dan atur Auth",
+            "description": "Proyek gratis, email + password tanpa konfirmasi.",
+            "details": "Region terdekat (Singapura). Auth → Providers → Email: matikan Confirm email; panjang password minimal 8. Catat Project URL & publishable key.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 3
+          },
+          {
+            "id": 2,
+            "title": "Link Supabase CLI dan script db",
+            "description": "npm run db:push dan db:types tersedia.",
+            "details": "npx supabase login; npx supabase link --project-ref …; package.json: `db:push` = supabase db push, `db:types` = supabase gen types typescript --linked > lib/database.types.ts.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 3
+          },
+          {
+            "id": 3,
+            "title": "Jalankan migrasi 0001_init.sql",
+            "description": "Skema Tahap 1 + RLS + bucket receipts.",
+            "details": "npm run db:push. Periksa bucket privat `receipts` (5 MB, jpg/png/webp).",
+            "status": "pending",
+            "dependencies": [
+              2
+            ],
+            "parentTaskId": 3,
+            "testStrategy": "Table Editor menampilkan families, members, wallets, categories, transactions, budgets; view wallet_balances ada."
+          },
+          {
+            "id": 4,
+            "title": "Env lokal dan .env.example",
+            "description": "Konfigurasi koneksi tanpa membocorkan kunci.",
+            "details": ".env.local berisi NEXT_PUBLIC_SUPABASE_URL & NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (diabaikan git); .env.example tanpa nilai di-commit.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 3
+          },
+          {
+            "id": 5,
+            "title": "Hubungkan Vercel",
+            "description": "Auto-deploy dari GitHub, preview per branch.",
+            "details": "Import repo di Vercel (Framework Next.js), isi env yang sama untuk Production & Preview, deploy.",
+            "status": "pending",
+            "dependencies": [
+              4
+            ],
+            "parentTaskId": 3
+          },
+          {
+            "id": 6,
+            "title": "URL Configuration Auth",
+            "description": "Tautan reset password mengarah ke situs yang benar.",
+            "details": "Supabase → Auth → URL Configuration: Site URL produksi; Redirect URLs: http://localhost:3000/** dan https://<proyek>*.vercel.app/** (preview).",
+            "status": "pending",
+            "dependencies": [
+              5
+            ],
+            "parentTaskId": 3
+          },
+          {
+            "id": 7,
+            "title": "SMTP sendiri untuk email auth (opsional sebelum dipakai banyak orang)",
+            "description": "Hindari batas email bawaan Supabase.",
+            "details": "Pasang SMTP (mis. Resend) di Auth → SMTP Settings; sesuaikan template email reset ke Bahasa Indonesia.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 3
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "4",
+        "title": "Migrasi 0002_hardening.sql: integritas data & RLS (PRD §2, §7.1, §10)",
+        "description": "Tutup celah peran dan integritas data di level database, tambah RPC riwayat kekayaan bersih, dan tulis uji RLS otomatis.",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [
+          "3"
+        ],
+        "details": "PRD §10: RLS adalah batas keamanan utama — setiap aturan hak akses harus berlaku walau Supabase dipanggil langsung dari browser dengan publishable key. Celah di 0001_init.sql yang ditemukan:\n- members_update hanya mengecek family_id → anggota bisa `update members set role='owner'`.\n- transactions.member_id `on delete set null` (PRD minta restrict).\n- transactions.created_by/family_id bisa diubah lewat update.\n- Tidak ada check untuk families.allocation, batas nominal, categories.kind, rate limit join_family.\n- transactions.updated_at tidak diperbarui otomatis.\n- PRD §2/§7.1 (v1.2, diputuskan): kelola dompet & kategori khusus pemilik, tetapi policy insert/update wallets/categories di 0001 mengizinkan semua anggota.\nJangan mengubah 0001_init.sql; semua perubahan di file baru. Setelah ini penomoran migrasi Tahap 2/3 bergeser (0003_bills … 0007_zakat).",
+        "testStrategy": "Skrip di supabase/tests/ (2 keluarga; pemilik & anggota) lulus untuk semua skenario subtask. Termasuk uji F2: `update members set role='owner'` dari akun anggota ditolak.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Kunci kolom members dan aturan pemilik",
+            "description": "Cegah eskalasi peran dan perpindahan keluarga lewat client (PRD §2, §7.1).",
+            "details": "Trigger BEFORE UPDATE members: tolak perubahan role, user_id, family_id kecuali dari fungsi security definer; anggota non-pemilik hanya boleh mengubah display_name/avatar_color baris miliknya; pemilik boleh mengubah display_name anggota lain dan anggota tanpa login. Pemilik tidak bisa menurunkan perannya sendiri, menghapus dirinya, atau keluar. Tepat satu owner per keluarga (unique partial index family_id where role='owner').",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 4,
+            "testStrategy": "Anggota: update role/family_id/user_id → error; update display_name orang lain → 0 baris. Pemilik: update role sendiri → error; delete diri → 0 baris."
+          },
+          {
+            "id": 2,
+            "title": "Integritas transaksi",
+            "description": "member_id restrict, kolom immutable, updated_at otomatis.",
+            "details": "FK transactions.member_id → on delete restrict (anggota bertransaksi tidak bisa dihapus, login maupun tanpa login). Trigger: created_by & family_id tidak bisa diubah setelah insert; updated_at = now() saat update. Opsional: tolak occurred_at di masa depan (toleransi beberapa menit).",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 4,
+            "testStrategy": "Hapus member bertransaksi → error FK; update created_by → error; updated_at berubah setelah update."
+          },
+          {
+            "id": 3,
+            "title": "Batas nominal",
+            "description": "Maksimal Rp999.999.999.999 agar aman di number JavaScript.",
+            "details": "Check constraint: transactions.amount ≤ 999999999999; budgets.amount ≤ 999999999999; wallets.opening_balance antara -999999999999 dan 999999999999.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 4,
+            "testStrategy": "Insert amount 1000000000000 → error."
+          },
+          {
+            "id": 4,
+            "title": "Constraint allocation dan kunci kind kategori",
+            "description": "Validasi families.allocation; categories.kind tidak berubah bila terpakai.",
+            "details": "Check: allocation berisi tepat kunci kebutuhan, tabungan, investasi, keinginan; masing-masing integer 0–100; total 100. Trigger: tolak update categories.kind jika kategori dipakai transactions atau budgets. Bucket hanya untuk kind expense.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 4,
+            "testStrategy": "allocation total 90 → error; kunci tambahan → error; ubah kind kategori terpakai → error."
+          },
+          {
+            "id": 5,
+            "title": "Rate limit join_family",
+            "description": "Cegah tebak kode undangan (PRD §3).",
+            "details": "Tabel join_attempts (user_id, attempted_at, success) dengan RLS tanpa policy client. join_family mencatat percobaan; jika ≥ 10 percobaan gagal dalam 1 jam → raise 'Terlalu banyak percobaan, coba lagi nanti'. Kode dicocokkan tanpa peka huruf besar/kecil (upper(trim)).",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 4,
+            "testStrategy": "10 kode salah lalu kode benar dalam 1 jam → ditolak; setelah 1 jam → berhasil."
+          },
+          {
+            "id": 6,
+            "title": "Dompet & kategori khusus pemilik",
+            "description": "Terapkan keputusan PRD v1.2 §7.1: tambah/ubah/arsip/hapus dompet & kategori hanya pemilik.",
+            "details": "Drop lalu buat ulang policy wallets_insert/update dan categories_insert/update dengan syarat family_id = my_family_id() and is_family_owner(); select tetap untuk semua anggota. Tambah penjagaan DB: arsip dompet hanya jika saldo 0 dan bukan dompet aktif terakhir (trigger BEFORE UPDATE is_archived, PRD §7.1, F3).",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 4,
+            "testStrategy": "Anggota: insert/update wallets & categories → 0 baris/ditolak; pemilik berhasil. Arsip dompet bersaldo → error."
+          },
+          {
+            "id": 7,
+            "title": "RPC net_worth_series",
+            "description": "Riwayat kekayaan bersih per akhir bulan WIB (PRD §7).",
+            "details": "net_worth_series(p_months int) returns table(month date, net_worth bigint): saldo awal semua dompet (termasuk terarsip) + efek transaksi dengan occurred_at ≤ akhir bulan WIB. security invoker (hormati RLS), grant ke authenticated. Pertimbangkan juga monthly_totals(p_months) untuk pemasukan/pengeluaran per bulan (tren 12 bulan).",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 4,
+            "testStrategy": "Bandingkan dengan hitungan manual dari data uji 3 bulan."
+          },
+          {
+            "id": 8,
+            "title": "Uji RLS otomatis di supabase/tests/",
+            "description": "Bukti aturan berlaku saat Supabase dipanggil langsung (PRD §10, §11).",
+            "details": "Skrip SQL (pgTAP via `supabase test db`, atau set local role authenticated + request.jwt.claims). Fixture: keluarga A (pemilik + anggota) dan keluarga B. Skenario: isolasi select/insert/update/delete semua tabel & storage receipts antar keluarga; hak ubah/hapus transaksi (pembuat atau pemilik); semua skenario subtask 1–6.",
+            "status": "pending",
+            "dependencies": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "parentTaskId": 4
+          },
+          {
+            "id": 9,
+            "title": "Perbarui BUILD_PLAN, jalankan db:push dan db:types",
+            "description": "Tambahkan langkah hardening di BUILD_PLAN dan geser nomor migrasi Tahap 2/3.",
+            "details": "0003_bills, 0004_investments, 0005_goals, 0006_debts, 0007_zakat. Jalankan npm run db:push lalu npm run db:types.",
+            "status": "pending",
+            "dependencies": [
+              7,
+              8
+            ],
+            "parentTaskId": 4
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "5",
+        "title": "Supabase client, proxy, dan helper sesi (BUILD_PLAN Langkah 2)",
+        "description": "Client Supabase browser/server bertipe, proxy.ts untuk refresh sesi, helper sesi/peran, dan pemetaan error.",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [
+          "2",
+          "4"
+        ],
+        "details": "Rujukan: PRD §3, §4 (pola data), §7; AGENTS aturan 6 & 8. Baca dokumentasi di node_modules/next/dist/docs/ untuk proxy.ts Next.js 16. Baca data di Server Component, tulis lewat Server Action + revalidatePath. family_id selalu dari sesi (my_family_id()/data member), tidak pernah dari input client.",
+        "testStrategy": "npm run typecheck lulus; lib/database.types.ts berisi semua tabel termasuk dari 0002; proxy tidak berjalan untuk _next/static, _next/image, favicon, gambar.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Client browser dan server",
+            "description": "lib/supabase/client.ts dan server.ts.",
+            "details": "createBrowserClient<Database> dan createServerClient<Database> dengan cookies() async (getAll/setAll).",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 5
+          },
+          {
+            "id": 2,
+            "title": "proxy.ts + lib/supabase/proxy.ts",
+            "description": "Refresh sesi di setiap request (PRD §3 proteksi rute).",
+            "details": "updateSession memakai getClaims()/getUser(); matcher mengecualikan aset statis. Belum login di rute (app) → redirect /masuk (cek keluarga tetap di layout).",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 5
+          },
+          {
+            "id": 3,
+            "title": "Generate tipe database",
+            "description": "lib/database.types.ts dari skema terbaru.",
+            "details": "npm run db:types setelah 0002; jangan diedit manual (AGENTS).",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 5
+          },
+          {
+            "id": 4,
+            "title": "Helper sesi dan peran",
+            "description": "lib/queries/session.ts.",
+            "details": "getCurrentMember() → { user, member, family } | null, di-cache per request (React cache). requireMember() (redirect /masuk atau /onboarding) dan requireOwner() untuk Server Action.",
+            "status": "pending",
+            "dependencies": [
+              1,
+              3
+            ],
+            "parentTaskId": 5
+          },
+          {
+            "id": 5,
+            "title": "Pemetaan error ke Bahasa Indonesia",
+            "description": "lib/errors.ts.",
+            "details": "Petakan error Supabase Auth dan Postgres (unique, FK restrict, check constraint, raise exception RPC) ke pesan ramah; pola hasil Server Action { ok, error, fieldErrors }.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 5,
+            "testStrategy": "Tes Vitest pemetaan kode error umum."
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "6",
+        "title": "Auth & onboarding (BUILD_PLAN Langkah 3, PRD §3, F1, F2)",
+        "description": "Halaman masuk, daftar, lupa/reset password, callback auth, onboarding buat/gabung keluarga, proteksi rute, dan logout.",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [
+          "5"
+        ],
+        "details": "Gaya: kartu putih rounded di atas background mint, logo \"Dompet Keluarga\" dengan ikon account_balance_wallet, tombol primary; di desktop kartu di tengah. Semua aksi lewat Server Action + zod; pesan error Bahasa Indonesia. Satu akun = tepat satu keluarga.",
+        "testStrategy": "Akun A daftar → buat keluarga; akun B (incognito) daftar → gabung dengan kode huruf kecil; keduanya masuk ke /. Kode salah → \"Kode undangan tidak ditemukan\". Akses / tanpa login → /masuk. Alur reset password end-to-end. Parameter next eksternal ditolak (bukan open redirect).",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Layout grup (auth) dan AuthCard",
+            "description": "Kerangka halaman auth.",
+            "details": "app/(auth)/layout.tsx; AuthCard dengan logo; form react-hook-form + zodResolver; tombol dengan state loading; label untuk semua input (aksesibilitas).",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 6
+          },
+          {
+            "id": 2,
+            "title": "/daftar",
+            "description": "Registrasi langsung aktif (F1).",
+            "details": "Field nama, email, password (min 8). supabase.auth.signUp({ options: { data: { full_name } } }) → langsung login → /onboarding. Email sudah terdaftar → \"Email sudah terdaftar\".",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 6,
+            "testStrategy": "Daftar email baru → /onboarding; daftar email yang sama → pesan."
+          },
+          {
+            "id": 3,
+            "title": "/masuk",
+            "description": "Login email + password (F1).",
+            "details": "signInWithPassword. Salah → \"Email atau password salah\". Sukses: belum punya keluarga → /onboarding, sudah → /.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 6
+          },
+          {
+            "id": 4,
+            "title": "/lupa-password",
+            "description": "Kirim email reset tanpa membocorkan email terdaftar.",
+            "details": "resetPasswordForEmail(email, { redirectTo: <origin>/auth/callback?next=/reset-password }). Selalu tampilkan \"Jika email terdaftar, tautan reset sudah dikirim\".",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 6
+          },
+          {
+            "id": 5,
+            "title": "Route handler /auth/callback dan /reset-password",
+            "description": "Alur PKCE @supabase/ssr (PRD §3 poin 4).",
+            "details": "GET /auth/callback: exchangeCodeForSession(code) lalu redirect ke `next` (hanya path relatif yang diawali '/'). Code tidak valid/kedaluwarsa → /lupa-password dengan pesan \"Tautan sudah tidak berlaku, minta tautan baru\". /reset-password: password baru + konfirmasi (min 8) → updateUser → /.",
+            "status": "pending",
+            "dependencies": [
+              4
+            ],
+            "parentTaskId": 6
+          },
+          {
+            "id": 6,
+            "title": "/onboarding: Buat keluarga baru",
+            "description": "rpc create_family (F2).",
+            "details": "Tabs \"Buat keluarga baru\" / \"Gabung keluarga\". Buat: nama keluarga (mis. \"Keluarga Santoso\"), nama tampilan default dari full_name → rpc create_family(p_family_name, p_display_name) → /. Kategori default (9 pengeluaran, 5 pemasukan sesuai PRD §7.1) dan dompet \"Kas\" dibuat otomatis oleh RPC.",
+            "status": "pending",
+            "dependencies": [
+              2
+            ],
+            "parentTaskId": 6,
+            "testStrategy": "Setelah buat: user pemilik, 14 kategori, dompet Kas."
+          },
+          {
+            "id": 7,
+            "title": "/onboarding: Gabung keluarga",
+            "description": "rpc join_family (F2).",
+            "details": "Input kode 8 karakter (tidak peka huruf besar/kecil) → rpc join_family. Pesan: \"Kode undangan tidak ditemukan\", \"Anda sudah tergabung dalam keluarga\", pesan rate limit dari 0002.",
+            "status": "pending",
+            "dependencies": [
+              6
+            ],
+            "parentTaskId": 6
+          },
+          {
+            "id": 8,
+            "title": "Proteksi rute dua arah",
+            "description": "Layout (app) dan halaman auth/onboarding.",
+            "details": "app/(app)/layout.tsx memakai requireMember(): tidak login → /masuk; belum punya member → /onboarding (termasuk anggota login yang dihapus pemilik). Halaman auth & onboarding: user lengkap → /. User yang sudah punya keluarga tidak bisa membuat/gabung lagi.",
+            "status": "pending",
+            "dependencies": [
+              3,
+              6
+            ],
+            "parentTaskId": 6
+          },
+          {
+            "id": 9,
+            "title": "Logout dan halaman / sementara",
+            "description": "Bukti alur selesai.",
+            "details": "Server Action signOut → /masuk. Halaman / sementara: \"Halo, {nama}\" + tombol Keluar (diganti Beranda di task 11).",
+            "status": "pending",
+            "dependencies": [
+              8
+            ],
+            "parentTaskId": 6
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "7",
+        "title": "App shell responsif (BUILD_PLAN Langkah 4, PRD §5)",
+        "description": "AppShell satu komponen untuk HP/tablet/desktop: bottom nav, rail, sidebar + top bar, sembunyikan saldo, bulan terpilih, halaman Lainnya & Segera hadir.",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [
+          "6"
+        ],
+        "details": "Rujukan desain: 1._beranda_dashboard (bottom nav HP), 1._beranda_desktop (sidebar + top bar), 7._lainnya. Satu web app, satu rute per halaman, breakpoint md: (768) dan lg: (1024). Menu: Beranda, Transaksi, Anggaran, Investasi, Target Tabungan, Utang & Piutang, Zakat & Sedekah, Laporan, Pengaturan (+ Dompet bila perlu). Aksesibilitas PRD §10: target sentuh ≥ 44px, aria-label untuk tombol ikon, kontras AA.",
+        "testStrategy": "Lebar 390 → 820 → 1440px: navigasi berubah bottom tab → rail → sidebar. Tombol mata menyembunyikan semua nominal dan bertahan setelah reload. Pemilih bulan tidak bisa melewati bulan berjalan (Beranda/Transaksi). Menu Tahap 2/3 membuka \"Segera hadir\".",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "AppShell dan BottomNav (HP < 768px)",
+            "description": "Navigasi HP sesuai desain.",
+            "details": "Tab Beranda · Transaksi · (+) · Anggaran · Lainnya; tombol + bulat di tengah membuka Tambah Transaksi (/transaksi/baru); konten padding 16px dan ruang bawah 96px; tab aktif brand-teal, transisi 120ms.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 2,
+            "title": "Rail ikon (tablet 768–1023px) + FAB",
+            "description": "Sidebar ramping ±72px.",
+            "details": "Semua menu sebagai ikon dengan Tooltip; tombol + mengambang kanan bawah membuka Dialog Tambah Transaksi.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 7
+          },
+          {
+            "id": 3,
+            "title": "Sidebar penuh (desktop ≥ 1024px)",
+            "description": "Sesuai 1._beranda_desktop.",
+            "details": "Logo, nama keluarga, 9 menu dengan ikon; menu aktif disorot sesuai rute (usePathname).",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 7
+          },
+          {
+            "id": 4,
+            "title": "TopBar desktop",
+            "description": "Cari, bulan, sembunyikan saldo, notifikasi, avatar, tombol tambah.",
+            "details": "Kotak pencarian (mengarah ke /transaksi?q=), pemilih bulan \"Desember 2026\", tombol mata (visibility/visibility_off), ikon notifikasi (badge mulai Tahap 2), avatar inisial anggota (B, S, R) dengan avatar_color (F2), tombol \"Tambah Transaksi\".",
+            "status": "pending",
+            "dependencies": [
+              3,
+              5,
+              6
+            ],
+            "parentTaskId": 7
+          },
+          {
+            "id": 5,
+            "title": "HideAmountsProvider dan komponen Money",
+            "description": "Sembunyikan saldo global (F6).",
+            "details": "Context + localStorage; <Money value sign? compact? /> menampilkan Rp••••• saat disembunyikan, tabular-nums, warna sesuai tanda. Ekspor hook useHideAmounts untuk grafik (label sumbu, tooltip, total donut ikut disembunyikan — PRD §7.1).",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7,
+            "testStrategy": "Tes komponen: tersembunyi → Rp•••••; state bertahan setelah reload."
+          },
+          {
+            "id": 6,
+            "title": "Bulan terpilih via ?bulan=YYYY-MM",
+            "description": "Satu sumber bulan (PRD §7.1).",
+            "details": "Helper server parse + clamp (Beranda/Transaksi maks bulan berjalan WIB, Anggaran maks +1 bulan). HP: chip/tombol ‹ › di header halaman; desktop: top bar. Link navigasi mempertahankan param bulan.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 7,
+            "title": "Halaman \"Segera hadir\"",
+            "description": "Placeholder menu Tahap 2/3 (PRD §8).",
+            "details": "/investasi, /target, /tagihan, /laporan, /utang, /zakat, /impor menampilkan ilustrasi ikon + \"Segera hadir\" di dalam AppShell; diganti saat fiturnya dibuat.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 7
+          },
+          {
+            "id": 8,
+            "title": "Halaman /lainnya",
+            "description": "Menu HP/tablet sesuai 7._lainnya (F8).",
+            "details": "Kartu keluarga (nama keluarga, daftar anggota dengan avatar), menu ke semua fitur + Pengaturan + Keluar, teks \"Paket Keluarga\" statis. Di desktop (≥1024px) redirect ke /.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 7
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "8",
+        "title": "Dompet (BUILD_PLAN Langkah 5, PRD F3, §7.1)",
+        "description": "Halaman /dompet: daftar dan total, tambah/ubah, arsip/pulihkan, hapus, AmountInput, dan WalletCards untuk Beranda.",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [
+          "7"
+        ],
+        "details": "Saldo dari view wallet_balances (saldo awal + pemasukan − pengeluaran − transfer keluar + transfer masuk). Tipe: cash=Tunai, bank=Bank, ewallet=E-Wallet, investment=Investasi, savings=Tabungan. Aturan §7.1: dompet hanya bisa diarsipkan jika saldo Rp0; dompet aktif terakhir tidak bisa diarsipkan; terarsip disembunyikan dari Beranda & pilihan transaksi baru tetapi tetap muncul di transaksi lama, laporan, filter; bisa dipulihkan. Dompet bertransaksi tidak bisa dihapus (FK restrict), hanya diarsipkan. Tambah/ubah/arsip/hapus khusus pemilik (PRD v1.2); anggota hanya melihat daftar & saldo.",
+        "testStrategy": "Tambah BCA saldo awal 32.450.000 dan GoPay 1.850.000 → tampil benar dan total benar. Arsip dompet bersaldo → pesan \"Pindahkan dulu sisa saldo lewat transfer\". Arsip dompet aktif terakhir ditolak. Hapus dompet bertransaksi ditolak dengan pesan. Anggota non-pemilik tidak melihat tombol tambah/ubah/arsip/hapus dan RLS menolak.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "lib/queries/wallets.ts",
+            "description": "Baca dompet + saldo.",
+            "details": "listWallets({ includeArchived }) join wallet_balances; urut sort_order; total saldo dompet aktif.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 8
+          },
+          {
+            "id": 2,
+            "title": "lib/actions/wallets.ts",
+            "description": "Tulis dengan validasi zod.",
+            "details": "Semua aksi memakai requireOwner(). create/update (nama 1–40, tipe enum, saldo awal nonNegative/±MAX, ikon), archive (cek saldo 0 & bukan dompet aktif terakhir), restore, delete (pemilik, tanpa transaksi). revalidatePath('/', '/dompet').",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 8,
+            "testStrategy": "Tes Vitest aturan arsip (fungsi murni canArchiveWallet)."
+          },
+          {
+            "id": 3,
+            "title": "components/money/AmountInput",
+            "description": "Input nominal Rupiah terformat (F4).",
+            "details": "Ketik angka → tampil Rp50.000; inputMode numeric; batas MAX_AMOUNT; mengembalikan number; dipakai di dompet, transaksi desktop, anggaran.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 8
+          },
+          {
+            "id": 4,
+            "title": "Halaman /dompet",
+            "description": "Daftar kartu + total.",
+            "details": "Kartu: ikon sesuai tipe, label tipe, nama, saldo (Money). Bagian \"Diarsipkan\" terpisah dengan tombol Pulihkan. Keadaan kosong tidak mungkin (minimal 1 dompet aktif).",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 8
+          },
+          {
+            "id": 5,
+            "title": "Form tambah/ubah dompet",
+            "description": "Dialog (desktop) / Sheet bawah (HP).",
+            "details": "Field nama, tipe (Tunai, Bank, E-Wallet, Investasi, Tabungan), saldo awal (AmountInput), ikon. Aksi arsip/hapus dengan AlertDialog konfirmasi.",
+            "status": "pending",
+            "dependencies": [
+              2,
+              3,
+              4
+            ],
+            "parentTaskId": 8
+          },
+          {
+            "id": 6,
+            "title": "WalletCards untuk Beranda",
+            "description": "Kartu dompet gaya 1._beranda_dashboard (F3).",
+            "details": "Label tipe, nama, saldo; hanya dompet aktif; tautan \"Lihat semua\" ke /dompet; scroll horizontal di HP, grid di desktop.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 8
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "9",
+        "title": "Tambah transaksi (BUILD_PLAN Langkah 6, PRD F4, §7.1)",
+        "description": "Form tambah transaksi: halaman penuh dengan keypad di HP, Dialog di tablet/desktop; pengeluaran, pemasukan, transfer; foto struk.",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [
+          "8"
+        ],
+        "details": "Rujukan desain: 2._tambah_transaksi (HP), 3._tambah_transaksi_desktop. Sasaran PRD §1: catat satu transaksi ≤ 10 detik di HP. Aturan §7.1: hanya pilih tanggal (maks hari ini WIB); jam = sekarang (hari ini) atau 12:00 WIB; saldo boleh minus dengan peringatan; dompet/kategori terarsip tidak muncul untuk transaksi baru. Struk: jpg/png/webp ≤ 5 MB, dikompres di browser, bucket privat receipts, path {family_id}/{uuid}.webp.",
+        "testStrategy": "Catat pengeluaran, pemasukan, transfer → saldo dompet berubah benar dan angka Beranda/Anggaran ikut berubah. Tanggal masa depan ditolak di server. Transfer dompet sama ditolak. receipt_path milik keluarga lain ditolak. Nominal 0 atau > Rp999.999.999.999 ditolak. Catat di HP ≤ 10 detik.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Skema zod dan Server Action createTransaction",
+            "description": "Validasi lengkap di server (AGENTS aturan 6).",
+            "details": "Discriminated union per type: amount (amountSchema), wallet_id, to_wallet_id (transfer, ≠ wallet_id), category_id (wajib kecuali transfer, kind harus cocok dengan type), member_id, date (tidak di masa depan WIB), note ≤ 200, receipt_path (harus diawali {family_id}/ dari sesi). Cek dompet/kategori/anggota milik keluarga dan tidak terarsip. occurred_at = resolveOccurredAt(date). family_id & created_by dari sesi. revalidatePath('/', '/transaksi', '/anggaran', '/dompet').",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 9,
+            "testStrategy": "Tes Vitest skema: transfer tanpa tujuan, kategori pada transfer, tanggal besok, amount batas."
+          },
+          {
+            "id": 2,
+            "title": "Tab tipe transaksi",
+            "description": "Pengeluaran / Pemasukan / Transfer.",
+            "details": "Warna merah/hijau/biru (token expense/income/transfer); ganti tab mereset kategori yang tidak cocok; transisi 120ms.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 9
+          },
+          {
+            "id": 3,
+            "title": "Keypad dan tampilan nominal (HP)",
+            "description": "components/money/Keypad.",
+            "details": "Nominal besar di atas (formatRupiah saat diketik), tombol 1–9, 000, 0, hapus; tombol Reset; tidak bisa melebihi MAX_AMOUNT; target sentuh ≥ 44px.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 9,
+            "testStrategy": "Tes Vitest reducer keypad (tambah digit, 000, hapus, batas, reset)."
+          },
+          {
+            "id": 4,
+            "title": "Grid kategori",
+            "description": "8 ikon: 7 teratas + Lainnya.",
+            "details": "7 kategori paling sering dipakai keluarga (query) sesuai kind; ikon berwarna (cat-*-bg/fg); \"Lainnya\" membuka Sheet daftar lengkap kategori aktif.",
+            "status": "pending",
+            "dependencies": [
+              2
+            ],
+            "parentTaskId": 9
+          },
+          {
+            "id": 5,
+            "title": "Chip Dompet, Tanggal, Anggota, Struk",
+            "description": "Sheet pilihan di HP.",
+            "details": "Dompet: daftar aktif dengan saldo; transfer: dompet asal + tujuan. Tanggal: Calendar maks hari ini WIB. Anggota: chip semua anggota (termasuk tanpa login). Struk: ambil foto/pilih file.",
+            "status": "pending",
+            "dependencies": [
+              2
+            ],
+            "parentTaskId": 9
+          },
+          {
+            "id": 6,
+            "title": "Nilai default",
+            "description": "Isi otomatis (F4).",
+            "details": "Tanggal hari ini WIB; anggota = member user login; dompet = terakhir dipakai (localStorage), jika terarsip/terhapus → dompet aktif pertama.",
+            "status": "pending",
+            "dependencies": [
+              5
+            ],
+            "parentTaskId": 9
+          },
+          {
+            "id": 7,
+            "title": "Peringatan saldo minus",
+            "description": "Tidak memblokir (§7.1).",
+            "details": "Hitung saldo dompet sumber − nominal (expense/transfer); jika < 0 tampilkan \"Saldo dompet akan minus\" (warna warning).",
+            "status": "pending",
+            "dependencies": [
+              5
+            ],
+            "parentTaskId": 9
+          },
+          {
+            "id": 8,
+            "title": "Unggah & kompres foto struk",
+            "description": "Kompres di browser, upload ke Storage.",
+            "details": "Validasi tipe & ≤ 5 MB; createImageBitmap + canvas → webp, sisi terpanjang ≤ 1600px; upload ke receipts/{family_id}/{uuid}.webp memakai browser client; hapus file jika simpan transaksi gagal.",
+            "status": "pending",
+            "dependencies": [
+              5
+            ],
+            "parentTaskId": 9
+          },
+          {
+            "id": 9,
+            "title": "Form desktop/tablet dalam Dialog",
+            "description": "Sesuai 3._tambah_transaksi_desktop.",
+            "details": "Field Nominal (AmountInput, Rp), Kategori (Select), Dompet (Select dengan saldo), Tanggal, Anggota (chip), Catatan, Unggah Foto Struk; tombol Batal / Simpan.",
+            "status": "pending",
+            "dependencies": [
+              1,
+              2,
+              8
+            ],
+            "parentTaskId": 9
+          },
+          {
+            "id": 10,
+            "title": "Rute /transaksi/baru dan modal",
+            "description": "Satu form, dua tampilan.",
+            "details": "/transaksi/baru halaman penuh (HP & akses langsung); tablet/desktop: Dialog via intercepting route @modal/(.)transaksi/baru atau state Dialog dari tombol/FAB. Setelah simpan: toast \"Transaksi tersimpan\" (sonner), kembali ke halaman sebelumnya.",
+            "status": "pending",
+            "dependencies": [
+              3,
+              4,
+              6,
+              7,
+              9
+            ],
+            "parentTaskId": 9
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "10",
+        "title": "Daftar & detail transaksi (BUILD_PLAN Langkah 7, PRD F5, §7.1)",
+        "description": "Halaman /transaksi: filter, pencarian, grup per hari (HP), tabel + panel detail (desktop), ubah/hapus sesuai hak, paginasi 50.",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [
+          "9"
+        ],
+        "details": "Rujukan desain: 3._transaksi (HP), 2._transaksi_desktop. Keterangan = note; kosong → nama kategori; transfer → \"BCA → GoPay\" biru tanpa tanda. Ubah/hapus hanya pembuat transaksi atau pemilik (UI + RLS). Foto struk lewat signed URL 1 jam. Menghapus transaksi atau mengganti struk juga menghapus file lama di Storage.",
+        "testStrategy": "Filter & pencarian bekerja dan tersimpan di URL; akun B tidak melihat tombol Ubah/Hapus transaksi akun A dan delete langsung ditolak RLS; hapus transaksi berstruk menghapus file Storage; transaksi lama dengan dompet/kategori terarsip masih bisa diubah.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Query transaksi terfilter + paginasi",
+            "description": "lib/queries/transactions.ts.",
+            "details": "Filter bulan (?bulan), anggota, dompet, kategori (termasuk terarsip), q (ilike note atau nama kategori); join kategori/dompet/tujuan/anggota; urut occurred_at desc; 50 per halaman (cursor/offset).",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 10
+          },
+          {
+            "id": 2,
+            "title": "Filter chip dan pencarian",
+            "description": "UI filter di query params.",
+            "details": "Chip Bulan, Anggota, Dompet, Kategori dengan Sheet/Popover; kotak cari dengan debounce; tombol hapus filter.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 10
+          },
+          {
+            "id": 3,
+            "title": "Daftar HP/tablet berkelompok per hari",
+            "description": "Sesuai 3._transaksi.",
+            "details": "Judul \"Hari ini · 14 Des 2026\", \"Kemarin · …\", tanggal lain; total harian; baris: ikon kategori berwarna, keterangan, \"Dompet · Anggota · Jam\", nominal berwarna (+/−). member_id kosong → \"—\".",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 10
+          },
+          {
+            "id": 4,
+            "title": "Tabel desktop",
+            "description": "Sesuai 2._transaksi_desktop.",
+            "details": "Kolom Tanggal · Keterangan · Kategori · Dompet · Anggota · Nominal; klik baris set ?id= dan membuka panel kanan.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 10
+          },
+          {
+            "id": 5,
+            "title": "Detail transaksi: panel kanan, Sheet HP, rute /transaksi/[id]",
+            "description": "Detail lengkap (PRD §8).",
+            "details": "Kategori, dompet, anggota, tanggal & jam, catatan, foto struk (createSignedUrl 3600 detik), pembuat. Tombol Ubah & Hapus hanya untuk pembuat atau pemilik.",
+            "status": "pending",
+            "dependencies": [
+              3,
+              4
+            ],
+            "parentTaskId": 10
+          },
+          {
+            "id": 6,
+            "title": "Ubah transaksi",
+            "description": "Form task 9 terisi.",
+            "details": "Server Action updateTransaction: boleh ganti tipe, nominal, dompet, kategori, tanggal, anggota, catatan, struk. Dompet/kategori terarsip ditampilkan sebagai nilai saat ini dan tetap sah. Ganti/hapus struk → hapus file lama setelah update berhasil.",
+            "status": "pending",
+            "dependencies": [
+              5
+            ],
+            "parentTaskId": 10
+          },
+          {
+            "id": 7,
+            "title": "Hapus transaksi",
+            "description": "Dengan konfirmasi.",
+            "details": "AlertDialog \"Hapus transaksi ini?\"; Server Action deleteTransaction lalu hapus file struk; toast; revalidatePath.",
+            "status": "pending",
+            "dependencies": [
+              5
+            ],
+            "parentTaskId": 10
+          },
+          {
+            "id": 8,
+            "title": "Muat lebih banyak",
+            "description": "Paginasi 50 baris (F5).",
+            "details": "Tombol \"Muat lebih banyak\" memuat halaman berikutnya (Server Action atau route handler) tanpa kehilangan filter.",
+            "status": "pending",
+            "dependencies": [
+              3,
+              4
+            ],
+            "parentTaskId": 10
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "11",
+        "title": "Beranda dashboard (BUILD_PLAN Langkah 8, PRD F6, §7)",
+        "description": "Beranda: sapaan, kekayaan bersih & perubahan, ringkasan bulan, tren 12 bulan, donut kategori, insight, kartu dompet, transaksi terbaru, keadaan kosong.",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [
+          "10"
+        ],
+        "details": "Rujukan: 1._beranda_dashboard (HP), 1._beranda_desktop; rumus PRD §7 dan kasus tepi §7.1. Perhitungan sebagai fungsi murni di lib/calc/ dengan tes Vitest; grafik Recharts ('use client'). Kinerja PRD §10: tampil < 2 detik di 4G; agregat memakai index (family_id, occurred_at) atau RPC. \"Tagihan Mendatang\" disembunyikan sampai Tahap 2.",
+        "testStrategy": "Angka Beranda sama dengan hitungan manual dari transaksi uji; semua fungsi lib/calc lulus tes termasuk pembagi nol; mode sembunyi menyembunyikan semua angka termasuk grafik; Lighthouse/DevTools 4G < 2 detik.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "lib/calc/dashboard.ts + tes",
+            "description": "Fungsi hitung murni.",
+            "details": "monthSummary (pemasukan, pengeluaran, sisa; transfer tidak dihitung); netWorthChange (nominal & %; tanpa % jika akhir bulan lalu ≤ 0); expenseShareOfIncome ('—' bila pemasukan 0); topCategories (5 teratas + \"Lainnya\"); insight (kenaikan % terbesar vs bulan lalu, selisih ≥ Rp100.000, abaikan kategori bulan lalu Rp0, hanya kenaikan).",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 11,
+            "testStrategy": "Tes setiap rumus dan kasus tepi §7.1."
+          },
+          {
+            "id": 2,
+            "title": "lib/queries/dashboard.ts",
+            "description": "Agregat untuk bulan terpilih.",
+            "details": "Kekayaan bersih sekarang (dompet aktif), net_worth_series 6 bulan, monthly totals 12 bulan, pengeluaran per kategori bulan ini & lalu, 5 transaksi terbaru. Paralelkan query (Promise.all).",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 11
+          },
+          {
+            "id": 3,
+            "title": "Komponen grafik",
+            "description": "components/charts (client).",
+            "details": "Sparkline kekayaan 6 bulan (HP), TrendChart pemasukan vs pengeluaran 12 bulan (desktop), DonutChart dengan total di tengah. Hormati useHideAmounts (label sumbu, tooltip, total).",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 11
+          },
+          {
+            "id": 4,
+            "title": "Kartu Kekayaan Bersih & sapaan",
+            "description": "Header Beranda.",
+            "details": "\"Halo, {nama}\" + nama keluarga; total kekayaan, \"+Rp6.450.000\" & \"+4,5%\" bulan ini (warna sesuai tanda), sparkline di HP; tombol mata di HP.",
+            "status": "pending",
+            "dependencies": [
+              2,
+              3
+            ],
+            "parentTaskId": 11
+          },
+          {
+            "id": 5,
+            "title": "Ringkasan bulan",
+            "description": "Pemasukan, Pengeluaran, Sisa.",
+            "details": "Desktop: pengeluaran dengan \"% dari pemasukan\". Sisa negatif merah dengan tanda -.",
+            "status": "pending",
+            "dependencies": [
+              2
+            ],
+            "parentTaskId": 11
+          },
+          {
+            "id": 6,
+            "title": "Tren, donut, insight",
+            "description": "Kartu analitik.",
+            "details": "Tren 12 bulan (desktop), donut \"Pengeluaran Kategori\", kartu insight (\"Pengeluaran makan naik 30% dari bulan lalu\") disembunyikan jika tidak ada.",
+            "status": "pending",
+            "dependencies": [
+              2,
+              3
+            ],
+            "parentTaskId": 11
+          },
+          {
+            "id": 7,
+            "title": "Kartu dompet dan Transaksi Terbaru",
+            "description": "Integrasi komponen.",
+            "details": "WalletCards (task 8) + 5 transaksi terakhir dengan format baris yang sama seperti /transaksi dan tautan \"Semua\".",
+            "status": "pending",
+            "dependencies": [
+              2
+            ],
+            "parentTaskId": 11
+          },
+          {
+            "id": 8,
+            "title": "Keadaan kosong & loading",
+            "description": "Keluarga baru dan skeleton.",
+            "details": "Tanpa transaksi: ajakan \"Catat transaksi pertama\" dengan tombol ke /transaksi/baru. loading.tsx dengan Skeleton sesuai tata letak.",
+            "status": "pending",
+            "dependencies": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "parentTaskId": 11
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "12",
+        "title": "Anggaran & alokasi gaji (BUILD_PLAN Langkah 9, PRD F7, §7, §7.1)",
+        "description": "Halaman /anggaran: pemakaian anggaran per kategori, atur & salin anggaran, amplop alokasi gaji 50/20/20/10, ubah persen oleh pemilik.",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [
+          "9"
+        ],
+        "details": "Rujukan: 4._anggaran, 4._anggaran_desktop. Sasaran PRD §1: sisa anggaran tiap kategori bulan ini dalam 1 layar. Anggaran berlaku per bulan, tidak otomatis berulang. Bulan boleh sampai +1 bulan dari bulan berjalan. Anggota boleh mengatur anggaran; ubah persen alokasi hanya pemilik.",
+        "testStrategy": "Tes Vitest status, urutan, amplop (termasuk pemasukan 0 & sisa negatif). Salin dari bulan lalu tidak menimpa. Anggota non-pemilik tidak bisa ubah persen (UI & DB check).",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "lib/calc/budget.ts + tes",
+            "description": "Pemakaian & status anggaran.",
+            "details": "usage = expense kategori bulan itu ÷ anggaran. Status: < 80% normal (teal); 80–99% \"Mendekati batas\"/\"Hampir penuh\" (oranye); ≥ 100% \"Melebihi batas RpX\" (merah). Anggaran Rp0 atau tanpa anggaran tapi ada pengeluaran → \"Belum ada anggaran\" tanpa persen, diletakkan setelah kategori beranggaran. Urut persen tertinggi.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 12,
+            "testStrategy": "Tes batas 79,9/80/99,9/100%, anggaran 0, tanpa anggaran."
+          },
+          {
+            "id": 2,
+            "title": "lib/calc/allocation.ts + tes",
+            "description": "Amplop alokasi gaji.",
+            "details": "Alokasi = total pemasukan bulan × persen. Terpakai kebutuhan/keinginan = expense kategori bucket itu; tabungan/investasi = expense bucket itu + transfer masuk ke dompet savings/investment hanya dari dompet yang bukan savings/investment (PRD v1.2). Transfer keluar dari dompet tabungan/investasi tidak mengurangi terpakai. Sisa boleh negatif (\"Lebih RpX\"). Pemasukan 0 → alokasi Rp0.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 12,
+            "testStrategy": "Tes pemasukan 0, sisa negatif, BCA→Tabungan dihitung, Tabungan→Deposito tidak dihitung, Tabungan→Kas tidak mengurangi."
+          },
+          {
+            "id": 3,
+            "title": "Query & action anggaran",
+            "description": "lib/queries/budgets.ts, lib/actions/budgets.ts.",
+            "details": "Baca anggaran + pemakaian bulan terpilih; upsert per (category_id, month) dengan zod (nonNegativeAmount); hapus anggaran; copyFromPreviousMonth: hanya isi kategori yang belum punya anggaran; bulan lalu kosong → \"Bulan lalu belum ada anggaran\".",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 12
+          },
+          {
+            "id": 4,
+            "title": "Daftar anggaran",
+            "description": "Kartu per kategori (F7).",
+            "details": "Ikon, nama, \"Rp3.960.000 / Rp3.500.000\", persen, Progress (animasi 250ms) dengan warna status, label status. Kategori terarsip tidak muncul di Atur Anggaran, tetapi anggaran yang sudah ada tetap tampil di bulan itu.",
+            "status": "pending",
+            "dependencies": [
+              3
+            ],
+            "parentTaskId": 12
+          },
+          {
+            "id": 5,
+            "title": "Form Atur Anggaran",
+            "description": "Dialog (desktop) / Sheet (HP).",
+            "details": "Daftar semua kategori pengeluaran aktif dengan AmountInput; tombol \"Salin dari bulan lalu\"; simpan sekaligus.",
+            "status": "pending",
+            "dependencies": [
+              3
+            ],
+            "parentTaskId": 12
+          },
+          {
+            "id": 6,
+            "title": "Amplop Alokasi Gaji",
+            "description": "\"Alokasi Gaji Bulanan\" / \"Amplop Alokasi Gaji\".",
+            "details": "Total pemasukan bulan ini; 4 amplop (Kebutuhan 50%, Tabungan 20%, Investasi 20%, Keinginan 10%) dengan alokasi, terpakai, sisa; ajakan \"Catat pemasukan untuk melihat alokasi\" bila pemasukan 0.",
+            "status": "pending",
+            "dependencies": [
+              2
+            ],
+            "parentTaskId": 12
+          },
+          {
+            "id": 7,
+            "title": "Ubah persen alokasi (pemilik)",
+            "description": "families.allocation.",
+            "details": "Form 4 input persen dengan total berjalan; simpan hanya jika total 100 (zod + check DB); tombol disembunyikan untuk anggota.",
+            "status": "pending",
+            "dependencies": [
+              6
+            ],
+            "parentTaskId": 12
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "13",
+        "title": "Pengaturan, anggota, kategori (BUILD_PLAN Langkah 10, PRD F2, F8)",
+        "description": "Halaman /pengaturan, /pengaturan/anggota (kode undangan, anggota tanpa login), /pengaturan/kategori.",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [
+          "7"
+        ],
+        "details": "Aksi khusus pemilik (termasuk seluruh kelola kategori, PRD v1.2) disembunyikan untuk anggota biasa dan tetap dijaga RLS/trigger (task 4). Anggota hanya bisa mengubah display_name/avatar_color miliknya. Pemilik tidak bisa keluar/menghapus dirinya; tidak ada pengalihan kepemilikan di MVP.",
+        "testStrategy": "Kode lama tidak berlaku setelah \"Buat kode baru\". Hapus anggota bertransaksi → \"Anggota ini sudah punya transaksi dan tidak bisa dihapus\". Anggota login yang dihapus diarahkan ke /onboarding. Anggota biasa tidak melihat aksi pemilik. Ubah kind kategori terpakai ditolak.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "/pengaturan: profil",
+            "description": "Nama tampilan, warna avatar, ubah password.",
+            "details": "Ubah display_name & avatar_color milik sendiri; ubah password (password baru min 8 + konfirmasi, updateUser); tombol Keluar.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 13
+          },
+          {
+            "id": 2,
+            "title": "/pengaturan: keluarga (pemilik)",
+            "description": "Ubah nama keluarga.",
+            "details": "Field nama keluarga (1–80); hanya pemilik.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 13
+          },
+          {
+            "id": 3,
+            "title": "/pengaturan/anggota: daftar & kode undangan",
+            "description": "Anggota + undangan (F2, PRD §3).",
+            "details": "Daftar anggota dengan avatar inisial, peran (Pemilik/Anggota/Tanpa login). Kode undangan dengan tombol Salin (clipboard + toast) dan \"Buat kode baru\" (rpc regenerate_invite_code, konfirmasi bahwa kode lama tidak berlaku).",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 13
+          },
+          {
+            "id": 4,
+            "title": "Kelola anggota (pemilik)",
+            "description": "Tambah tanpa login, ubah nama, hapus.",
+            "details": "Tambah anggota tanpa login (nama saja, mis. Raka); ubah nama; hapus anggota login/tanpa login yang belum punya transaksi; error FK → pesan PRD. Tidak bisa menghapus diri sendiri.",
+            "status": "pending",
+            "dependencies": [
+              3
+            ],
+            "parentTaskId": 13
+          },
+          {
+            "id": 5,
+            "title": "/pengaturan/kategori: daftar & form",
+            "description": "Kelola kategori (F8, khusus pemilik; anggota hanya melihat).",
+            "details": "Tab Pengeluaran/Pemasukan; tambah, ubah nama, pilih ikon dari daftar Material Symbols relevan, warna (food, transport, bills, edu, health, shopping), bucket alokasi (kebutuhan/keinginan/tabungan/investasi, hanya pengeluaran) — memenuhi F7 \"setiap kategori bisa diberi bucket\".",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 13
+          },
+          {
+            "id": 6,
+            "title": "Arsip & pulihkan kategori",
+            "description": "Aturan §7.1.",
+            "details": "Kategori terarsip tidak muncul di pilihan transaksi baru & Atur Anggaran, tetap tampil di transaksi lama, laporan, filter; bisa dipulihkan. Kind tidak bisa diubah bila sudah dipakai.",
+            "status": "pending",
+            "dependencies": [
+              5
+            ],
+            "parentTaskId": 13
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "14",
+        "title": "Rapikan & rilis MVP (BUILD_PLAN Langkah 11, PRD §9 Tahap 1, §10, §11)",
+        "description": "Audit kriteria penerimaan Tahap 1 dan kebutuhan non-fungsional, uji isolasi data, deploy produksi.",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        "details": "Checklist F1–F8 di PRD §9 harus tercentang. NFR: keamanan (RLS, zod, tanpa secret key, struk privat), kinerja (< 2 detik 4G), aksesibilitas (kontras AA, target ≥ 44px, label), bahasa (100% Indonesia), browser (Chrome/Safari/Edge terbaru, Safari iOS 16+), biaya (paket gratis).",
+        "testStrategy": "Checklist PRD Tahap 1 lengkap; npm run lint && npm run typecheck && npm test && npm run build lulus; uji RLS supabase/tests lulus; uji manual 2 keluarga tanpa kebocoran; deploy Vercel produksi berjalan.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Audit checklist F1–F8",
+            "description": "Daftar celah lalu perbaiki.",
+            "details": "Telusuri setiap butir kriteria penerimaan Tahap 1; catat yang belum terpenuhi sebagai subtask/issue; perbaiki.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 14
+          },
+          {
+            "id": 2,
+            "title": "Audit teks, uang, tanggal",
+            "description": "Konsistensi PRD §6.",
+            "details": "Semua teks UI Bahasa Indonesia sentence case; semua nominal lewat formatRupiah/Money dengan tabular-nums; tanggal \"14 Des 2026\"/\"Hari ini\"/\"Kemarin\"; tidak ada hex di komponen.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 14
+          },
+          {
+            "id": 3,
+            "title": "Aksesibilitas",
+            "description": "PRD §10.",
+            "details": "aria-label untuk semua tombol ikon; label semua input; fokus terlihat; target sentuh ≥ 44px; kontras AA (cek warna teal/oranye di atas putih); navigasi keyboard Dialog/Sheet.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 14
+          },
+          {
+            "id": 4,
+            "title": "Halaman error, not-found, metadata",
+            "description": "Kualitas akhir.",
+            "details": "error.tsx & not-found.tsx ramah dalam Bahasa Indonesia; metadata judul \"<Halaman> — Dompet Keluarga\"; favicon & ikon dasar.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 14
+          },
+          {
+            "id": 5,
+            "title": "Keamanan akhir",
+            "description": "Verifikasi PRD §10.",
+            "details": "Grep repo: tidak ada service_role/secret; semua Server Action memvalidasi zod dan mengambil family_id dari sesi; struk hanya via signed URL 1 jam; jalankan supabase/tests; uji manual 2 akun di 2 keluarga.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 14
+          },
+          {
+            "id": 6,
+            "title": "Kinerja & browser",
+            "description": "Beranda < 2 detik di 4G.",
+            "details": "Uji DevTools throttling Fast 4G; periksa query N+1; uji di Chrome, Edge, Safari macOS, Safari iOS 16+ pada lebar 390/820/1440.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 14
+          },
+          {
+            "id": 7,
+            "title": "Bersihkan dan rilis",
+            "description": "Deploy produksi.",
+            "details": "Hapus /dev/tokens; npm run build lulus; perbarui README (cara menjalankan); push → Vercel produksi; centang MVP di BUILD_PLAN.",
+            "status": "pending",
+            "dependencies": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "parentTaskId": 14
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "15",
+        "title": "Tagihan rutin (BUILD_PLAN Langkah 12, PRD F11)",
+        "description": "Tabel bills, halaman /tagihan, tombol Bayar, Tagihan Mendatang di Beranda, badge notifikasi.",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": [
+          "14"
+        ],
+        "details": "Tabel bills: nama, ikon, kategori, dompet default, nominal, due_day (1–31), recurrence (monthly/yearly/once), next_due_date, is_active. Format \"Jatuh tempo 20 Des\". Notifikasi hanya dalam aplikasi.",
+        "testStrategy": "Tes Vitest pemajuan next_due_date (akhir bulan, Februari, kabisat, yearly, once). Bayar membuat transaksi expense benar. RLS bills diuji 2 keluarga.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Migrasi 0003_bills.sql + tipe",
+            "description": "Tabel & RLS.",
+            "details": "family_id + RLS seperti 0001; check due_day 1–31, nominal ≤ MAX; FK kategori/dompet milik keluarga (trigger); npm run db:push && db:types; tambah tes di supabase/tests.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 15
+          },
+          {
+            "id": 2,
+            "title": "lib/calc/bills.ts + tes",
+            "description": "Hitung jatuh tempo berikutnya.",
+            "details": "nextDueDate(bill): monthly/yearly maju 1 periode dengan due_day dibatasi ke hari terakhir bulan; once → nonaktif setelah dibayar. Status: ≤ 3 hari lagi (oranye), lewat jatuh tempo (merah).",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 15
+          },
+          {
+            "id": 3,
+            "title": "Halaman /tagihan",
+            "description": "Daftar dan kelola tagihan.",
+            "details": "Daftar tagihan aktif urut next_due_date dengan \"Jatuh tempo 20 Des\"; tambah/ubah/nonaktifkan (Dialog/Sheet).",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 15
+          },
+          {
+            "id": 4,
+            "title": "Aksi Bayar",
+            "description": "Buat transaksi lalu majukan jatuh tempo.",
+            "details": "Bayar membuka form transaksi terisi (nominal, kategori, dompet default, catatan nama tagihan) → simpan → next_due_date dimajukan dalam satu Server Action.",
+            "status": "pending",
+            "dependencies": [
+              2,
+              3
+            ],
+            "parentTaskId": 15
+          },
+          {
+            "id": 5,
+            "title": "Tagihan Mendatang di Beranda",
+            "description": "3 tagihan terdekat (F6, F11).",
+            "details": "Aktifkan kartu di Beranda dengan warna status.",
+            "status": "pending",
+            "dependencies": [
+              2
+            ],
+            "parentTaskId": 15
+          },
+          {
+            "id": 6,
+            "title": "Badge notifikasi",
+            "description": "Jumlah tagihan ≤ 3 hari lagi.",
+            "details": "Ikon notifikasi top bar menampilkan jumlah; popover daftar tagihan.",
+            "status": "pending",
+            "dependencies": [
+              2
+            ],
+            "parentTaskId": 15
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "16",
+        "title": "Investasi manual (BUILD_PLAN Langkah 13, PRD F9)",
+        "description": "Portofolio investasi: holdings, valuasi, beli/jual, grafik riwayat, donut alokasi aset, integrasi kekayaan bersih.",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": [
+          "14"
+        ],
+        "details": "Rujukan: 5._investasi, 5._investasi_desktop. Tabel: investment_holdings (wallet_id bertipe investment, nama produk, asset_type reksa_dana/saham/emas/deposito/obligasi/kripto/lainnya, quantity + unit_label Unit/Lot/gram/Bulan, cost_basis, current_value, value_updated_at), investment_valuations (riwayat nilai per holding per tanggal), investment_trades (beli/jual, nominal, quantity, tanggal, opsional transaction_id). Nilai diisi manual (tidak real-time). Saldo dompet investasi (PRD v1.2 §7) = kas belum diinvestasikan + nilai investasi; kas = wallet_balances − total beli + total jual; nilai = Σ current_value. Kekayaan bersih Tahap 2 = saldo dompet non-investasi + saldo dompet investasi (− utang + piutang di Tahap 3).",
+        "testStrategy": "Tes Vitest imbal hasil, total, alokasi. Kekayaan bersih Beranda konsisten setelah beli/jual & perbarui nilai. RLS tabel baru diuji.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Migrasi 0004_investments.sql + tipe",
+            "description": "Tiga tabel & RLS.",
+            "details": "family_id + RLS; check holding.wallet_id bertipe investment; nominal ≤ MAX; tes supabase/tests.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 16
+          },
+          {
+            "id": 2,
+            "title": "lib/calc/investments.ts + tes",
+            "description": "Ringkasan portofolio.",
+            "details": "Total nilai, modal pokok, keuntungan (Rp & %), alokasi per asset_type, imbal hasil per produk (hijau/merah), kas belum diinvestasikan per dompet (wallet_balances − Σbeli + Σjual).",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 16
+          },
+          {
+            "id": 3,
+            "title": "Halaman /investasi",
+            "description": "Sesuai desain HP & desktop.",
+            "details": "Total Nilai Portofolio, Total Keuntungan, Modal Pokok; donut Alokasi Aset; Daftar Kepemilikan Aset (nama, jenis, quantity + unit, nilai, imbal hasil %).",
+            "status": "pending",
+            "dependencies": [
+              1,
+              2
+            ],
+            "parentTaskId": 16
+          },
+          {
+            "id": 4,
+            "title": "Beli / Jual",
+            "description": "Catat trade (Dialog).",
+            "details": "Beli/jual memperbarui quantity & cost_basis; opsi otomatis membuat transfer dompet bank ↔ dompet investasi (transaction_id).",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 16
+          },
+          {
+            "id": 5,
+            "title": "Perbarui nilai & riwayat",
+            "description": "Valuasi manual.",
+            "details": "Input nilai terkini per produk → current_value + baris investment_valuations; grafik \"Riwayat Nilai Portofolio\" 6 bulan.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 16
+          },
+          {
+            "id": 6,
+            "title": "Integrasi kekayaan bersih & saldo dompet investasi",
+            "description": "PRD §7 Tahap 2.",
+            "details": "Saldo dompet investasi = kas belum diinvestasikan + nilai investasi; perbarui wallet balance di Beranda/dompet dan net_worth_series (riwayat memakai valuasi terakhir ≤ akhir bulan). Tampilkan dua baris \"Nilai investasi\" dan \"Kas belum diinvestasikan\"; kas minus → peringatan, tidak diblokir.",
+            "status": "pending",
+            "dependencies": [
+              2,
+              5
+            ],
+            "parentTaskId": 16,
+            "testStrategy": "Transfer Rp5 jt ke dompet investasi → kekayaan +0 (pindah dompet); beli Rp5 jt → kekayaan tetap; perbarui nilai jadi Rp5,2 jt → kekayaan +Rp200 rb."
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "17",
+        "title": "Target tabungan (BUILD_PLAN Langkah 14, PRD F10)",
+        "description": "Halaman /target: target, setoran, cincin progres, saran nabung.",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": [
+          "14"
+        ],
+        "details": "Rujukan: 6._target_tabungan (HP); desktop grid 2–3 kolom dalam AppShell. Tabel savings_goals (nama, ikon, target_amount, target_date, opsional wallet_id) dan goal_contributions (goal, nominal, tanggal, anggota, opsional transaction_id). Saran nabung = (target − terkumpul) ÷ sisa bulan sampai tanggal target, dibulatkan ke atas ke Rp25.000; tanggal lewat atau < 1 bulan → sisa kekurangan sekaligus; tercapai → \"Target tercapai\".",
+        "testStrategy": "Tes Vitest saran nabung (normal, pembulatan, tanggal lewat, < 1 bulan, tercapai). RLS tabel baru diuji.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Migrasi 0005_goals.sql + tipe",
+            "description": "Tabel & RLS.",
+            "details": "family_id + RLS; nominal ≤ MAX; tes supabase/tests.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 17
+          },
+          {
+            "id": 2,
+            "title": "lib/calc/goals.ts + tes",
+            "description": "Saran nabung & persen.",
+            "details": "Sesuai rumus PRD §7.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 17
+          },
+          {
+            "id": 3,
+            "title": "Halaman /target",
+            "description": "Ringkasan & kartu target.",
+            "details": "Total Terkumpul + jumlah target aktif; kartu: ikon, nama, target tanggal, terkumpul / target, cincin progres persen, \"Saran nabung: RpX/bln\".",
+            "status": "pending",
+            "dependencies": [
+              1,
+              2
+            ],
+            "parentTaskId": 17
+          },
+          {
+            "id": 4,
+            "title": "Tambah target & setoran",
+            "description": "Aksi pengguna.",
+            "details": "Tambah/ubah target; tambah setoran (opsional membuat transfer ke dompet tabungan); tandai selesai.",
+            "status": "pending",
+            "dependencies": [
+              3
+            ],
+            "parentTaskId": 17
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "18",
+        "title": "Laporan bulanan/tahunan (BUILD_PLAN Langkah 15, PRD F12)",
+        "description": "Halaman /laporan: ringkasan, perbandingan periode sebelumnya, rincian per kategori/anggota/dompet, ekspor CSV.",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": [
+          "14"
+        ],
+        "details": "Gaya kartu & grafik sama dengan Beranda. Kategori/dompet terarsip tetap muncul di laporan.",
+        "testStrategy": "Total laporan bulan X sama dengan Beranda bulan X; perbandingan periode benar; CSV terbuka benar di Excel/Google Sheets.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Query & kalkulasi laporan + tes",
+            "description": "Agregat per periode.",
+            "details": "Bulanan/tahunan: pemasukan, pengeluaran, sisa; per kategori, per anggota, per dompet; periode sebelumnya untuk perbandingan (selisih & %; pembagi nol ditangani).",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 18
+          },
+          {
+            "id": 2,
+            "title": "UI laporan",
+            "description": "Pemilih periode + grafik + tabel.",
+            "details": "Toggle Bulanan/Tahunan + pemilih periode; kartu ringkasan dengan perbandingan; grafik per kategori/anggota/dompet; tabel detail.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 18
+          },
+          {
+            "id": 3,
+            "title": "Ekspor CSV",
+            "description": "Unduh data laporan.",
+            "details": "Route handler CSV UTF-8 dengan BOM, kolom berbahasa Indonesia, nominal angka utuh.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 18
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "19",
+        "title": "Utang & piutang (BUILD_PLAN Langkah 16, PRD F13)",
+        "description": "Catat utang/piutang, cicilan, sisa, jatuh tempo; masuk ke kekayaan bersih.",
+        "status": "pending",
+        "priority": "low",
+        "dependencies": [
+          "14"
+        ],
+        "details": "Tabel debts (direction utang/piutang, nama pihak, nominal pokok, jatuh tempo, catatan, status) dan debt_payments (nominal, tanggal, opsional transaction_id). Kekayaan bersih: − sisa utang + sisa piutang.",
+        "testStrategy": "Tes Vitest sisa & status lunas; kekayaan bersih berubah sesuai; RLS diuji.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Migrasi 0006_debts.sql + tipe",
+            "description": "Tabel & RLS.",
+            "details": "family_id + RLS; nominal ≤ MAX; tes supabase/tests.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 19
+          },
+          {
+            "id": 2,
+            "title": "lib/calc/debts.ts + tes",
+            "description": "Sisa & status.",
+            "details": "Sisa = pokok − total pembayaran; status lunas otomatis.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 19
+          },
+          {
+            "id": 3,
+            "title": "Halaman /utang",
+            "description": "Tab Utang / Piutang.",
+            "details": "Daftar dengan sisa, jatuh tempo, progres; tambah/ubah; catat cicilan (opsional membuat transaksi).",
+            "status": "pending",
+            "dependencies": [
+              1,
+              2
+            ],
+            "parentTaskId": 19
+          },
+          {
+            "id": 4,
+            "title": "Integrasi kekayaan bersih",
+            "description": "Perbarui kalkulasi & RPC.",
+            "details": "Beranda dan net_worth_series memperhitungkan sisa utang/piutang.",
+            "status": "pending",
+            "dependencies": [
+              2
+            ],
+            "parentTaskId": 19
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "20",
+        "title": "Zakat & sedekah (BUILD_PLAN Langkah 17, PRD F14)",
+        "description": "Kalkulator zakat maal & fitrah, catatan pembayaran zakat/sedekah/infak, total per tahun.",
+        "status": "pending",
+        "priority": "low",
+        "dependencies": [
+          "14",
+          "19"
+        ],
+        "details": "Tabel zakat_records (jenis maal/fitrah/sedekah/infak, nominal, tanggal, penerima, opsional transaction_id) + pengaturan harga emas untuk nisab. Zakat maal: 2,5% dari harta (− utang jatuh tempo) bila mencapai nisab 85 gram emas × harga emas yang diisi manual. Zakat fitrah: jumlah jiwa × nominal per jiwa.",
+        "testStrategy": "Tes Vitest kalkulator (di bawah/atas nisab, fitrah). Pembayaran membuat transaksi kategori Zakat & Sedekah. RLS diuji.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Migrasi 0007_zakat.sql + tipe",
+            "description": "Tabel, pengaturan harga emas & RLS.",
+            "details": "family_id + RLS; tes supabase/tests.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 20
+          },
+          {
+            "id": 2,
+            "title": "lib/calc/zakat.ts + tes",
+            "description": "Kalkulator maal & fitrah.",
+            "details": "Gunakan kekayaan bersih & sisa utang (task 19) sebagai nilai awal yang bisa diubah.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 20
+          },
+          {
+            "id": 3,
+            "title": "Halaman /zakat",
+            "description": "Kalkulator + catatan.",
+            "details": "Kalkulator maal & fitrah; form pencatatan zakat/sedekah/infak yang otomatis membuat transaksi pengeluaran kategori Zakat & Sedekah; total per tahun.",
+            "status": "pending",
+            "dependencies": [
+              1,
+              2
+            ],
+            "parentTaskId": 20
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "21",
+        "title": "Impor CSV & backup (BUILD_PLAN Langkah 18, PRD F15)",
+        "description": "Impor transaksi dari CSV dengan pemetaan kolom & pratinjau; ekspor semua data keluarga; pulihkan dari backup JSON.",
+        "status": "pending",
+        "priority": "low",
+        "dependencies": [
+          "14"
+        ],
+        "details": "Semua baris impor divalidasi dengan skema zod yang sama dengan createTransaction. Ekspor juga menjadi jawaban sementara untuk pertanyaan terbuka #6 (privasi data).",
+        "testStrategy": "Impor file contoh berhasil; baris tidak valid dilaporkan per baris; ekspor → pulihkan menghasilkan data identik.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Unggah & pemetaan CSV",
+            "description": "Langkah impor 1.",
+            "details": "Parse CSV (pemisah koma/titik koma, tanggal format Indonesia); pemetaan kolom tanggal, keterangan, nominal, tipe, kategori, dompet; cocokkan nama kategori/dompet.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 21
+          },
+          {
+            "id": 2,
+            "title": "Pratinjau & impor",
+            "description": "Langkah impor 2.",
+            "details": "Pratinjau 20 baris dengan status valid/tidak; impor batch; laporan baris gagal.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 21
+          },
+          {
+            "id": 3,
+            "title": "Ekspor JSON & CSV",
+            "description": "Backup data keluarga.",
+            "details": "Semua tabel keluarga (tanpa data auth) ke JSON; transaksi ke CSV.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 21
+          },
+          {
+            "id": 4,
+            "title": "Pulihkan dari JSON",
+            "description": "Dengan konfirmasi.",
+            "details": "Validasi versi & skema backup; AlertDialog konfirmasi; pulihkan dalam urutan FK; hanya pemilik.",
+            "status": "pending",
+            "dependencies": [
+              3
+            ],
+            "parentTaskId": 21
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      },
+      {
+        "id": "22",
+        "title": "PWA (BUILD_PLAN Langkah 19, PRD F16)",
+        "description": "Manifest, ikon, service worker sederhana, halaman offline, meta iOS.",
+        "status": "pending",
+        "priority": "low",
+        "dependencies": [
+          "14"
+        ],
+        "details": "app/manifest.ts: nama \"Dompet Keluarga\", theme_color #0F9D8A, background_color #F5FBF8, display standalone, ikon 192/512 + maskable. Halaman offline \"Tidak ada koneksi\".",
+        "testStrategy": "Lighthouse: installable; \"Tambah ke Layar Utama\" berhasil di Android dan iPhone; mode pesawat menampilkan halaman offline.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Manifest & ikon",
+            "description": "app/manifest.ts + aset ikon.",
+            "details": "Ikon 192, 512, maskable; apple-touch-icon.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 22
+          },
+          {
+            "id": 2,
+            "title": "Service worker & halaman offline",
+            "description": "Cache halaman offline saja.",
+            "details": "Daftarkan SW di client; cache /offline; jangan cache data keuangan.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 22
+          },
+          {
+            "id": 3,
+            "title": "Meta iOS & uji pemasangan",
+            "description": "Android & iPhone.",
+            "details": "apple-mobile-web-app-capable, status bar; uji di perangkat nyata.",
+            "status": "pending",
+            "dependencies": [
+              1,
+              2
+            ],
+            "parentTaskId": 22
+          }
+        ],
+        "updatedAt": "2026-12-15T15:08:24.463Z"
+      }
+    ],
+    "metadata": {
+      "version": "1.0.0",
+      "lastModified": "2026-12-15T15:08:24.463Z",
+      "taskCount": 22,
+      "completedCount": 1,
+      "tags": [
+        "master"
+      ],
+      "description": "Dompet Keluarga — tugas dari PRD.md v1.1 dan docs/BUILD_PLAN.md"
+    }
+  }
+}
