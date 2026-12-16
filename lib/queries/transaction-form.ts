@@ -33,7 +33,7 @@ export async function getTransactionFormData(keep: (string | null)[] = []) {
     familyId: family.id,
     memberId: member.id,
     today: todayWIB(),
-    wallets: wallets.filter((w) => !w.isArchived || keep.includes(w.id)).map(({ id, name, balance }) => ({ id, name, balance })),
+    wallets: wallets.filter((w) => !w.isArchived || keep.includes(w.id)).map(({ id, name, balance, investment }) => ({ id, name, balance: investment?.cash ?? balance })),
     members: members.map(({ id, display_name }) => ({ id, name: display_name })),
     categories: sortByUsage(
       categories.data

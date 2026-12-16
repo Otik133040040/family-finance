@@ -35,6 +35,22 @@ export function WalletCard({
           <p className="font-body text-body-md text-light-on-surface-variant">
             <Money value={wallet.balance} negativeRed />
           </p>
+          {wallet.investment && (
+            <dl className="font-body text-body-sm text-light-on-surface-variant">
+              <div className="flex flex-wrap gap-x-gutter-xs">
+                <dt>Nilai investasi</dt>
+                <dd>
+                  <Money value={wallet.investment.value} />
+                </dd>
+              </div>
+              <div className="flex flex-wrap gap-x-gutter-xs">
+                <dt>Kas belum diinvestasikan</dt>
+                <dd>
+                  <Money value={wallet.investment.cash} negativeRed />
+                </dd>
+              </div>
+            </dl>
+          )}
         </div>
         {actions}
       </div>

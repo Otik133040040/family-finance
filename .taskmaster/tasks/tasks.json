@@ -1625,7 +1625,7 @@
         "id": "16",
         "title": "Investasi manual (BUILD_PLAN Langkah 13, PRD F9)",
         "description": "Portofolio investasi: holdings, valuasi, beli/jual, grafik riwayat, donut alokasi aset, integrasi kekayaan bersih.",
-        "status": "pending",
+        "status": "done",
         "priority": "medium",
         "dependencies": [
           "14"
@@ -1638,74 +1638,80 @@
             "title": "Migrasi 0005_investments.sql + tipe",
             "description": "Tiga tabel & RLS.",
             "details": "family_id + RLS; check holding.wallet_id bertipe investment; nominal ≤ MAX; tes supabase/tests.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 16,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T08:25:23.048Z"
           },
           {
             "id": 2,
             "title": "lib/calc/investments.ts + tes",
             "description": "Ringkasan portofolio.",
             "details": "Total nilai, modal pokok, keuntungan (Rp & %), alokasi per asset_type, imbal hasil per produk (hijau/merah), kas belum diinvestasikan per dompet (wallet_balances − Σbeli + Σjual).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 16,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T08:25:47.186Z"
           },
           {
             "id": 3,
             "title": "Halaman /investasi",
             "description": "Sesuai desain HP & desktop.",
             "details": "Total Nilai Portofolio, Total Keuntungan, Modal Pokok; donut Alokasi Aset; Daftar Kepemilikan Aset (nama, jenis, quantity + unit, nilai, imbal hasil %).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1,
               2
             ],
             "parentTaskId": 16,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T08:26:10.634Z"
           },
           {
             "id": 4,
             "title": "Beli / Jual",
             "description": "Catat trade (Dialog).",
             "details": "Beli/jual memperbarui quantity & cost_basis; opsi otomatis membuat transfer dompet bank ↔ dompet investasi (transaction_id).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 16,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T08:26:32.840Z"
           },
           {
             "id": 5,
             "title": "Perbarui nilai & riwayat",
             "description": "Valuasi manual.",
             "details": "Input nilai terkini per produk → current_value + baris investment_valuations; grafik \"Riwayat Nilai Portofolio\" 6 bulan.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 16,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T08:26:56.361Z"
           },
           {
             "id": 6,
             "title": "Integrasi kekayaan bersih & saldo dompet investasi",
             "description": "PRD §7 Tahap 2.",
             "details": "Saldo dompet investasi = kas belum diinvestasikan + nilai investasi; perbarui wallet balance di Beranda/dompet dan net_worth_series (riwayat memakai valuasi terakhir ≤ akhir bulan). Tampilkan dua baris \"Nilai investasi\" dan \"Kas belum diinvestasikan\"; kas minus → peringatan, tidak diblokir.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               2,
               5
             ],
             "parentTaskId": 16,
             "testStrategy": "Transfer Rp5 jt ke dompet investasi → kekayaan +0 (pindah dompet); beli Rp5 jt → kekayaan tetap; perbarui nilai jadi Rp5,2 jt → kekayaan +Rp200 rb.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T08:27:17.279Z"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-16T08:27:17.279Z"
       },
       {
         "id": "17",
@@ -2035,9 +2041,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-16T08:13:31.542Z",
+      "lastModified": "2026-12-16T08:27:17.280Z",
       "taskCount": 22,
-      "completedCount": 15,
+      "completedCount": 16,
       "tags": [
         "master"
       ]

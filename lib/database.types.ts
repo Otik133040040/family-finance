@@ -200,6 +200,167 @@ export type Database = {
         };
         Relationships: [];
       };
+      investment_holdings: {
+        Row: {
+          asset_type: string;
+          cost_basis: number;
+          created_at: string;
+          current_value: number;
+          family_id: string;
+          id: string;
+          name: string;
+          quantity: number;
+          unit_label: string;
+          value_updated_at: string;
+          wallet_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          asset_type: string;
+          cost_basis?: number;
+          created_at?: string;
+          current_value?: number;
+          family_id: string;
+          id?: string;
+          name: string;
+          quantity?: number;
+          unit_label?: string;
+          value_updated_at?: string;
+          wallet_id: string;
+        };
+        Update: {
+          asset_type?: string;
+          cost_basis?: number;
+          created_at?: string;
+          current_value?: number;
+          family_id?: string;
+          id?: string;
+          name?: string;
+          quantity?: number;
+          unit_label?: string;
+          value_updated_at?: string;
+          wallet_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "investment_holdings_family_id_fkey";
+            columns: ["family_id"];
+            isOneToOne: false;
+            referencedRelation: "families";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "investment_holdings_wallet_id_fkey";
+            columns: ["wallet_id"];
+            isOneToOne: false;
+            referencedRelation: "wallet_balances";
+            referencedColumns: ["wallet_id"];
+          },
+          {
+            foreignKeyName: "investment_holdings_wallet_id_fkey";
+            columns: ["wallet_id"];
+            isOneToOne: false;
+            referencedRelation: "wallets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      investment_trades: {
+        Row: {
+          amount: number;
+          created_at: string;
+          family_id: string;
+          holding_id: string;
+          id: string;
+          kind: string;
+          quantity: number;
+          traded_on: string;
+          transaction_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount: number;
+          created_at?: string;
+          family_id: string;
+          holding_id: string;
+          id?: string;
+          kind: string;
+          quantity?: number;
+          traded_on: string;
+          transaction_id?: string | null;
+        };
+        Update: {
+          amount?: number;
+          created_at?: string;
+          family_id?: string;
+          holding_id?: string;
+          id?: string;
+          kind?: string;
+          quantity?: number;
+          traded_on?: string;
+          transaction_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "investment_trades_family_id_fkey";
+            columns: ["family_id"];
+            isOneToOne: false;
+            referencedRelation: "families";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "investment_trades_holding_id_fkey";
+            columns: ["holding_id"];
+            isOneToOne: false;
+            referencedRelation: "investment_holdings";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "investment_trades_transaction_id_fkey";
+            columns: ["transaction_id"];
+            isOneToOne: false;
+            referencedRelation: "transactions";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      investment_valuations: {
+        Row: {
+          date: string;
+          family_id: string;
+          holding_id: string;
+          value: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          date: string;
+          family_id: string;
+          holding_id: string;
+          value: number;
+        };
+        Update: {
+          date?: string;
+          family_id?: string;
+          holding_id?: string;
+          value?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "investment_valuations_family_id_fkey";
+            columns: ["family_id"];
+            isOneToOne: false;
+            referencedRelation: "families";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "investment_valuations_holding_id_fkey";
+            columns: ["holding_id"];
+            isOneToOne: false;
+            referencedRelation: "investment_holdings";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       join_attempts: {
         Row: {
           attempted_at: string;
@@ -410,6 +571,38 @@ export type Database = {
       };
     };
     Views: {
+      investment_wallets: {
+        Row: {
+          cash_change: number | null;
+          family_id: string;
+          value: number | null;
+          wallet_id: string;
+        };
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: "investment_holdings_family_id_fkey";
+            columns: ["family_id"];
+            isOneToOne: false;
+            referencedRelation: "families";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "investment_holdings_wallet_id_fkey";
+            columns: ["wallet_id"];
+            isOneToOne: false;
+            referencedRelation: "wallet_balances";
+            referencedColumns: ["wallet_id"];
+          },
+          {
+            foreignKeyName: "investment_holdings_wallet_id_fkey";
+            columns: ["wallet_id"];
+            isOneToOne: false;
+            referencedRelation: "wallets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       wallet_balances: {
         Row: {
           balance: number | null;
@@ -429,6 +622,19 @@ export type Database = {
       };
     };
     Functions: {
+      add_holding: {
+        Args: {
+          p_asset_type: string;
+          p_cost: number;
+          p_date: string;
+          p_name: string;
+          p_quantity: number;
+          p_unit_label: string;
+          p_value: number;
+          p_wallet_id: string;
+        };
+        Returns: string;
+      };
       create_family: {
         Args: { p_display_name: string; p_family_name: string };
         Returns: string;
@@ -474,9 +680,33 @@ export type Database = {
         };
         Returns: undefined;
       };
+      portfolio_series: {
+        Args: { p_end_month?: string; p_months?: number };
+        Returns: {
+          month: string;
+          value: number;
+        }[];
+      };
+      record_trade: {
+        Args: {
+          p_amount: number;
+          p_date: string;
+          p_holding_id: string;
+          p_kind: string;
+          p_member_id: string;
+          p_occurred_at: string;
+          p_other_wallet: string;
+          p_quantity: number;
+        };
+        Returns: undefined;
+      };
       regenerate_invite_code: {
         Args: Record<PropertyKey, never>;
         Returns: string;
+      };
+      set_holding_value: {
+        Args: { p_date: string; p_holding_id: string; p_value: number };
+        Returns: undefined;
       };
     };
     Enums: {

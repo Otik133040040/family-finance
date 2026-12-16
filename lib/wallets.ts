@@ -20,6 +20,8 @@ export type WalletWithBalance = {
   openingBalance: number;
   balance: number;
   isArchived: boolean;
+  /** Hanya dompet investasi: `balance` = cash + value (PRD §7). */
+  investment?: { cash: number; value: number };
 };
 
 /** Total saldo dompet yang tidak diarsipkan (kekayaan bersih Tahap 1, PRD §7). */

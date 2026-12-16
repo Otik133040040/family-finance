@@ -1,0 +1,311 @@
+"use client";
+
+import { useState } from "react";
+
+import { FormAlert, SubmitButton, TextField } from "@/components/forms/fields";
+import { control, FormDialog, SelectField, useSubmit } from "@/components/forms/form-dialog";
+import { AmountField } from "@/components/money/amount-input";
+import { DateField } from "@/components/transactions/date-field";
+import { addHolding, recordTrade, setHoldingValue, updateHolding } from "@/lib/actions/investments";
+import {
+  HOLDING_NAME_MAX,
+  holdingSchema,
+  newHoldingSchema,
+  tradeSchema,
+  valueSchema,
+} from "@/lib/actions/schemas/investment";
+import {
+  ASSET_TYPE_META,
+  ASSET_TYPES,
+  formatQuantity,
+  parseQuantity,
+  UNIT_LABELS,
+  type AssetType,
+} from "@/lib/calc/investments";
+import type { DateKey } from "@/lib/dates";
+import type { Holding } from "@/lib/queries/investments";
+
+export type Option = { id: string; name: string };
+
+const NEW_PRODUCT = "new";
+
+/** Nama, jenis, satuan: dipakai Tambah aset, Ubah, dan Beli produk baru. */
+function useIdentity(holding?: Holding) {
+  const [name, setName] = useState(holding?.name ?? "");
+  const [assetType, setAssetType] = useState<AssetType>(holding?.assetType ?? "reksa_dana");
+  const [unitLabel, setUnitLabel] = useState(holding?.unitLabel ?? ASSET_TYPE_META.reksa_dana.unit);
+  return {
+    values: { name, assetType, unitLabel },
+    fields: (error: (key: string) => string | undefined) => (
+      <>
+        <TextField
+          label="Nama produk"
+          placeholder="Mis. Emas Antam, BBCA"
+          maxLength={HOLDING_NAME_MAX}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          error={error("name")}
+        />
+        <SelectField
+          label="Jenis"
+          value={assetType}
+          onChange={(v) => {
+            setAssetType(v as AssetType);
+            setUnitLabel(ASSET_TYPE_META[v as AssetType].unit);
+          }}
+          options={ASSET_TYPES.map((id) => ({ id, name: ASSET_TYPE_META[id].label }))}
+        />
+        <SelectField
+          label="Satuan"
+          value={unitLabel}
+          onChange={setUnitLabel}
+          options={UNIT_LABELS.map((id) => ({ id, name: id }))}
+        />
+      </>
+    ),
+  };
+}
+
+function QuantityField({
+  label,
+  value,
+  onChange,
+  error,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  error?: string;
+}) {
+  return (
+    <TextField
+      label={label}
+      inputMode="decimal"
+      autoComplete="off"
+      placeholder="0"
+      hint="Boleh dikosongkan. Desimal pakai koma."
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      error={error}
+    />
+  );
+}
+
+const toQuantity = (text: string) => parseQuantity(text) ?? Number.NaN;
+
+function DateRow({
+  label,
+  value,
+  today,
+  onChange,
+}: {
+  label: string;
+  value: DateKey;
+  today: DateKey;
+  onChange: (value: DateKey) => void;
+}) {
+  return (
+    <div className="flex flex-col gap-gutter-xs">
+      <span className="font-label text-label-md text-light-on-surface-variant">{label}</span>
+      <DateField value={value} today={today} onChange={onChange} className={`${control} flex items-center gap-gutter-sm`} />
+    </div>
+  );
+}
+
+export function HoldingDialog({
+  holding,
+  investmentWallets,
+  onClose,
+}: {
+  /** null = tambah aset yang sudah dimiliki. */
+  holding: Holding | null;
+  investmentWallets: Option[];
+  onClose: () => void;
+}) {
+  const identity = useIdentity(holding ?? undefined);
+  const [walletId, setWalletId] = useState(investmentWallets[0]?.id ?? "");
+  const [quantity, setQuantity] = useState("");
+  const [cost, setCost] = useState<number | null>(null);
+  const [value, setValue] = useState<number | null>(null);
+  const { pending, error, fieldError, submit } = useSubmit(onClose);
+
+  const onSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (holding) {
+      const input = identity.values;
+      return submit(holdingSchema.safeParse(input), () => updateHolding(holding.id, input), "Aset disimpan");
+    }
+    const input = {
+      ...identity.values,
+      walletId,
+      quantity: toQuantity(quantity),
+      cost: cost ?? 0,
+      value: value ?? cost ?? 0,
+    };
+    submit(newHoldingSchema.safeParse(input), () => addHolding(input), "Aset ditambahkan");
+  };
+
+  return (
+    <FormDialog
+      title={holding ? "Ubah aset" : "Tambah aset yang sudah dimiliki"}
+      description={
+        holding
+          ? "Nilai dan jumlah berubah lewat Beli, Jual, atau Perbarui nilai."
+          : "Tidak memotong kas. Untuk pembelian baru, pakai tombol Beli."
+      }
+      onClose={onClose}
+    >
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-gutter-md">
+        <FormAlert message={error} />
+        {identity.fields(fieldError)}
+        {!holding && (
+          <>
+            <SelectField
+              label="Dompet investasi"
+              value={walletId}
+              onChange={setWalletId}
+              options={investmentWallets}
+              error={fieldError("walletId")}
+            />
+            <QuantityField label="Jumlah dimiliki" value={quantity} onChange={setQuantity} error={fieldError("quantity")} />
+            <AmountField label="Modal (Rp)" value={cost} onChange={setCost} error={fieldError("cost")} />
+            <AmountField
+              label="Nilai saat ini (Rp)"
+              hint="Kosong = sama dengan modal."
+              value={value}
+              onChange={setValue}
+              error={fieldError("value")}
+            />
+          </>
+        )}
+        <SubmitButton pending={pending} pendingText="Menyimpan…">
+          Simpan aset
+        </SubmitButton>
+      </form>
+    </FormDialog>
+  );
+}
+
+export function TradeDialog({
+  kind,
+  holding,
+  holdings,
+  investmentWallets,
+  otherWallets,
+  today,
+  onClose,
+}: {
+  kind: "buy" | "sell";
+  holding: Holding | null;
+  holdings: Holding[];
+  investmentWallets: Option[];
+  otherWallets: Option[];
+  today: DateKey;
+  onClose: () => void;
+}) {
+  const buying = kind === "buy";
+  const [holdingId, setHoldingId] = useState(
+    holding?.id ?? (buying && !holdings.length ? NEW_PRODUCT : (holdings[0]?.id ?? "")),
+  );
+  const identity = useIdentity();
+  const [walletId, setWalletId] = useState(investmentWallets[0]?.id ?? "");
+  const [amount, setAmount] = useState<number | null>(null);
+  const [quantity, setQuantity] = useState("");
+  const [date, setDate] = useState<DateKey>(today);
+  const [otherWalletId, setOtherWalletId] = useState("");
+  const { pending, error, fieldError, submit } = useSubmit(onClose);
+
+  const isNew = holdingId === NEW_PRODUCT;
+  const selected = holdings.find((h) => h.id === holdingId);
+  const unit = isNew ? identity.values.unitLabel : (selected?.unitLabel ?? "Unit");
+
+  const onSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const input = {
+      holdingId: isNew ? null : holdingId || null,
+      product: isNew ? { ...identity.values, walletId } : null,
+      kind,
+      amount: amount ?? 0,
+      quantity: toQuantity(quantity),
+      date,
+      otherWalletId: otherWalletId || null,
+    };
+    submit(tradeSchema.safeParse(input), () => recordTrade(input), buying ? "Pembelian dicatat" : "Penjualan dicatat");
+  };
+
+  const options = holdings.map((h) => ({ id: h.id, name: h.name }));
+  if (buying) options.push({ id: NEW_PRODUCT, name: "+ Produk baru" });
+
+  return (
+    <FormDialog
+      title={buying ? "Beli investasi" : "Jual investasi"}
+      description={buying ? "Kas berkurang, nilai aset bertambah." : "Nilai aset berkurang, kas bertambah."}
+      onClose={onClose}
+    >
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-gutter-md">
+        <FormAlert message={error} />
+        <SelectField label="Aset" value={holdingId} onChange={setHoldingId} options={options} error={fieldError("holdingId")} />
+        {isNew && (
+          <>
+            {identity.fields((key) => fieldError(`product.${key}`))}
+            <SelectField label="Dompet investasi" value={walletId} onChange={setWalletId} options={investmentWallets} />
+          </>
+        )}
+        <AmountField
+          label={buying ? "Total beli (Rp)" : "Total diterima (Rp)"}
+          value={amount}
+          onChange={setAmount}
+          error={fieldError("amount")}
+        />
+        <QuantityField label={`Jumlah (${unit})`} value={quantity} onChange={setQuantity} error={fieldError("quantity")} />
+        {!buying && selected && selected.quantity > 0 && (
+          <p className="font-body text-body-sm text-light-on-surface-variant">
+            Dimiliki {formatQuantity(selected.quantity)} {selected.unitLabel}
+          </p>
+        )}
+        <SelectField
+          label={buying ? "Sumber dana" : "Hasil jual masuk ke"}
+          value={otherWalletId}
+          onChange={setOtherWalletId}
+          options={[
+            { id: "", name: "Kas di dompet investasi" },
+            ...otherWallets.map((w) => ({ id: w.id, name: `${w.name} (catat transfer)` })),
+          ]}
+        />
+        <DateRow label="Tanggal" value={date} today={today} onChange={setDate} />
+        <SubmitButton pending={pending} pendingText="Menyimpan…">
+          {buying ? "Simpan pembelian" : "Simpan penjualan"}
+        </SubmitButton>
+      </form>
+    </FormDialog>
+  );
+}
+
+export function ValueDialog({ holding, today, onClose }: { holding: Holding; today: DateKey; onClose: () => void }) {
+  const [value, setValue] = useState<number | null>(holding.currentValue);
+  const [date, setDate] = useState<DateKey>(today);
+  const { pending, error, fieldError, submit } = useSubmit(onClose);
+
+  const onSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const input = { holdingId: holding.id, value: value ?? 0, date };
+    submit(valueSchema.safeParse(input), () => setHoldingValue(input), "Nilai diperbarui");
+  };
+
+  return (
+    <FormDialog
+      title={`Perbarui nilai ${holding.name}`}
+      description="Isi nilai total aset ini, bukan harga per satuan."
+      onClose={onClose}
+    >
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-gutter-md">
+        <FormAlert message={error} />
+        <AmountField label="Nilai saat ini (Rp)" value={value} onChange={setValue} error={fieldError("value")} />
+        <DateRow label="Per tanggal" value={date} today={today} onChange={setDate} />
+        <SubmitButton pending={pending} pendingText="Menyimpan…">
+          Simpan nilai
+        </SubmitButton>
+      </form>
+    </FormDialog>
+  );
+}

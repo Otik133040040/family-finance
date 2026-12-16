@@ -8,10 +8,18 @@ import { formatRupiah, formatRupiahCompact, HIDDEN_AMOUNT } from "@/lib/format";
 import { sliceColor } from "./slice-color";
 
 /** Donut pengeluaran per kategori dengan total di tengah. */
-export function DonutChart({ slices, total }: { slices: CategorySlice[]; total: number }) {
+export function DonutChart({
+  slices,
+  total,
+  label = "Donut pengeluaran per kategori",
+}: {
+  slices: CategorySlice[];
+  total: number;
+  label?: string;
+}) {
   const { hidden } = useHideAmounts();
   return (
-    <div className="relative size-32 shrink-0" role="img" aria-label="Donut pengeluaran per kategori">
+    <div className="relative size-32 shrink-0" role="img" aria-label={label}>
       <PieChart width={128} height={128}>
         <Pie
           data={slices}
