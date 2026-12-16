@@ -2,7 +2,9 @@ import Link from "next/link";
 
 import { Icon } from "@/components/ui/icon";
 import type { Period } from "@/lib/calc/report";
+import { currentMonthKey } from "@/lib/dates";
 import { cn } from "@/lib/utils";
+import { PeriodSelect } from "./period-select";
 
 const arrow =
   "inline-flex size-11 items-center justify-center rounded-md text-light-on-surface hover:bg-light-surface-container focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:outline-none";
@@ -40,9 +42,7 @@ export function PeriodBar({ period }: { period: Period }) {
       </nav>
       <div className="inline-flex items-center rounded-md border border-light-outline-variant bg-light-surface-container-low">
         {step(period.previous, "chevron_left", "Periode sebelumnya")}
-        <span className="min-w-[8.5rem] text-center font-label text-label-md text-light-on-surface tabular-nums">
-          {period.label}
-        </span>
+        <PeriodSelect kind={period.kind} value={period.key} current={currentMonthKey()} />
         {step(period.next, "chevron_right", "Periode berikutnya")}
       </div>
       {/* <a> biasa: unduhan file, bukan navigasi halaman. */}

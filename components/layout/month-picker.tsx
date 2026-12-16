@@ -4,8 +4,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { Icon } from "@/components/ui/icon";
 import { addMonths, isValidMonthKey, monthDiff, type MonthKey } from "@/lib/dates";
-import { formatBulan } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { MonthPopover } from "./month-popover";
 import { monthMaxOffset } from "./nav-items";
 
 /** Batas mundur pemilih bulan. */
@@ -65,12 +65,7 @@ export function MonthPicker({ currentMonth, className }: { currentMonth: MonthKe
       <button type="button" className={arrow} onClick={() => go(addMonths(selected, -1))} disabled={!canPrev} aria-label="Bulan sebelumnya">
         <Icon name="chevron_left" className="text-title-lg" />
       </button>
-      <span className="inline-flex items-center gap-gutter-xs px-gutter-xs" aria-live="polite">
-        <Icon name="calendar_month" className="text-body-lg text-light-primary" />
-        <span className="min-w-[7.5rem] text-center font-label text-label-md tabular-nums text-light-on-surface">
-          {formatBulan(selected)}
-        </span>
-      </span>
+      <MonthPopover selected={selected} current={currentMonth} min={min} max={max} onSelect={go} />
       <button type="button" className={arrow} onClick={() => go(addMonths(selected, 1))} disabled={!canNext} aria-label="Bulan berikutnya">
         <Icon name="chevron_right" className="text-title-lg" />
       </button>
