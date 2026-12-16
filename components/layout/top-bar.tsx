@@ -7,17 +7,22 @@ import { Icon } from "@/components/ui/icon";
 import type { MonthKey } from "@/lib/dates";
 import type { Bill } from "@/lib/queries/bills";
 import { HideAmountsButton } from "./hide-amounts-button";
-import { MemberAvatarStack, type AvatarMember } from "./member-avatars";
+import { AccountMenu } from "./account-menu";
+import type { AvatarMember } from "./member-avatars";
 import { MonthPicker } from "./month-picker";
 import { ADD_TRANSACTION_HREF } from "./nav-items";
 import { NotificationsButton } from "./notifications-button";
 
-/** Tablet & desktop (≥ 768px): cari, pemilih bulan, sembunyikan saldo, notifikasi, anggota, tambah. */
+/** Tablet & desktop (≥ 768px): cari, pemilih bulan, sembunyikan saldo, notifikasi, menu akun, tambah. */
 export function TopBar({
+  familyName,
+  memberName,
   members,
   currentMonth,
   dueBills,
 }: {
+  familyName: string;
+  memberName: string;
   members: AvatarMember[];
   currentMonth: MonthKey;
   dueBills: Bill[];
@@ -65,9 +70,7 @@ export function TopBar({
       <div className="flex items-center gap-gutter-md">
         <HideAmountsButton />
         <NotificationsButton bills={dueBills} />
-        <div className="hidden lg:block">
-          <MemberAvatarStack members={members} />
-        </div>
+        <AccountMenu members={members} name={memberName} familyName={familyName} />
         <Link
           href={ADD_TRANSACTION_HREF}
           className="hidden h-11 shrink-0 items-center justify-center gap-gutter-xs rounded-md bg-light-primary px-gutter-lg text-light-on-primary shadow-sm transition-opacity duration-state-change hover:opacity-90 lg:inline-flex"

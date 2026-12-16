@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { SignOutButton } from "@/components/auth/sign-out-button";
+import { AccountCard } from "@/components/auth/account-card";
 import { PageHeader } from "@/components/layout/page-header";
 import {
   FamilyNameForm,
@@ -32,7 +32,7 @@ export default async function SettingsPage() {
 
   return (
     <>
-      <PageHeader title="Pengaturan" description={email} />
+      <PageHeader title="Pengaturan" />
       <nav
         aria-label="Menu pengaturan"
         className="grid grid-cols-1 gap-gutter-md md:grid-cols-2"
@@ -58,12 +58,15 @@ export default async function SettingsPage() {
         ))}
       </nav>
       <div className="grid grid-cols-1 items-start gap-gutter-lg lg:grid-cols-2">
-        <SettingsCard title="Profil">
-          <ProfileForm
-            displayName={member.display_name}
-            avatarColor={member.avatar_color}
-          />
-        </SettingsCard>
+        <div className="flex flex-col gap-gutter-lg">
+          <SettingsCard title="Profil">
+            <ProfileForm
+              displayName={member.display_name}
+              avatarColor={member.avatar_color}
+            />
+          </SettingsCard>
+          <AccountCard email={email} />
+        </div>
         <div className="flex flex-col gap-gutter-lg">
           <SettingsCard title="Keluarga">
             {isOwner(session) ? (
@@ -79,7 +82,6 @@ export default async function SettingsPage() {
           </SettingsCard>
         </div>
       </div>
-      <SignOutButton className="self-center" />
     </>
   );
 }

@@ -13,12 +13,14 @@ import { TopBar } from "./top-bar";
 /** Satu tata letak untuk semua ukuran (PRD §5): bottom tab (HP), rail (tablet), sidebar + top bar (desktop). */
 export function AppShell({
   familyName,
+  memberName,
   members,
   currentMonth,
   dueBills,
   children,
 }: {
   familyName: string;
+  memberName: string;
   members: AvatarMember[];
   currentMonth: MonthKey;
   dueBills: Bill[];
@@ -29,7 +31,7 @@ export function AppShell({
         <div className="flex min-h-dvh w-full bg-light-background">
           <Sidebar familyName={familyName} />
           <div className="flex min-w-0 flex-1 flex-col pb-24 md:pb-gutter-xl">
-            <TopBar members={members} currentMonth={currentMonth} dueBills={dueBills} />
+            <TopBar familyName={familyName} memberName={memberName} members={members} currentMonth={currentMonth} dueBills={dueBills} />
             <main className="flex flex-1 flex-col gap-gutter-lg px-page-margin md:px-gutter-lg md:pt-gutter-xl lg:px-gutter-xl">
               {children}
             </main>

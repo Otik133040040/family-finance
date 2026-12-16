@@ -21,9 +21,9 @@ export default function AppLayout({ children, modal }: { children: React.ReactNo
 
 async function Shell({ children }: { children: React.ReactNode }) {
   await connection();
-  const [{ family }, members, dueBills] = await Promise.all([requireMember(), getFamilyMembers(), getDueBills()]);
+  const [{ family, member }, members, dueBills] = await Promise.all([requireMember(), getFamilyMembers(), getDueBills()]);
   return (
-    <AppShell familyName={family.name} members={members} currentMonth={currentMonthKey()} dueBills={dueBills}>
+    <AppShell familyName={family.name} memberName={member.display_name} members={members} currentMonth={currentMonthKey()} dueBills={dueBills}>
       {children}
     </AppShell>
   );

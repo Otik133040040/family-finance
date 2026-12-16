@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { SignOutButton } from "@/components/auth/sign-out-button";
+import { AccountCard } from "@/components/auth/account-card";
 import { MemberAvatar } from "@/components/layout/member-avatars";
 import { PageHeader } from "@/components/layout/page-header";
 import { RedirectOnDesktop } from "@/components/layout/redirect-on-desktop";
@@ -32,7 +32,7 @@ const MENU = [
 const card = "rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-card";
 
 export default async function MorePage() {
-  const [{ family, member }, members] = await Promise.all([requireMember(), getFamilyMembers()]);
+  const [{ family, member, email }, members] = await Promise.all([requireMember(), getFamilyMembers()]);
 
   return (
     <>
@@ -81,7 +81,7 @@ export default async function MorePage() {
         ))}
       </nav>
 
-      <SignOutButton className="self-center" />
+      <AccountCard email={email} />
     </>
   );
 }
