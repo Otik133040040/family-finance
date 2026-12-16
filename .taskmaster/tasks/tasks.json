@@ -1781,7 +1781,7 @@
         "id": "18",
         "title": "Laporan bulanan/tahunan (BUILD_PLAN Langkah 15, PRD F12)",
         "description": "Halaman /laporan: ringkasan, perbandingan periode sebelumnya, rincian per kategori/anggota/dompet, ekspor CSV.",
-        "status": "pending",
+        "status": "done",
         "priority": "medium",
         "dependencies": [
           "14"
@@ -1794,37 +1794,40 @@
             "title": "Query & kalkulasi laporan + tes",
             "description": "Agregat per periode.",
             "details": "Bulanan/tahunan: pemasukan, pengeluaran, sisa; per kategori, per anggota, per dompet; periode sebelumnya untuk perbandingan (selisih & %; pembagi nol ditangani).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 18,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T08:54:59.794Z"
           },
           {
             "id": 2,
             "title": "UI laporan",
             "description": "Pemilih periode + grafik + tabel.",
             "details": "Toggle Bulanan/Tahunan + pemilih periode; kartu ringkasan dengan perbandingan; grafik per kategori/anggota/dompet; tabel detail.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 18,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T08:55:12.240Z"
           },
           {
             "id": 3,
             "title": "Ekspor CSV",
             "description": "Unduh data laporan.",
             "details": "Route handler CSV UTF-8 dengan BOM, kolom berbahasa Indonesia, nominal angka utuh.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 18,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T08:55:24.840Z"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-16T08:55:24.840Z"
       },
       {
         "id": "19",
@@ -2045,9 +2048,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-16T08:48:24.794Z",
+      "lastModified": "2026-12-16T08:55:24.840Z",
       "taskCount": 22,
-      "completedCount": 17,
+      "completedCount": 18,
       "tags": [
         "master"
       ]
