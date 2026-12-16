@@ -35,6 +35,11 @@ export function AccountMenu({ members, name, familyName }: { members: AvatarMemb
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild className={item}>
+          <Link href="/panduan">
+            <Icon name="help" className="text-title-md" /> Panduan
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild className={item}>
           <Link href="/pengaturan">
             <Icon name="settings" className="text-title-md" /> Pengaturan
           </Link>

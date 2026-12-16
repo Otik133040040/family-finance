@@ -26,6 +26,7 @@ const MENU = [
   { href: "/pengaturan/anggota", label: "Anggota Keluarga", icon: "family_restroom", tone: "bg-cat-food-bg text-cat-food-fg" },
   { href: "/pengaturan/kategori", label: "Kategori", icon: "category", tone: "bg-cat-bills-bg text-cat-bills-fg" },
   { href: "/impor", label: "Impor & Backup", icon: "cloud_upload", tone: "bg-cat-transport-bg text-cat-transport-fg" },
+  { href: "/panduan", label: "Panduan", icon: "help", tone: "bg-brand-teal-soft text-light-primary" },
   { href: "/pengaturan", label: "Pengaturan", icon: "settings", tone: "bg-light-surface-container text-light-on-surface-variant" },
 ];
 
