@@ -1897,7 +1897,7 @@
         "id": "20",
         "title": "Zakat & sedekah (BUILD_PLAN Langkah 17, PRD F14)",
         "description": "Kalkulator zakat maal & fitrah, catatan pembayaran zakat/sedekah/infak, total per tahun.",
-        "status": "pending",
+        "status": "done",
         "priority": "low",
         "dependencies": [
           "14",
@@ -1911,36 +1911,39 @@
             "title": "Migrasi 0008_zakat.sql + tipe",
             "description": "Tabel, pengaturan harga emas & RLS.",
             "details": "family_id + RLS; tes supabase/tests.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 20,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T09:22:44.193Z"
           },
           {
             "id": 2,
             "title": "lib/calc/zakat.ts + tes",
             "description": "Kalkulator maal & fitrah.",
             "details": "Gunakan kekayaan bersih & sisa utang (task 19) sebagai nilai awal yang bisa diubah.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 20,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T09:22:51.034Z"
           },
           {
             "id": 3,
             "title": "Halaman /zakat",
             "description": "Kalkulator + catatan.",
             "details": "Kalkulator maal & fitrah; form pencatatan zakat/sedekah/infak yang otomatis membuat transaksi pengeluaran kategori Zakat & Sedekah; total per tahun.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1,
               2
             ],
             "parentTaskId": 20,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T09:22:57.849Z"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-16T09:22:57.849Z"
       },
       {
         "id": "21",
@@ -2052,9 +2055,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-16T09:11:47.384Z",
+      "lastModified": "2026-12-16T09:22:57.849Z",
       "taskCount": 22,
-      "completedCount": 19,
+      "completedCount": 20,
       "tags": [
         "master"
       ]

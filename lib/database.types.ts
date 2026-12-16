@@ -823,6 +823,85 @@ export type Database = {
           },
         ];
       };
+      zakat_records: {
+        Row: {
+          amount: number;
+          created_at: string;
+          family_id: string;
+          id: string;
+          kind: string;
+          paid_on: string;
+          recipient: string | null;
+          transaction_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount: number;
+          created_at?: string;
+          family_id: string;
+          id?: string;
+          kind: string;
+          paid_on: string;
+          recipient?: string | null;
+          transaction_id?: string | null;
+        };
+        Update: {
+          amount?: number;
+          created_at?: string;
+          family_id?: string;
+          id?: string;
+          kind?: string;
+          paid_on?: string;
+          recipient?: string | null;
+          transaction_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "zakat_records_family_id_fkey";
+            columns: ["family_id"];
+            isOneToOne: false;
+            referencedRelation: "families";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "zakat_records_transaction_id_fkey";
+            columns: ["transaction_id"];
+            isOneToOne: false;
+            referencedRelation: "transactions";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      zakat_settings: {
+        Row: {
+          family_id: string;
+          fitrah_per_person: number | null;
+          gold_price: number | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          family_id: string;
+          fitrah_per_person?: number | null;
+          gold_price?: number | null;
+          updated_at?: string;
+        };
+        Update: {
+          family_id?: string;
+          fitrah_per_person?: number | null;
+          gold_price?: number | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "zakat_settings_family_id_fkey";
+            columns: ["family_id"];
+            isOneToOne: true;
+            referencedRelation: "families";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: {
       debt_wallets: {
@@ -983,6 +1062,19 @@ export type Database = {
           p_occurred_at: string;
           p_other_wallet: string;
           p_quantity: number;
+        };
+        Returns: undefined;
+      };
+      record_zakat: {
+        Args: {
+          p_amount: number;
+          p_category_id: string;
+          p_date: string;
+          p_kind: string;
+          p_member_id: string;
+          p_occurred_at: string;
+          p_recipient: string;
+          p_wallet_id: string;
         };
         Returns: undefined;
       };
