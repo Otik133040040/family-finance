@@ -4,14 +4,15 @@ import { TrendChart } from "@/components/charts/trend-chart";
 import { WalletStrip } from "@/components/wallets/wallet-strip";
 import { currentMonthKey, type MonthKey } from "@/lib/dates";
 import { formatBulanPendek, formatPercent } from "@/lib/format";
+import { getActiveBills } from "@/lib/queries/bills";
 import { getDashboard } from "@/lib/queries/dashboard";
 import { getWallets } from "@/lib/queries/wallets";
 import { cn } from "@/lib/utils";
-import { card, EmptyState, InsightCard, NetWorthCard, RecentTransactions, SummaryCards, WalletList } from "./cards";
+import { card, EmptyState, InsightCard, NetWorthCard, RecentTransactions, SummaryCards, UpcomingBills, WalletList } from "./cards";
 
 /** Satu tata letak responsif (PRD F6). Di desktop urutannya diatur dengan `lg:order-*`. */
 export async function Dashboard({ month }: { month: MonthKey }) {
-  const [data, wallets] = await Promise.all([getDashboard(month), getWallets()]);
+  const [data, wallets, bills] = await Promise.all([getDashboard(month), getWallets(), getActiveBills()]);
   const { netWorth, summary, spending, trend, recent } = data;
   const range = trend.length ? `${formatBulanPendek(trend[0].month)} – ${formatBulanPendek(month)}` : "";
 
@@ -31,6 +32,7 @@ export async function Dashboard({ month }: { month: MonthKey }) {
       {recent.length === 0 ? (
         <>
           <WalletStrip wallets={wallets} />
+          {bills.length > 0 && <UpcomingBills bills={bills} />}
           <EmptyState />
         </>
       ) : (
@@ -86,8 +88,9 @@ export async function Dashboard({ month }: { month: MonthKey }) {
             )}
           </article>
 
-          <div className={cn("min-w-0 flex-col gap-gutter-lg lg:order-3", data.insight ? "flex" : "hidden lg:flex")}>
+          <div className={cn("min-w-0 flex-col gap-gutter-lg lg:order-3", data.insight || bills.length > 0 ? "flex" : "hidden lg:flex")}>
             {data.insight && <InsightCard {...data.insight} />}
+            {bills.length > 0 && <UpcomingBills bills={bills} />}
             <WalletList wallets={wallets} className="hidden lg:block" />
           </div>
           <RecentTransactions items={recent} className="min-w-0 lg:order-4 lg:col-span-2" />

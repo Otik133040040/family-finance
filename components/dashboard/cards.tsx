@@ -1,11 +1,13 @@
 import Link from "next/link";
 
+import { BillSummary } from "@/components/bills/bill-row";
 import { Sparkline } from "@/components/charts/sparkline";
 import { Money } from "@/components/money/money";
 import { TransactionIcon } from "@/components/transactions/transaction-icon";
 import { Icon } from "@/components/ui/icon";
 import { expenseShareOfIncome } from "@/lib/calc/dashboard";
 import type { MonthKey } from "@/lib/dates";
+import type { Bill } from "@/lib/queries/bills";
 import { formatBulan, formatJam, formatPercent, formatTanggalRelatif } from "@/lib/format";
 import { subtitleOf, titleOf, type TransactionItem } from "@/lib/transactions";
 import { cn } from "@/lib/utils";
@@ -211,6 +213,27 @@ export function RecentTransactions({ items, className }: { items: TransactionIte
               </span>
               <Money value={item.amount} sign={item.type} className="font-headline text-title-sm" />
             </Link>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+/** 3 tagihan aktif terdekat (F11). */
+export function UpcomingBills({ bills, className }: { bills: Bill[]; className?: string }) {
+  return (
+    <article className={cn(card, "p-gutter-md md:p-gutter-lg", className)}>
+      <div className="mb-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <h2 className="font-headline text-title-md text-light-on-surface">Tagihan Mendatang</h2>
+        <Link href="/tagihan" className="inline-flex min-h-11 min-w-11 items-center justify-end font-label text-label-md text-light-primary">
+          Semua
+        </Link>
+      </div>
+      <ul className="divide-y divide-light-outline-variant">
+        {bills.slice(0, 3).map((bill) => (
+          <li key={bill.id} className="flex py-gutter-sm">
+            <BillSummary bill={bill} />
           </li>
         ))}
       </ul>

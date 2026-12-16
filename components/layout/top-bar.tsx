@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { Icon } from "@/components/ui/icon";
 import type { MonthKey } from "@/lib/dates";
+import type { Bill } from "@/lib/queries/bills";
 import { HideAmountsButton } from "./hide-amounts-button";
 import { MemberAvatarStack, type AvatarMember } from "./member-avatars";
 import { MonthPicker } from "./month-picker";
@@ -12,7 +13,15 @@ import { ADD_TRANSACTION_HREF } from "./nav-items";
 import { NotificationsButton } from "./notifications-button";
 
 /** Tablet & desktop (≥ 768px): cari, pemilih bulan, sembunyikan saldo, notifikasi, anggota, tambah. */
-export function TopBar({ members, currentMonth }: { members: AvatarMember[]; currentMonth: MonthKey }) {
+export function TopBar({
+  members,
+  currentMonth,
+  dueBills,
+}: {
+  members: AvatarMember[];
+  currentMonth: MonthKey;
+  dueBills: Bill[];
+}) {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
@@ -55,7 +64,7 @@ export function TopBar({ members, currentMonth }: { members: AvatarMember[]; cur
 
       <div className="flex items-center gap-gutter-md">
         <HideAmountsButton />
-        <NotificationsButton />
+        <NotificationsButton bills={dueBills} />
         <div className="hidden lg:block">
           <MemberAvatarStack members={members} />
         </div>

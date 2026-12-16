@@ -9,6 +9,81 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      bills: {
+        Row: {
+          amount: number;
+          category_id: string | null;
+          created_at: string;
+          due_day: number;
+          family_id: string;
+          icon: string;
+          id: string;
+          is_active: boolean;
+          name: string;
+          next_due_date: string;
+          recurrence: string;
+          wallet_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount: number;
+          category_id?: string | null;
+          created_at?: string;
+          due_day: number;
+          family_id: string;
+          icon?: string;
+          id?: string;
+          is_active?: boolean;
+          name: string;
+          next_due_date: string;
+          recurrence?: string;
+          wallet_id?: string | null;
+        };
+        Update: {
+          amount?: number;
+          category_id?: string | null;
+          created_at?: string;
+          due_day?: number;
+          family_id?: string;
+          icon?: string;
+          id?: string;
+          is_active?: boolean;
+          name?: string;
+          next_due_date?: string;
+          recurrence?: string;
+          wallet_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "bills_category_id_fkey";
+            columns: ["category_id"];
+            isOneToOne: false;
+            referencedRelation: "categories";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "bills_family_id_fkey";
+            columns: ["family_id"];
+            isOneToOne: false;
+            referencedRelation: "families";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "bills_wallet_id_fkey";
+            columns: ["wallet_id"];
+            isOneToOne: false;
+            referencedRelation: "wallet_balances";
+            referencedColumns: ["wallet_id"];
+          },
+          {
+            foreignKeyName: "bills_wallet_id_fkey";
+            columns: ["wallet_id"];
+            isOneToOne: false;
+            referencedRelation: "wallets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       budgets: {
         Row: {
           amount: number;
@@ -385,6 +460,19 @@ export type Database = {
           month: string;
           net_worth: number;
         }[];
+      };
+      pay_bill: {
+        Args: {
+          p_amount: number;
+          p_bill_id: string;
+          p_category_id: string;
+          p_due: string;
+          p_member_id: string;
+          p_next: string;
+          p_occurred_at: string;
+          p_wallet_id: string;
+        };
+        Returns: undefined;
       };
       regenerate_invite_code: {
         Args: Record<PropertyKey, never>;

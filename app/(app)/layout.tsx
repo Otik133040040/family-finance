@@ -3,6 +3,7 @@ import { Suspense } from "react";
 
 import { AppShell } from "@/components/layout/app-shell";
 import { currentMonthKey } from "@/lib/dates";
+import { getDueBills } from "@/lib/queries/bills";
 import { getFamilyMembers } from "@/lib/queries/members";
 import { requireMember } from "@/lib/queries/session";
 
@@ -20,9 +21,9 @@ export default function AppLayout({ children, modal }: { children: React.ReactNo
 
 async function Shell({ children }: { children: React.ReactNode }) {
   await connection();
-  const [{ family }, members] = await Promise.all([requireMember(), getFamilyMembers()]);
+  const [{ family }, members, dueBills] = await Promise.all([requireMember(), getFamilyMembers(), getDueBills()]);
   return (
-    <AppShell familyName={family.name} members={members} currentMonth={currentMonthKey()}>
+    <AppShell familyName={family.name} members={members} currentMonth={currentMonthKey()} dueBills={dueBills}>
       {children}
     </AppShell>
   );

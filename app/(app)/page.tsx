@@ -9,12 +9,18 @@ import { MonthPicker } from "@/components/layout/month-picker";
 import { NotificationsButton } from "@/components/layout/notifications-button";
 import { currentMonthKey, parseMonthParam } from "@/lib/dates";
 import { formatBulan } from "@/lib/format";
+import { getDueBills } from "@/lib/queries/bills";
 import { getFamilyMembers } from "@/lib/queries/members";
 import { requireMember } from "@/lib/queries/session";
 
 export default async function HomePage({ searchParams }: PageProps<"/">) {
   await connection();
-  const [{ member, family }, members, params] = await Promise.all([requireMember(), getFamilyMembers(), searchParams]);
+  const [{ member, family }, members, dueBills, params] = await Promise.all([
+    requireMember(),
+    getFamilyMembers(),
+    getDueBills(),
+    searchParams,
+  ]);
   const month = parseMonthParam(params.bulan);
 
   return (
@@ -36,7 +42,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
         </div>
         <div className="flex items-center gap-gutter-sm md:hidden">
           <HideAmountsButton />
-          <NotificationsButton />
+          <NotificationsButton bills={dueBills} />
         </div>
       </header>
       <MonthPicker currentMonth={currentMonthKey()} className="self-start lg:hidden" />
