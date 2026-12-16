@@ -1,11 +1,22 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
+});
+
+// Ikon Material Symbols (sumbu FILL 0–1) disajikan sendiri dan hanya berisi ikon terpakai (`npm run icons`),
+// supaya kecil di jaringan HP. display "block": nama ikon tidak boleh sempat tampil sebagai teks.
+const icons = localFont({
+  src: "./fonts/material-symbols.woff2",
+  variable: "--font-icons",
+  weight: "400",
+  display: "block",
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -22,16 +33,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${inter.variable} h-full`}>
-      <head>
-        {/* Ikon Material Symbols Outlined (sumbu FILL 0–1), sama seperti desain Stitch. */}
-        {/* display=block disengaja: nama ikon tidak boleh sempat tampil sebagai teks. */}
-        {/* eslint-disable-next-line @next/next/no-page-custom-font, @next/next/google-font-display -- font ikon */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block"
-        />
-      </head>
+    <html lang="id" className={`${inter.variable} ${icons.variable} h-full`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

@@ -11,7 +11,9 @@ export function TransactionPageForm({ data }: { data: TransactionFormData }) {
     <section className="mx-auto w-full max-w-2xl rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-card md:p-gutter-xl">
       <TransactionForm
         data={data}
-        onDone={() => (window.history.length > 1 ? router.back() : router.push("/"))}
+        // Halaman ini hanya terbuka lewat alamat langsung/refresh (navigasi di dalam app memakai modal),
+        // jadi riwayat browser bisa menuju ke luar app dan notifikasinya hilang.
+        onDone={() => router.replace("/")}
       />
     </section>
   );

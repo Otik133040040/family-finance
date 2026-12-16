@@ -272,6 +272,17 @@
 
 /* Material Symbols Outlined (dimuat di app/layout.tsx), sama seperti di Stitch. */
 .material-symbols-outlined {
+  font-family: var(--font-icons);
+  /* Semua ikon 24px, sama seperti stylesheet Google Fonts yang dipakai sebelumnya. */
+  font-size: 24px;
+  font-weight: normal;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  word-wrap: normal;
+  -webkit-font-feature-settings: "liga";
+  font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
   display: inline-block;
   width: 1em;
   height: 1em;

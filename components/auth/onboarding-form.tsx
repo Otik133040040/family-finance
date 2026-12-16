@@ -12,7 +12,7 @@ const tabClass =
 export function OnboardingForm({ defaultName }: { defaultName: string }) {
   return (
     <Tabs defaultValue="buat" className="flex flex-col gap-gutter-lg">
-      <TabsList className="grid h-auto w-full grid-cols-2 gap-gutter-xs rounded-md bg-light-surface-container-low p-gutter-xs">
+      <TabsList className="grid h-auto w-full group-data-horizontal/tabs:h-auto grid-cols-2 gap-gutter-xs rounded-md bg-light-surface-container-low p-gutter-xs">
         <TabsTrigger value="buat" className={tabClass}>
           Buat keluarga baru
         </TabsTrigger>
