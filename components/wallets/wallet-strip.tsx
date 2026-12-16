@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { cn } from "@/lib/utils";
 import type { WalletWithBalance } from "@/lib/wallets";
 import { WalletCard } from "./wallet-card";
 
@@ -17,7 +18,12 @@ export function WalletStrip({ wallets }: { wallets: WalletWithBalance[] }) {
         {wallets
           .filter((w) => !w.isArchived)
           .map((wallet) => (
-            <WalletCard key={wallet.id} wallet={wallet} className="min-w-[144px]" />
+            <WalletCard
+              key={wallet.id}
+              wallet={wallet}
+              // HP: lebar tetap supaya angka besar tidak terjepit; kartu investasi butuh lebih lebar.
+              className={cn("shrink-0 md:w-auto", wallet.investment ? "w-64" : "w-44")}
+            />
           ))}
       </div>
     </section>
