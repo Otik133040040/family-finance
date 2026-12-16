@@ -1949,7 +1949,7 @@
         "id": "21",
         "title": "Impor CSV & backup (BUILD_PLAN Langkah 18, PRD F15)",
         "description": "Impor transaksi dari CSV dengan pemetaan kolom & pratinjau; ekspor semua data keluarga; pulihkan dari backup JSON.",
-        "status": "pending",
+        "status": "done",
         "priority": "low",
         "dependencies": [
           "14"
@@ -2002,7 +2002,7 @@
             "parentId": "undefined"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-16T09:40:06.695Z"
       },
       {
         "id": "22",
@@ -2055,9 +2055,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-16T09:22:57.849Z",
+      "lastModified": "2026-12-16T09:40:06.695Z",
       "taskCount": 22,
-      "completedCount": 20,
+      "completedCount": 21,
       "tags": [
         "master"
       ]

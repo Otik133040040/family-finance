@@ -1082,6 +1082,7 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: string;
       };
+      restore_backup: { Args: { p: Json }; Returns: undefined };
       set_holding_value: {
         Args: { p_date: string; p_holding_id: string; p_value: number };
         Returns: undefined;

@@ -11,7 +11,12 @@ const TYPE_LABELS = { income: "Pemasukan", expense: "Pengeluaran", transfer: "Tr
 /** Unduh transaksi periode terpilih. Wajib login: dicek requireMember di query + RLS. */
 export async function GET(request: NextRequest) {
   await connection();
-  const period = parsePeriod(Object.fromEntries(request.nextUrl.searchParams));
+  const params = Object.fromEntries(request.nextUrl.searchParams);
+  // ?periode=semua = seluruh riwayat (halaman Impor & Backup).
+  const period =
+    params.periode === "semua"
+      ? { key: "semua", start: new Date("1970-01-01T00:00:00Z"), end: new Date("2100-01-01T00:00:00Z") }
+      : parsePeriod(params);
   const rows = await transactionsBetween(period.start, period.end);
 
   const csv = toCsv([
