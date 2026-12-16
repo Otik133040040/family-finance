@@ -1002,7 +1002,7 @@
         "id": "10",
         "title": "Daftar & detail transaksi (BUILD_PLAN Langkah 7, PRD F5, §7.1)",
         "description": "Halaman /transaksi: filter, pencarian, grup per hari (HP), tabel + panel detail (desktop), ubah/hapus sesuai hak, paginasi 50.",
-        "status": "pending",
+        "status": "done",
         "priority": "high",
         "dependencies": [
           "9"
@@ -1015,99 +1015,107 @@
             "title": "Query transaksi terfilter + paginasi",
             "description": "lib/queries/transactions.ts.",
             "details": "Filter bulan (?bulan), anggota, dompet, kategori (termasuk terarsip), q (ilike note atau nama kategori); join kategori/dompet/tujuan/anggota; urut occurred_at desc; 50 per halaman (cursor/offset).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 10,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:31:56.945Z"
           },
           {
             "id": 2,
             "title": "Filter chip dan pencarian",
             "description": "UI filter di query params.",
             "details": "Chip Bulan, Anggota, Dompet, Kategori dengan Sheet/Popover; kotak cari dengan debounce; tombol hapus filter.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 10,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:32:19.225Z"
           },
           {
             "id": 3,
             "title": "Daftar HP/tablet berkelompok per hari",
             "description": "Sesuai 3._transaksi.",
             "details": "Judul \"Hari ini · 14 Des 2026\", \"Kemarin · …\", tanggal lain; total harian; baris: ikon kategori berwarna, keterangan, \"Dompet · Anggota · Jam\", nominal berwarna (+/−). member_id kosong → \"—\".",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 10,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:32:42.177Z"
           },
           {
             "id": 4,
             "title": "Tabel desktop",
             "description": "Sesuai 2._transaksi_desktop.",
             "details": "Kolom Tanggal · Keterangan · Kategori · Dompet · Anggota · Nominal; klik baris set ?id= dan membuka panel kanan.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 10,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:33:04.130Z"
           },
           {
             "id": 5,
             "title": "Detail transaksi: panel kanan, Sheet HP, rute /transaksi/[id]",
             "description": "Detail lengkap (PRD §8).",
             "details": "Kategori, dompet, anggota, tanggal & jam, catatan, foto struk (createSignedUrl 3600 detik), pembuat. Tombol Ubah & Hapus hanya untuk pembuat atau pemilik.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               3,
               4
             ],
             "parentTaskId": 10,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:33:26.921Z"
           },
           {
             "id": 6,
             "title": "Ubah transaksi",
             "description": "Form task 9 terisi.",
             "details": "Server Action updateTransaction: boleh ganti tipe, nominal, dompet, kategori, tanggal, anggota, catatan, struk. Dompet/kategori terarsip ditampilkan sebagai nilai saat ini dan tetap sah. Ganti/hapus struk → hapus file lama setelah update berhasil.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               5
             ],
             "parentTaskId": 10,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:33:49.919Z"
           },
           {
             "id": 7,
             "title": "Hapus transaksi",
             "description": "Dengan konfirmasi.",
             "details": "AlertDialog \"Hapus transaksi ini?\"; Server Action deleteTransaction lalu hapus file struk; toast; revalidatePath.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               5
             ],
             "parentTaskId": 10,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:34:14.913Z"
           },
           {
             "id": 8,
             "title": "Muat lebih banyak",
             "description": "Paginasi 50 baris (F5).",
             "details": "Tombol \"Muat lebih banyak\" memuat halaman berikutnya (Server Action atau route handler) tanpa kehilangan filter.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               3,
               4
             ],
             "parentTaskId": 10,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:34:42.320Z"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-16T05:34:42.320Z"
       },
       {
         "id": "11",
@@ -1993,9 +2001,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-16T04:57:35.190Z",
+      "lastModified": "2026-12-16T05:34:42.321Z",
       "taskCount": 22,
-      "completedCount": 9,
+      "completedCount": 10,
       "tags": [
         "master"
       ]

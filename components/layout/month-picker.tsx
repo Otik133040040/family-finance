@@ -45,6 +45,7 @@ export function MonthPicker({ currentMonth, className }: { currentMonth: MonthKe
     if (month === currentMonth) params.delete("bulan");
     else params.set("bulan", month);
     params.delete("halaman");
+    params.delete("id");
     const qs = params.toString();
     router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };

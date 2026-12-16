@@ -7,13 +7,15 @@ import { FormAlert } from "@/components/forms/fields";
 import { AmountField } from "@/components/money/amount-input";
 import { Money } from "@/components/money/money";
 import { Icon } from "@/components/ui/icon";
-import { createTransaction } from "@/lib/actions/transactions";
+import { createTransaction, updateTransaction } from "@/lib/actions/transactions";
 import { NOTE_MAX, transactionSchema, type TransactionType } from "@/lib/actions/schemas/transaction";
 import { fromZodError } from "@/lib/errors";
 import { formatRupiah } from "@/lib/format";
 import { KEYPAD_KEYS, pressKey } from "@/lib/keypad";
 import type { TransactionFormData } from "@/lib/queries/transaction-form";
+import type { TransactionValues } from "@/lib/queries/transactions";
 import { receiptFileError, removeReceipt, uploadReceipt } from "@/lib/receipts";
+import { walletEffect } from "@/lib/transactions";
 import { cn } from "@/lib/utils";
 import { CategoryGrid } from "./category-picker";
 import { DateField } from "./date-field";
@@ -41,37 +43,59 @@ const chip =
 const fieldLabel = "mb-gutter-xs block font-label text-label-md text-light-on-surface-variant";
 
 /**
- * Form tambah transaksi (PRD F4). Satu state, dua tata letak:
+ * Form tambah (tanpa `initial`) atau ubah transaksi (PRD F4, F5). Satu state, dua tata letak:
  * HP (< 768px) memakai nominal besar + grid kategori + keypad; tablet/desktop memakai form biasa.
  */
-export function TransactionForm({ data, onDone }: { data: TransactionFormData; onDone: () => void }) {
+export function TransactionForm({
+  data,
+  initial,
+  onDone,
+}: {
+  data: TransactionFormData;
+  initial?: TransactionValues;
+  onDone: () => void;
+}) {
   const ids = useId();
   const { wallets, members, categories } = data;
 
-  const [type, setType] = useState<TransactionType>("expense");
-  const [amount, setAmount] = useState(0);
-  const [categoryId, setCategoryId] = useState<string | null>(null);
-  const [walletChoice, setWalletChoice] = useState<string | null>(null);
-  const [toChoice, setToChoice] = useState<string | null>(null);
-  const [memberId, setMemberId] = useState(data.memberId);
-  const [date, setDate] = useState(data.today);
-  const [note, setNote] = useState("");
+  const start = {
+    type: initial?.type ?? "expense",
+    amount: initial?.amount ?? 0,
+    categoryId: initial?.categoryId ?? null,
+    walletChoice: initial?.walletId ?? null,
+    toChoice: initial?.toWalletId ?? null,
+    memberId: initial?.memberId ?? data.memberId,
+    date: initial?.date ?? data.today,
+    note: initial?.note ?? "",
+    keptReceipt: initial?.receiptPath ?? null,
+  };
+  const [type, setType] = useState<TransactionType>(start.type);
+  const [amount, setAmount] = useState(start.amount);
+  const [categoryId, setCategoryId] = useState(start.categoryId);
+  const [walletChoice, setWalletChoice] = useState(start.walletChoice);
+  const [toChoice, setToChoice] = useState(start.toChoice);
+  const [memberId, setMemberId] = useState(start.memberId);
+  const [date, setDate] = useState(start.date);
+  const [note, setNote] = useState(start.note);
   const [receipt, setReceipt] = useState<File | null>(null);
+  /** Struk lama yang dipertahankan saat mengubah. */
+  const [keptReceipt, setKeptReceipt] = useState(start.keptReceipt);
   const [errors, setErrors] = useState<Record<string, string[]>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const fileInput = useRef<HTMLInputElement>(null);
 
   const reset = () => {
-    setType("expense");
-    setAmount(0);
-    setCategoryId(null);
-    setWalletChoice(null);
-    setToChoice(null);
-    setMemberId(data.memberId);
-    setDate(data.today);
-    setNote("");
+    setType(start.type);
+    setAmount(start.amount);
+    setCategoryId(start.categoryId);
+    setWalletChoice(start.walletChoice);
+    setToChoice(start.toChoice);
+    setMemberId(start.memberId);
+    setDate(start.date);
+    setNote(start.note);
     setReceipt(null);
+    setKeptReceipt(start.keptReceipt);
     setErrors({});
     setFormError(null);
   };
@@ -90,7 +114,10 @@ export function TransactionForm({ data, onDone }: { data: TransactionFormData; o
 
   const kindCategories = categories.filter((c) => c.kind === type);
   const typeColor = TYPES.find((t) => t.value === type)!.color;
-  const willBeNegative = type !== "income" && amount > 0 && wallet !== undefined && wallet.balance - amount < 0;
+  // Saat mengubah, pengaruh transaksi lama dikeluarkan dulu dari saldo.
+  const available = wallet ? wallet.balance - (initial ? walletEffect(initial, wallet.id) : 0) : 0;
+  const willBeNegative = type !== "income" && amount > 0 && wallet !== undefined && available - amount < 0;
+  const hasReceipt = receipt !== null || keptReceipt !== null;
   const error = (field: string) => errors[field]?.[0];
 
   const pickType = (next: TransactionType) => {
@@ -120,7 +147,7 @@ export function TransactionForm({ data, onDone }: { data: TransactionFormData; o
       memberId,
       date,
       note,
-      receiptPath: null as string | null,
+      receiptPath: keptReceipt,
     };
     setFormError(null);
     const parsed = transactionSchema.safeParse(input);
@@ -132,27 +159,31 @@ export function TransactionForm({ data, onDone }: { data: TransactionFormData; o
     setErrors({});
 
     startTransition(async () => {
-      let receiptPath: string | null = null;
+      let uploaded: string | null = null;
       try {
-        if (receipt) receiptPath = await uploadReceipt(data.familyId, receipt);
+        if (receipt) uploaded = await uploadReceipt(data.familyId, receipt);
       } catch (cause) {
         console.error("Unggah struk gagal:", cause);
         setFormError("Foto struk gagal diunggah. Coba lagi atau hapus fotonya.");
         return;
       }
-      const result = await createTransaction({ ...input, receiptPath }).catch(() => null);
+      const payload = { ...input, receiptPath: uploaded ?? keptReceipt };
+      const action = initial ? updateTransaction(initial.id, payload) : createTransaction(payload);
+      const result = await action.catch(() => null);
       if (!result?.ok) {
         // Jangan tinggalkan foto tanpa transaksi.
-        if (receiptPath) await removeReceipt(receiptPath).catch(() => {});
+        if (uploaded) await removeReceipt(uploaded).catch(() => {});
         setErrors(result?.fieldErrors ?? {});
         setFormError(result?.error ?? "Gagal menyimpan. Periksa koneksi lalu coba lagi.");
         return;
       }
-      try {
-        window.localStorage.setItem(LAST_WALLET_KEY, input.walletId);
-      } catch {}
-      toast.success("Transaksi tersimpan");
-      reset();
+      if (!initial) {
+        try {
+          window.localStorage.setItem(LAST_WALLET_KEY, input.walletId);
+        } catch {}
+        reset();
+      }
+      toast.success(initial ? "Perubahan tersimpan" : "Transaksi tersimpan");
       onDone();
     });
   };
@@ -360,9 +391,11 @@ export function TransactionForm({ data, onDone }: { data: TransactionFormData; o
         </div>
         <div className="flex min-w-0 items-center gap-gutter-xs">
           <label className={cn(chip, "flex-1 cursor-pointer")}>
-            <Icon name={receipt ? "check_circle" : "photo_camera"} className="text-body-lg text-light-primary" />
-            <span className="truncate md:hidden">{receipt ? "Terlampir" : "Struk"}</span>
-            <span className="hidden truncate md:inline">{receipt ? receipt.name : "Unggah Foto Struk"}</span>
+            <Icon name={hasReceipt ? "check_circle" : "photo_camera"} className="text-body-lg text-light-primary" />
+            <span className="truncate md:hidden">{hasReceipt ? "Terlampir" : "Struk"}</span>
+            <span className="hidden truncate md:inline">
+              {receipt ? receipt.name : keptReceipt ? "Struk tersimpan (ganti)" : "Unggah Foto Struk"}
+            </span>
             <input
               ref={fileInput}
               type="file"
@@ -371,8 +404,13 @@ export function TransactionForm({ data, onDone }: { data: TransactionFormData; o
               onChange={(e) => pickReceipt(e.target.files?.[0])}
             />
           </label>
-          {receipt && (
-            <button type="button" onClick={() => setReceipt(null)} aria-label="Hapus foto struk" className={cn(chip, "w-11 shrink-0")}>
+          {hasReceipt && (
+            <button
+              type="button"
+              onClick={() => {
+                setReceipt(null);
+                setKeptReceipt(null);
+              }} aria-label="Hapus foto struk" className={cn(chip, "w-11 shrink-0")}>
               <Icon name="close" className="text-title-md" />
             </button>
           )}
@@ -412,7 +450,16 @@ export function TransactionForm({ data, onDone }: { data: TransactionFormData; o
           className="inline-flex h-12 flex-1 items-center justify-center gap-gutter-sm rounded-md bg-light-primary px-gutter-xl font-label text-label-lg text-light-on-primary shadow-sm hover:opacity-90 disabled:opacity-60 md:flex-none"
         >
           {pending && <Icon name="progress_activity" className="animate-spin text-[20px]" />}
-          {pending ? "Menyimpan…" : <><span className="md:hidden">Simpan Transaksi</span><span className="hidden md:inline">Simpan</span></>}
+          {pending ? (
+            "Menyimpan…"
+          ) : initial ? (
+            "Simpan perubahan"
+          ) : (
+            <>
+              <span className="md:hidden">Simpan Transaksi</span>
+              <span className="hidden md:inline">Simpan</span>
+            </>
+          )}
         </button>
       </div>
     </form>
