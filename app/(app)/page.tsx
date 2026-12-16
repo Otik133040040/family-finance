@@ -1,31 +1,41 @@
-import { Suspense } from "react";
+import { connection } from "next/server";
 
-import { SignOutButton } from "@/components/auth/sign-out-button";
-import { Icon } from "@/components/ui/icon";
-import { Skeleton } from "@/components/ui/skeleton";
+import { HideAmountsButton } from "@/components/layout/hide-amounts-button";
+import { MemberAvatarStack } from "@/components/layout/member-avatars";
+import { MonthPicker } from "@/components/layout/month-picker";
+import { NotificationsButton } from "@/components/layout/notifications-button";
+import { currentMonthKey } from "@/lib/dates";
+import { getFamilyMembers } from "@/lib/queries/members";
 import { requireMember } from "@/lib/queries/session";
 
-// Beranda sementara; diganti dashboard di task 11.
-export default function HomePage() {
-  return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-gutter-md bg-light-background px-page-margin text-center">
-      <span className="flex size-16 items-center justify-center rounded-lg bg-brand-teal-soft">
-        <Icon name="account_balance_wallet" filled className="text-display-lg text-brand-teal" />
-      </span>
-      <Suspense fallback={<Skeleton className="h-16 w-64" />}>
-        <Greeting />
-      </Suspense>
-      <SignOutButton />
-    </main>
-  );
-}
+// Isi dashboard dibuat di task 11; header HP sudah sesuai desain.
+export default async function HomePage() {
+  await connection();
+  const [{ member, family }, members] = await Promise.all([requireMember(), getFamilyMembers()]);
 
-async function Greeting() {
-  const { member, family } = await requireMember();
   return (
-    <div className="flex flex-col gap-gutter-xs">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">Halo, {member.display_name}</h1>
-      <p className="font-body text-body-md text-light-on-surface-variant">{family.name}</p>
-    </div>
+    <>
+      <header className="flex items-center justify-between gap-gutter-md pt-gutter-lg md:pt-0">
+        <div className="flex min-w-0 items-center gap-gutter-md">
+          <div className="md:hidden">
+            <MemberAvatarStack members={members} max={3} />
+          </div>
+          <div className="min-w-0">
+            <p className="truncate font-body text-body-sm text-light-on-surface-variant">{family.name}</p>
+            <h1 className="truncate font-headline text-headline-md text-light-on-surface">
+              Halo, {member.display_name}
+            </h1>
+          </div>
+        </div>
+        <div className="flex items-center gap-gutter-sm md:hidden">
+          <HideAmountsButton />
+          <NotificationsButton />
+        </div>
+      </header>
+      <MonthPicker currentMonth={currentMonthKey()} className="self-start lg:hidden" />
+      <p className="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg font-body text-body-md text-light-on-surface-variant shadow-card">
+        Ringkasan keuangan keluarga akan tampil di sini.
+      </p>
+    </>
   );
 }

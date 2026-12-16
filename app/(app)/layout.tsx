@@ -1,17 +1,26 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 
+import { AppShell } from "@/components/layout/app-shell";
+import { currentMonthKey } from "@/lib/dates";
+import { getFamilyMembers } from "@/lib/queries/members";
 import { requireMember } from "@/lib/queries/session";
 
-/** Semua halaman (app): wajib login dan sudah punya keluarga. AppShell menyusul (task 7). */
+/** Semua halaman (app): wajib login dan sudah punya keluarga, dibungkus AppShell. */
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
-    <Suspense fallback={<div className="flex-1 bg-light-background" aria-busy="true" />}>
-      <MemberGate>{children}</MemberGate>
+    <Suspense fallback={<div className="min-h-dvh flex-1 bg-light-background" aria-busy="true" />}>
+      <Shell>{children}</Shell>
     </Suspense>
   );
 }
 
-async function MemberGate({ children }: { children: React.ReactNode }) {
-  await requireMember();
-  return <>{children}</>;
+async function Shell({ children }: { children: React.ReactNode }) {
+  await connection();
+  const [{ family }, members] = await Promise.all([requireMember(), getFamilyMembers()]);
+  return (
+    <AppShell familyName={family.name} members={members} currentMonth={currentMonthKey()}>
+      {children}
+    </AppShell>
+  );
 }

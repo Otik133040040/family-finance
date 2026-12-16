@@ -647,7 +647,7 @@
         "id": "7",
         "title": "App shell responsif (BUILD_PLAN Langkah 4, PRD §5)",
         "description": "AppShell satu komponen untuk HP/tablet/desktop: bottom nav, rail, sidebar + top bar, sembunyikan saldo, bulan terpilih, halaman Lainnya & Segera hadir.",
-        "status": "pending",
+        "status": "done",
         "priority": "high",
         "dependencies": [
           "6"
@@ -660,96 +660,104 @@
             "title": "AppShell dan BottomNav (HP < 768px)",
             "description": "Navigasi HP sesuai desain.",
             "details": "Tab Beranda · Transaksi · (+) · Anggaran · Lainnya; tombol + bulat di tengah membuka Tambah Transaksi (/transaksi/baru); konten padding 16px dan ruang bawah 96px; tab aktif brand-teal, transisi 120ms.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 7,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T00:48:25.504Z"
           },
           {
             "id": 2,
             "title": "Rail ikon (tablet 768–1023px) + FAB",
             "description": "Sidebar ramping ±72px.",
             "details": "Semua menu sebagai ikon dengan Tooltip; tombol + mengambang kanan bawah membuka Dialog Tambah Transaksi.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 7,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T00:48:48.628Z"
           },
           {
             "id": 3,
             "title": "Sidebar penuh (desktop ≥ 1024px)",
             "description": "Sesuai 1._beranda_desktop.",
             "details": "Logo, nama keluarga, 9 menu dengan ikon; menu aktif disorot sesuai rute (usePathname).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 7,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T00:49:10.973Z"
           },
           {
             "id": 4,
             "title": "TopBar desktop",
             "description": "Cari, bulan, sembunyikan saldo, notifikasi, avatar, tombol tambah.",
             "details": "Kotak pencarian (mengarah ke /transaksi?q=), pemilih bulan \"Desember 2026\", tombol mata (visibility/visibility_off), ikon notifikasi (badge mulai Tahap 2), avatar inisial anggota (B, S, R) dengan avatar_color (F2), tombol \"Tambah Transaksi\".",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               3,
               5,
               6
             ],
             "parentTaskId": 7,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T00:49:33.423Z"
           },
           {
             "id": 5,
             "title": "HideAmountsProvider dan komponen Money",
             "description": "Sembunyikan saldo global (F6).",
             "details": "Context + localStorage; <Money value sign? compact? /> menampilkan Rp••••• saat disembunyikan, tabular-nums, warna sesuai tanda. Ekspor hook useHideAmounts untuk grafik (label sumbu, tooltip, total donut ikut disembunyikan — PRD §7.1).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 7,
             "testStrategy": "Tes komponen: tersembunyi → Rp•••••; state bertahan setelah reload.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T00:49:55.430Z"
           },
           {
             "id": 6,
             "title": "Bulan terpilih via ?bulan=YYYY-MM",
             "description": "Satu sumber bulan (PRD §7.1).",
             "details": "Helper server parse + clamp (Beranda/Transaksi maks bulan berjalan WIB, Anggaran maks +1 bulan). HP: chip/tombol ‹ › di header halaman; desktop: top bar. Link navigasi mempertahankan param bulan.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 7,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T00:50:19.299Z"
           },
           {
             "id": 7,
             "title": "Halaman \"Segera hadir\"",
             "description": "Placeholder menu Tahap 2/3 (PRD §8).",
             "details": "/investasi, /target, /tagihan, /laporan, /utang, /zakat, /impor menampilkan ilustrasi ikon + \"Segera hadir\" di dalam AppShell; diganti saat fiturnya dibuat.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 7,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T00:50:41.674Z"
           },
           {
             "id": 8,
             "title": "Halaman /lainnya",
             "description": "Menu HP/tablet sesuai 7._lainnya (F8).",
             "details": "Kartu keluarga (nama keluarga, daftar anggota dengan avatar), menu ke semua fitur + Pengaturan + Keluar, teks \"Paket Keluarga\" statis. Di desktop (≥1024px) redirect ke /.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 7,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T00:51:04.195Z"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-16T00:51:04.195Z"
       },
       {
         "id": "8",
@@ -1969,9 +1977,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-16T00:41:00.151Z",
+      "lastModified": "2026-12-16T00:51:04.196Z",
       "taskCount": 22,
-      "completedCount": 6,
+      "completedCount": 7,
       "tags": [
         "master"
       ]
