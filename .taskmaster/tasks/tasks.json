@@ -763,7 +763,7 @@
         "id": "8",
         "title": "Dompet (BUILD_PLAN Langkah 5, PRD F3, §7.1)",
         "description": "Halaman /dompet: daftar dan total, tambah/ubah, arsip/pulihkan, hapus, AmountInput, dan WalletCards untuk Beranda.",
-        "status": "pending",
+        "status": "done",
         "priority": "high",
         "dependencies": [
           "7"
@@ -776,74 +776,80 @@
             "title": "lib/queries/wallets.ts",
             "description": "Baca dompet + saldo.",
             "details": "listWallets({ includeArchived }) join wallet_balances; urut sort_order; total saldo dompet aktif.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 8,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T04:41:02.490Z"
           },
           {
             "id": 2,
             "title": "lib/actions/wallets.ts",
             "description": "Tulis dengan validasi zod.",
             "details": "Semua aksi memakai requireOwner(). create/update (nama 1–40, tipe enum, saldo awal nonNegative/±MAX, ikon), archive (cek saldo 0 & bukan dompet aktif terakhir), restore, delete (pemilik, tanpa transaksi). revalidatePath('/', '/dompet').",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 8,
             "testStrategy": "Tes Vitest aturan arsip (fungsi murni canArchiveWallet).",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T04:41:24.249Z"
           },
           {
             "id": 3,
             "title": "components/money/AmountInput",
             "description": "Input nominal Rupiah terformat (F4).",
             "details": "Ketik angka → tampil Rp50.000; inputMode numeric; batas MAX_AMOUNT; mengembalikan number; dipakai di dompet, transaksi desktop, anggaran.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 8,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T04:41:36.603Z"
           },
           {
             "id": 4,
             "title": "Halaman /dompet",
             "description": "Daftar kartu + total.",
             "details": "Kartu: ikon sesuai tipe, label tipe, nama, saldo (Money). Bagian \"Diarsipkan\" terpisah dengan tombol Pulihkan. Keadaan kosong tidak mungkin (minimal 1 dompet aktif).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 8,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T04:41:50.386Z"
           },
           {
             "id": 5,
             "title": "Form tambah/ubah dompet",
             "description": "Dialog (desktop) / Sheet bawah (HP).",
             "details": "Field nama, tipe (Tunai, Bank, E-Wallet, Investasi, Tabungan), saldo awal (AmountInput), ikon. Aksi arsip/hapus dengan AlertDialog konfirmasi.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               2,
               3,
               4
             ],
             "parentTaskId": 8,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T04:41:57.350Z"
           },
           {
             "id": 6,
             "title": "WalletCards untuk Beranda",
             "description": "Kartu dompet gaya 1._beranda_dashboard (F3).",
             "details": "Label tipe, nama, saldo; hanya dompet aktif; tautan \"Lihat semua\" ke /dompet; scroll horizontal di HP, grid di desktop.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 8,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T04:42:04.461Z"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-16T04:42:04.461Z"
       },
       {
         "id": "9",
@@ -1977,9 +1983,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-16T00:51:04.196Z",
+      "lastModified": "2026-12-16T04:42:04.461Z",
       "taskCount": 22,
-      "completedCount": 7,
+      "completedCount": 8,
       "tags": [
         "master"
       ]

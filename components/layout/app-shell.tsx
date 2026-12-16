@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { HideAmountsProvider } from "@/components/money/hide-amounts";
+import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { MonthKey } from "@/lib/dates";
 import { BottomNav } from "./bottom-nav";
@@ -34,6 +35,7 @@ export function AppShell({
           </div>
           <Fab />
           <BottomNav />
+          <Toaster theme="light" position="top-center" />
         </div>
       </TooltipProvider>
     </HideAmountsProvider>
