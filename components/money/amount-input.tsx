@@ -17,7 +17,8 @@ type AmountFieldProps = Omit<ComponentProps<typeof TextField>, "value" | "onChan
 export function AmountField({ value, onChange, allowNegative, ...props }: AmountFieldProps) {
   // Tanda minus yang belum diikuti angka belum punya nilai, jadi disimpan terpisah.
   const [minusOnly, setMinusOnly] = useState(false);
-  const text = value === null ? (minusOnly ? "-" : "") : grouped.format(value);
+  // Nol ditampilkan sebagai kolom kosong (placeholder "0"), agar ketikan tidak menempel pada angka 0.
+  const text = value ? grouped.format(value) : minusOnly ? "-" : "";
 
   return (
     <TextField

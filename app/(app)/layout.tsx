@@ -7,10 +7,13 @@ import { getFamilyMembers } from "@/lib/queries/members";
 import { requireMember } from "@/lib/queries/session";
 
 /** Semua halaman (app): wajib login dan sudah punya keluarga, dibungkus AppShell. */
-export default function AppLayout({ children }: LayoutProps<"/">) {
+export default function AppLayout({ children, modal }: { children: React.ReactNode; modal: React.ReactNode }) {
   return (
     <Suspense fallback={<div className="min-h-dvh flex-1 bg-light-background" aria-busy="true" />}>
-      <Shell>{children}</Shell>
+      <Shell>
+        {children}
+        {modal}
+      </Shell>
     </Suspense>
   );
 }

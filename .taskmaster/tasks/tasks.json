@@ -855,7 +855,7 @@
         "id": "9",
         "title": "Tambah transaksi (BUILD_PLAN Langkah 6, PRD F4, §7.1)",
         "description": "Form tambah transaksi: halaman penuh dengan keypad di HP, Dialog di tablet/desktop; pengeluaran, pemasukan, transfer; foto struk.",
-        "status": "pending",
+        "status": "done",
         "priority": "high",
         "dependencies": [
           "8"
@@ -868,113 +868,122 @@
             "title": "Skema zod dan Server Action createTransaction",
             "description": "Validasi lengkap di server (AGENTS aturan 6).",
             "details": "Discriminated union per type: amount (amountSchema), wallet_id, to_wallet_id (transfer, ≠ wallet_id), category_id (wajib kecuali transfer, kind harus cocok dengan type), member_id, date (tidak di masa depan WIB), note ≤ 200, receipt_path (harus diawali {family_id}/ dari sesi). Cek dompet/kategori/anggota milik keluarga dan tidak terarsip. occurred_at = resolveOccurredAt(date). family_id & created_by dari sesi. revalidatePath('/', '/transaksi', '/anggaran', '/dompet').",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 9,
             "testStrategy": "Tes Vitest skema: transfer tanpa tujuan, kategori pada transfer, tanggal besok, amount batas.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T04:54:12.504Z"
           },
           {
             "id": 2,
             "title": "Tab tipe transaksi",
             "description": "Pengeluaran / Pemasukan / Transfer.",
             "details": "Warna merah/hijau/biru (token expense/income/transfer); ganti tab mereset kategori yang tidak cocok; transisi 120ms.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 9,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T04:54:35.379Z"
           },
           {
             "id": 3,
             "title": "Keypad dan tampilan nominal (HP)",
             "description": "components/money/Keypad.",
             "details": "Nominal besar di atas (formatRupiah saat diketik), tombol 1–9, 000, 0, hapus; tombol Reset; tidak bisa melebihi MAX_AMOUNT; target sentuh ≥ 44px.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 9,
             "testStrategy": "Tes Vitest reducer keypad (tambah digit, 000, hapus, batas, reset).",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T04:54:57.040Z"
           },
           {
             "id": 4,
             "title": "Grid kategori",
             "description": "8 ikon: 7 teratas + Lainnya.",
             "details": "7 kategori paling sering dipakai keluarga (query) sesuai kind; ikon berwarna (cat-*-bg/fg); \"Lainnya\" membuka Sheet daftar lengkap kategori aktif.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               2
             ],
             "parentTaskId": 9,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T04:55:19.393Z"
           },
           {
             "id": 5,
             "title": "Chip Dompet, Tanggal, Anggota, Struk",
             "description": "Sheet pilihan di HP.",
             "details": "Dompet: daftar aktif dengan saldo; transfer: dompet asal + tujuan. Tanggal: Calendar maks hari ini WIB. Anggota: chip semua anggota (termasuk tanpa login). Struk: ambil foto/pilih file.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               2
             ],
             "parentTaskId": 9,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T04:55:41.874Z"
           },
           {
             "id": 6,
             "title": "Nilai default",
             "description": "Isi otomatis (F4).",
             "details": "Tanggal hari ini WIB; anggota = member user login; dompet = terakhir dipakai (localStorage), jika terarsip/terhapus → dompet aktif pertama.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               5
             ],
             "parentTaskId": 9,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T04:56:04.164Z"
           },
           {
             "id": 7,
             "title": "Peringatan saldo minus",
             "description": "Tidak memblokir (§7.1).",
             "details": "Hitung saldo dompet sumber − nominal (expense/transfer); jika < 0 tampilkan \"Saldo dompet akan minus\" (warna warning).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               5
             ],
             "parentTaskId": 9,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T04:56:26.790Z"
           },
           {
             "id": 8,
             "title": "Unggah & kompres foto struk",
             "description": "Kompres di browser, upload ke Storage.",
             "details": "Validasi tipe & ≤ 5 MB; createImageBitmap + canvas → webp, sisi terpanjang ≤ 1600px; upload ke receipts/{family_id}/{uuid}.webp memakai browser client; hapus file jika simpan transaksi gagal.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               5
             ],
             "parentTaskId": 9,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T04:56:49.916Z"
           },
           {
             "id": 9,
             "title": "Form desktop/tablet dalam Dialog",
             "description": "Sesuai 3._tambah_transaksi_desktop.",
             "details": "Field Nominal (AmountInput, Rp), Kategori (Select), Dompet (Select dengan saldo), Tanggal, Anggota (chip), Catatan, Unggah Foto Struk; tombol Batal / Simpan.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1,
               2,
               8
             ],
             "parentTaskId": 9,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T04:57:12.736Z"
           },
           {
             "id": 10,
             "title": "Rute /transaksi/baru dan modal",
             "description": "Satu form, dua tampilan.",
             "details": "/transaksi/baru halaman penuh (HP & akses langsung); tablet/desktop: Dialog via intercepting route @modal/(.)transaksi/baru atau state Dialog dari tombol/FAB. Setelah simpan: toast \"Transaksi tersimpan\" (sonner), kembali ke halaman sebelumnya.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               3,
               4,
@@ -983,10 +992,11 @@
               9
             ],
             "parentTaskId": 9,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T04:57:35.189Z"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-16T04:57:35.189Z"
       },
       {
         "id": "10",
@@ -1983,9 +1993,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-16T04:42:04.461Z",
+      "lastModified": "2026-12-16T04:57:35.190Z",
       "taskCount": 22,
-      "completedCount": 8,
+      "completedCount": 9,
       "tags": [
         "master"
       ]
