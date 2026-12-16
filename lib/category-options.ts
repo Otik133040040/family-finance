@@ -1,0 +1,52 @@
+/** Pilihan ikon & warna kategori (F8). Ikon = nama Material Symbols. */
+export const CATEGORY_ICONS = [
+  "restaurant",
+  "local_cafe",
+  "shopping_basket",
+  "shopping_bag",
+  "checkroom",
+  "home",
+  "receipt",
+  "bolt",
+  "water_drop",
+  "wifi",
+  "phone_iphone",
+  "directions_car",
+  "two_wheeler",
+  "local_gas_station",
+  "flight",
+  "school",
+  "child_care",
+  "medical_services",
+  "fitness_center",
+  "pets",
+  "movie",
+  "sports_esports",
+  "volunteer_activism",
+  "celebration",
+  "payments",
+  "redeem",
+  "storefront",
+  "work",
+  "trending_up",
+  "savings",
+  "more_horiz",
+] as const;
+
+export const CATEGORY_COLORS = [
+  "food",
+  "transport",
+  "bills",
+  "edu",
+  "health",
+  "shopping",
+] as const;
+
+export const COLOR_LABELS: Record<(typeof CATEGORY_COLORS)[number], string> = {
+  food: "Kuning",
+  transport: "Biru",
+  bills: "Merah muda",
+  edu: "Ungu",
+  health: "Hijau",
+  shopping: "Oranye",
+};

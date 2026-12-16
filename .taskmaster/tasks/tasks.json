@@ -1346,7 +1346,7 @@
         "id": "13",
         "title": "Pengaturan, anggota, kategori (BUILD_PLAN Langkah 10, PRD F2, F8)",
         "description": "Halaman /pengaturan, /pengaturan/anggota (kode undangan, anggota tanpa login), /pengaturan/kategori.",
-        "status": "pending",
+        "status": "done",
         "priority": "high",
         "dependencies": [
           "7"
@@ -1359,67 +1359,73 @@
             "title": "/pengaturan: profil",
             "description": "Nama tampilan, warna avatar, ubah password.",
             "details": "Ubah display_name & avatar_color milik sendiri; ubah password (password baru min 8 + konfirmasi, updateUser); tombol Keluar.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 13,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T06:03:26.178Z"
           },
           {
             "id": 2,
             "title": "/pengaturan: keluarga (pemilik)",
             "description": "Ubah nama keluarga.",
             "details": "Field nama keluarga (1–80); hanya pemilik.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 13,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T06:03:39.673Z"
           },
           {
             "id": 3,
             "title": "/pengaturan/anggota: daftar & kode undangan",
             "description": "Anggota + undangan (F2, PRD §3).",
             "details": "Daftar anggota dengan avatar inisial, peran (Pemilik/Anggota/Tanpa login). Kode undangan dengan tombol Salin (clipboard + toast) dan \"Buat kode baru\" (rpc regenerate_invite_code, konfirmasi bahwa kode lama tidak berlaku).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 13,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T06:03:52.832Z"
           },
           {
             "id": 4,
             "title": "Kelola anggota (pemilik)",
             "description": "Tambah tanpa login, ubah nama, hapus.",
             "details": "Tambah anggota tanpa login (nama saja, mis. Raka); ubah nama; hapus anggota login/tanpa login yang belum punya transaksi; error FK → pesan PRD. Tidak bisa menghapus diri sendiri.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               3
             ],
             "parentTaskId": 13,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T06:04:05.435Z"
           },
           {
             "id": 5,
             "title": "/pengaturan/kategori: daftar & form",
             "description": "Kelola kategori (F8, khusus pemilik; anggota hanya melihat).",
             "details": "Tab Pengeluaran/Pemasukan; tambah, ubah nama, pilih ikon dari daftar Material Symbols relevan, warna (food, transport, bills, edu, health, shopping), bucket alokasi (kebutuhan/keinginan/tabungan/investasi, hanya pengeluaran) — memenuhi F7 \"setiap kategori bisa diberi bucket\".",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 13,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T06:04:18.262Z"
           },
           {
             "id": 6,
             "title": "Arsip & pulihkan kategori",
             "description": "Aturan §7.1.",
             "details": "Kategori terarsip tidak muncul di pilihan transaksi baru & Atur Anggaran, tetap tampil di transaksi lama, laporan, filter; bisa dipulihkan. Kind tidak bisa diubah bila sudah dipakai.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               5
             ],
             "parentTaskId": 13,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T06:04:30.953Z"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-16T06:04:30.953Z"
       },
       {
         "id": "14",
@@ -2016,9 +2022,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-16T05:55:49.953Z",
+      "lastModified": "2026-12-16T06:04:30.954Z",
       "taskCount": 22,
-      "completedCount": 12,
+      "completedCount": 13,
       "tags": [
         "master"
       ]

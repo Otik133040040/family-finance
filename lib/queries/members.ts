@@ -10,7 +10,7 @@ export const getFamilyMembers = cache(async () => {
   const { data, error } = await supabase
     .from("members")
     .select("id, display_name, avatar_color, role, user_id")
-    .order("role", { ascending: false })
+    .order("role", { ascending: true })
     .order("created_at", { ascending: true });
   if (error) throw new Error("Gagal memuat anggota keluarga");
   return data;
