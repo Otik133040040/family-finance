@@ -99,6 +99,7 @@ export function SubmitButton({
   return (
     <button
       type="submit"
+      data-slot="form-actions"
       disabled={pending}
       aria-busy={pending}
       className={cn(

@@ -297,3 +297,33 @@
 .material-symbols-outlined[data-filled="true"] {
   font-variation-settings: "FILL" 1;
 }
+
+/*
+ * Modal: judul tetap di atas, hanya isinya yang bergulir, tombol simpan menempel di bawah.
+ * Sengaja di luar @layer supaya menang atas utilitas overflow/grid di tiap dialog.
+ */
+[data-slot="dialog-content"] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+[data-slot="dialog-content"] > :not([data-slot="dialog-header"], [data-slot="dialog-close"], [data-slot="dialog-footer"]) {
+  min-height: 0;
+  overflow-y: auto;
+  /* ruang untuk cincin fokus supaya tidak terpotong */
+  margin: -0.25rem;
+  padding: 0.25rem;
+}
+[data-slot="dialog-content"] form > * {
+  flex-shrink: 0;
+}
+[data-slot="dialog-content"] [data-slot="form-actions"] {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background-clip: padding-box;
+  box-shadow: 0 0 0 0.5rem var(--color-light-surface-container-lowest);
+}
+[data-slot="dialog-content"] div[data-slot="form-actions"] {
+  background-color: var(--color-light-surface-container-lowest);
+}

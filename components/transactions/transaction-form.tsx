@@ -432,7 +432,7 @@ export function TransactionForm({
         ))}
       </div>
 
-      <div className="flex gap-gutter-sm md:justify-end">
+      <div data-slot="form-actions" className="flex gap-gutter-sm md:justify-end">
         <button
           type="button"
           onClick={() => {
