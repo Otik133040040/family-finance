@@ -1242,7 +1242,7 @@
         "id": "12",
         "title": "Anggaran & alokasi gaji (BUILD_PLAN Langkah 9, PRD F7, §7, §7.1)",
         "description": "Halaman /anggaran: pemakaian anggaran per kategori, atur & salin anggaran, amplop alokasi gaji 50/20/20/10, ubah persen oleh pemilik.",
-        "status": "pending",
+        "status": "done",
         "priority": "high",
         "dependencies": [
           "9"
@@ -1255,85 +1255,92 @@
             "title": "lib/calc/budget.ts + tes",
             "description": "Pemakaian & status anggaran.",
             "details": "usage = expense kategori bulan itu ÷ anggaran. Status: < 80% normal (teal); 80–99% \"Mendekati batas\"/\"Hampir penuh\" (oranye); ≥ 100% \"Melebihi batas RpX\" (merah). Anggaran Rp0 atau tanpa anggaran tapi ada pengeluaran → \"Belum ada anggaran\" tanpa persen, diletakkan setelah kategori beranggaran. Urut persen tertinggi.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 12,
             "testStrategy": "Tes batas 79,9/80/99,9/100%, anggaran 0, tanpa anggaran.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:55:11.554Z"
           },
           {
             "id": 2,
             "title": "lib/calc/allocation.ts + tes",
             "description": "Amplop alokasi gaji.",
             "details": "Alokasi = total pemasukan bulan × persen. Terpakai kebutuhan/keinginan = expense kategori bucket itu; tabungan/investasi = expense bucket itu + transfer masuk ke dompet savings/investment hanya dari dompet yang bukan savings/investment (PRD v1.2). Transfer keluar dari dompet tabungan/investasi tidak mengurangi terpakai. Sisa boleh negatif (\"Lebih RpX\"). Pemasukan 0 → alokasi Rp0.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 12,
             "testStrategy": "Tes pemasukan 0, sisa negatif, BCA→Tabungan dihitung, Tabungan→Deposito tidak dihitung, Tabungan→Kas tidak mengurangi.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:55:17.881Z"
           },
           {
             "id": 3,
             "title": "Query & action anggaran",
             "description": "lib/queries/budgets.ts, lib/actions/budgets.ts.",
             "details": "Baca anggaran + pemakaian bulan terpilih; upsert per (category_id, month) dengan zod (nonNegativeAmount); hapus anggaran; copyFromPreviousMonth: hanya isi kategori yang belum punya anggaran; bulan lalu kosong → \"Bulan lalu belum ada anggaran\".",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 12,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:55:24.336Z"
           },
           {
             "id": 4,
             "title": "Daftar anggaran",
             "description": "Kartu per kategori (F7).",
             "details": "Ikon, nama, \"Rp3.960.000 / Rp3.500.000\", persen, Progress (animasi 250ms) dengan warna status, label status. Kategori terarsip tidak muncul di Atur Anggaran, tetapi anggaran yang sudah ada tetap tampil di bulan itu.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               3
             ],
             "parentTaskId": 12,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:55:30.569Z"
           },
           {
             "id": 5,
             "title": "Form Atur Anggaran",
             "description": "Dialog (desktop) / Sheet (HP).",
             "details": "Daftar semua kategori pengeluaran aktif dengan AmountInput; tombol \"Salin dari bulan lalu\"; simpan sekaligus.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               3
             ],
             "parentTaskId": 12,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:55:36.940Z"
           },
           {
             "id": 6,
             "title": "Amplop Alokasi Gaji",
             "description": "\"Alokasi Gaji Bulanan\" / \"Amplop Alokasi Gaji\".",
             "details": "Total pemasukan bulan ini; 4 amplop (Kebutuhan 50%, Tabungan 20%, Investasi 20%, Keinginan 10%) dengan alokasi, terpakai, sisa; ajakan \"Catat pemasukan untuk melihat alokasi\" bila pemasukan 0.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               2
             ],
             "parentTaskId": 12,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:55:43.592Z"
           },
           {
             "id": 7,
             "title": "Ubah persen alokasi (pemilik)",
             "description": "families.allocation.",
             "details": "Form 4 input persen dengan total berjalan; simpan hanya jika total 100 (zod + check DB); tombol disembunyikan untuk anggota.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               6
             ],
             "parentTaskId": 12,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:55:49.953Z"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-16T05:55:49.953Z"
       },
       {
         "id": "13",
@@ -2009,9 +2016,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-16T05:49:23.699Z",
+      "lastModified": "2026-12-16T05:55:49.953Z",
       "taskCount": 22,
-      "completedCount": 11,
+      "completedCount": 12,
       "tags": [
         "master"
       ]
