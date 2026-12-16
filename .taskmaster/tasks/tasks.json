@@ -311,7 +311,7 @@
         "dependencies": [
           "3"
         ],
-        "details": "PRD §10: RLS adalah batas keamanan utama — setiap aturan hak akses harus berlaku walau Supabase dipanggil langsung dari browser dengan publishable key. Celah di 0001_init.sql yang ditemukan:\n- members_update hanya mengecek family_id → anggota bisa `update members set role='owner'`.\n- transactions.member_id `on delete set null` (PRD minta restrict).\n- transactions.created_by/family_id bisa diubah lewat update.\n- Tidak ada check untuk families.allocation, batas nominal, categories.kind, rate limit join_family.\n- (Koreksi: transactions.updated_at ternyata sudah diperbarui oleh trigger check_transaction_refs di 0001.)\n- PRD §2/§7.1 (v1.2, diputuskan): kelola dompet & kategori khusus pemilik, tetapi policy insert/update wallets/categories di 0001 mengizinkan semua anggota.\nJangan mengubah 0001_init.sql; semua perubahan di file baru. Setelah ini penomoran migrasi Tahap 2/3 bergeser (0003_bills … 0007_zakat).",
+        "details": "PRD §10: RLS adalah batas keamanan utama — setiap aturan hak akses harus berlaku walau Supabase dipanggil langsung dari browser dengan publishable key. Celah di 0001_init.sql yang ditemukan:\n- members_update hanya mengecek family_id → anggota bisa `update members set role='owner'`.\n- transactions.member_id `on delete set null` (PRD minta restrict).\n- transactions.created_by/family_id bisa diubah lewat update.\n- Tidak ada check untuk families.allocation, batas nominal, categories.kind, rate limit join_family.\n- (Koreksi: transactions.updated_at ternyata sudah diperbarui oleh trigger check_transaction_refs di 0001.)\n- PRD §2/§7.1 (v1.2, diputuskan): kelola dompet & kategori khusus pemilik, tetapi policy insert/update wallets/categories di 0001 mengizinkan semua anggota.\nJangan mengubah 0001_init.sql; semua perubahan di file baru. Setelah ini penomoran migrasi Tahap 2/3 bergeser (0004_bills … 0008_zakat).",
         "testStrategy": "Skrip di supabase/tests/ (2 keluarga; pemilik & anggota) lulus untuk semua skenario subtask. Termasuk uji F2: `update members set role='owner'` dari akun anggota ditolak.",
         "subtasks": [
           {
@@ -420,7 +420,7 @@
             "id": 9,
             "title": "Perbarui BUILD_PLAN, jalankan db:push dan db:types",
             "description": "Tambahkan langkah hardening di BUILD_PLAN dan geser nomor migrasi Tahap 2/3.",
-            "details": "0003_bills, 0004_investments, 0005_goals, 0006_debts, 0007_zakat. Jalankan npm run db:push lalu npm run db:types.",
+            "details": "0004_bills, 0005_investments, 0006_goals, 0007_debts, 0008_zakat. Jalankan npm run db:push lalu npm run db:types.",
             "status": "done",
             "dependencies": [
               7,
@@ -514,7 +514,7 @@
         "id": "6",
         "title": "Auth & onboarding (BUILD_PLAN Langkah 3, PRD §3, F1, F2)",
         "description": "Halaman masuk, daftar, lupa/reset password, callback auth, onboarding buat/gabung keluarga, proteksi rute, dan logout.",
-        "status": "pending",
+        "status": "done",
         "priority": "high",
         "dependencies": [
           "5"
@@ -527,112 +527,121 @@
             "title": "Layout grup (auth) dan AuthCard",
             "description": "Kerangka halaman auth.",
             "details": "app/(auth)/layout.tsx; AuthCard dengan logo; form react-hook-form + zodResolver; tombol dengan state loading; label untuk semua input (aksesibilitas).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 6,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T00:39:40.030Z"
           },
           {
             "id": 2,
             "title": "/daftar",
             "description": "Registrasi langsung aktif (F1).",
             "details": "Field nama, email, password (min 8). supabase.auth.signUp({ options: { data: { full_name } } }) → langsung login → /onboarding. Email sudah terdaftar → \"Email sudah terdaftar\".",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 6,
             "testStrategy": "Daftar email baru → /onboarding; daftar email yang sama → pesan.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T00:39:48.290Z"
           },
           {
             "id": 3,
             "title": "/masuk",
             "description": "Login email + password (F1).",
             "details": "signInWithPassword. Salah → \"Email atau password salah\". Sukses: belum punya keluarga → /onboarding, sudah → /.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 6,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T00:39:56.324Z"
           },
           {
             "id": 4,
             "title": "/lupa-password",
             "description": "Kirim email reset tanpa membocorkan email terdaftar.",
             "details": "resetPasswordForEmail(email, { redirectTo: <origin>/auth/callback?next=/reset-password }). Selalu tampilkan \"Jika email terdaftar, tautan reset sudah dikirim\".",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 6,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T00:40:04.692Z"
           },
           {
             "id": 5,
             "title": "Route handler /auth/callback dan /reset-password",
             "description": "Alur PKCE @supabase/ssr (PRD §3 poin 4).",
             "details": "GET /auth/callback: exchangeCodeForSession(code) lalu redirect ke `next` (hanya path relatif yang diawali '/'). Code tidak valid/kedaluwarsa → /lupa-password dengan pesan \"Tautan sudah tidak berlaku, minta tautan baru\". /reset-password: password baru + konfirmasi (min 8) → updateUser → /.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               4
             ],
             "parentTaskId": 6,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T00:40:13.029Z"
           },
           {
             "id": 6,
             "title": "/onboarding: Buat keluarga baru",
             "description": "rpc create_family (F2).",
             "details": "Tabs \"Buat keluarga baru\" / \"Gabung keluarga\". Buat: nama keluarga (mis. \"Keluarga Santoso\"), nama tampilan default dari full_name → rpc create_family(p_family_name, p_display_name) → /. Kategori default (9 pengeluaran, 5 pemasukan sesuai PRD §7.1) dan dompet \"Kas\" dibuat otomatis oleh RPC.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               2
             ],
             "parentTaskId": 6,
             "testStrategy": "Setelah buat: user pemilik, 14 kategori, dompet Kas.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T00:40:21.806Z"
           },
           {
             "id": 7,
             "title": "/onboarding: Gabung keluarga",
             "description": "rpc join_family (F2).",
             "details": "Input kode 8 karakter (tidak peka huruf besar/kecil) → rpc join_family. Kontrak 0002: kode salah mengembalikan NULL (bukan error, agar percobaan tercatat) → tampilkan \"Kode undangan tidak ditemukan\". Error lain: \"Anda sudah tergabung dalam keluarga\", \"Terlalu banyak percobaan. Coba lagi dalam 1 jam\".",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               6
             ],
             "parentTaskId": 6,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T00:40:30.095Z"
           },
           {
             "id": 8,
             "title": "Proteksi rute dua arah",
             "description": "Layout (app) dan halaman auth/onboarding.",
             "details": "app/(app)/layout.tsx memakai requireMember(): tidak login → /masuk; belum punya member → /onboarding (termasuk anggota login yang dihapus pemilik). Halaman auth & onboarding: user lengkap → /. User yang sudah punya keluarga tidak bisa membuat/gabung lagi.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               3,
               6
             ],
             "parentTaskId": 6,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T00:40:51.515Z"
           },
           {
             "id": 9,
             "title": "Logout dan halaman / sementara",
             "description": "Bukti alur selesai.",
             "details": "Server Action signOut → /masuk. Halaman / sementara: \"Halo, {nama}\" + tombol Keluar (diganti Beranda di task 11).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               8
             ],
             "parentTaskId": 6,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T00:41:00.150Z"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-16T00:41:00.150Z"
       },
       {
         "id": "7",
@@ -1476,7 +1485,7 @@
         "subtasks": [
           {
             "id": 1,
-            "title": "Migrasi 0003_bills.sql + tipe",
+            "title": "Migrasi 0004_bills.sql + tipe",
             "description": "Tabel & RLS.",
             "details": "family_id + RLS seperti 0001; check due_day 1–31, nominal ≤ MAX; FK kategori/dompet milik keluarga (trigger); npm run db:push && db:types; tambah tes di supabase/tests.",
             "status": "pending",
@@ -1560,7 +1569,7 @@
         "subtasks": [
           {
             "id": 1,
-            "title": "Migrasi 0004_investments.sql + tipe",
+            "title": "Migrasi 0005_investments.sql + tipe",
             "description": "Tiga tabel & RLS.",
             "details": "family_id + RLS; check holding.wallet_id bertipe investment; nominal ≤ MAX; tes supabase/tests.",
             "status": "pending",
@@ -1646,7 +1655,7 @@
         "subtasks": [
           {
             "id": 1,
-            "title": "Migrasi 0005_goals.sql + tipe",
+            "title": "Migrasi 0006_goals.sql + tipe",
             "description": "Tabel & RLS.",
             "details": "family_id + RLS; nominal ≤ MAX; tes supabase/tests.",
             "status": "pending",
@@ -1755,7 +1764,7 @@
         "subtasks": [
           {
             "id": 1,
-            "title": "Migrasi 0006_debts.sql + tipe",
+            "title": "Migrasi 0007_debts.sql + tipe",
             "description": "Tabel & RLS.",
             "details": "family_id + RLS; nominal ≤ MAX; tes supabase/tests.",
             "status": "pending",
@@ -1816,7 +1825,7 @@
         "subtasks": [
           {
             "id": 1,
-            "title": "Migrasi 0007_zakat.sql + tipe",
+            "title": "Migrasi 0008_zakat.sql + tipe",
             "description": "Tabel, pengaturan harga emas & RLS.",
             "details": "family_id + RLS; tes supabase/tests.",
             "status": "pending",
@@ -1960,9 +1969,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-15T17:25:17.188Z",
+      "lastModified": "2026-12-16T00:41:00.151Z",
       "taskCount": 22,
-      "completedCount": 5,
+      "completedCount": 6,
       "tags": [
         "master"
       ]

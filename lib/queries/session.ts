@@ -12,6 +12,8 @@ export type Family = Tables<"families">;
 export type Session = {
   userId: string;
   email: string | null;
+  /** Nama dari pendaftaran (user_metadata.full_name), untuk default nama tampilan. */
+  fullName: string | null;
   /** null = sudah login tapi belum punya keluarga (atau sudah dihapus dari keluarga). */
   member: Member | null;
   family: Family | null;
@@ -29,6 +31,8 @@ export const getSession = cache(async (): Promise<Session | null> => {
 
   const userId = claims.sub;
   const email = typeof claims.email === "string" ? claims.email : null;
+  const metadata = claims.user_metadata as Record<string, unknown> | undefined;
+  const fullName = typeof metadata?.full_name === "string" ? metadata.full_name : null;
 
   const { data: member } = await supabase
     .from("members")
@@ -36,10 +40,10 @@ export const getSession = cache(async (): Promise<Session | null> => {
     .eq("user_id", userId)
     .maybeSingle();
 
-  if (!member) return { userId, email, member: null, family: null };
+  if (!member) return { userId, email, fullName, member: null, family: null };
 
   const { family, ...memberRow } = member;
-  return { userId, email, member: memberRow, family: family ?? null };
+  return { userId, email, fullName, member: memberRow, family: family ?? null };
 });
 
 export type MemberSession = Session & { member: Member; family: Family };
