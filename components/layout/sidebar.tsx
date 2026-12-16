@@ -44,8 +44,8 @@ function setClosed(value: boolean) {
 export function Sidebar({ familyName }: { familyName: string }) {
   const closed = useSyncExternalStore(subscribe, readClosed, () => false);
   return (
-    <aside className={cn("sticky top-0 hidden h-dvh w-20 shrink-0 flex-col overflow-y-auto border-r border-light-outline-variant bg-light-surface-container-lowest md:flex", !closed && "lg:w-64")}>
-      <div className={cn("flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xl", !closed && "lg:justify-start")}>
+    <aside className={cn("sticky top-0 hidden h-dvh w-20 shrink-0 flex-col border-r border-light-outline-variant bg-light-surface-container-lowest md:flex", !closed && "lg:w-64")}>
+      <div className={cn("flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xl shrink-0", !closed && "lg:justify-start")}>
         <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-brand-teal text-light-on-primary">
           <Icon name="account_balance_wallet" className="text-headline-md" />
         </span>
@@ -57,7 +57,14 @@ export function Sidebar({ familyName }: { familyName: string }) {
       </div>
       {closed && <ToggleButton closed />}
 
-      <nav aria-label="Menu utama" className="flex flex-1 flex-col gap-gutter-xs px-gutter-md pb-gutter-xl">
+      {/* Hanya daftar menu yang bergulir; logo dan tombol tutup tetap di atas. */}
+      <nav
+        aria-label="Menu utama"
+        className={cn(
+          "flex min-h-0 flex-1 flex-col gap-gutter-xs overflow-y-auto px-gutter-md pb-gutter-xl [scrollbar-width:none]",
+          !closed && "lg:[scrollbar-width:thin]",
+        )}
+      >
         {MAIN_NAV.map((item) => (
           <SidebarLink key={item.href} item={item} closed={closed} />
         ))}
@@ -96,8 +103,8 @@ function SidebarLink({ item, closed, className }: { item: NavItem; closed: boole
           aria-label={item.label}
           classFor={(active) =>
             cn(
-              "flex min-h-11 items-center justify-center gap-gutter-md rounded-md px-gutter-md py-gutter-sm transition-colors duration-state-change ease-state-change",
-              !closed && "lg:justify-start",
+              "flex min-h-11 shrink-0 items-center justify-center gap-gutter-md rounded-md py-gutter-sm transition-colors duration-state-change ease-state-change",
+              !closed && "lg:justify-start lg:px-gutter-md",
               active
                 ? "bg-light-primary-container text-light-on-primary-container"
                 : "text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface",
