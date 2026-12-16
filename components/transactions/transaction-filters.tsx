@@ -91,7 +91,7 @@ export function FilterChips({
           <label
             key={chip.key}
             className={cn(
-              "inline-flex h-11 items-center gap-gutter-xs rounded-full border pl-gutter-md focus-within:ring-2 focus-within:ring-brand-teal",
+              "inline-flex items-center gap-gutter-xs rounded-full border pl-gutter-md focus-within:ring-2 focus-within:ring-brand-teal",
               value
                 ? "border-brand-teal bg-light-primary-container text-light-on-primary-container"
                 : "border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface",
@@ -102,7 +102,7 @@ export function FilterChips({
             <select
               value={value}
               onChange={(e) => apply({ [chip.key]: e.target.value })}
-              className="h-full max-w-40 rounded-r-full bg-transparent pr-gutter-sm font-label text-label-md focus:outline-none"
+              className="h-11 max-w-40 rounded-r-full bg-transparent pr-gutter-sm font-label text-label-md focus:outline-none"
             >
               <option value="">{chip.label}</option>
               {chip.options.map((o) => (

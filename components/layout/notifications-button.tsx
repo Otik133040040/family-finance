@@ -1,6 +1,6 @@
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
-import { iconButtonClass } from "./hide-amounts-button";
+import { iconButtonClass } from "./icon-button";
 
 /** Notifikasi dalam aplikasi; badge jumlah tagihan ≤ 3 hari mulai Tahap 2 (F11). */
 export function NotificationsButton({ count = 0, className }: { count?: number; className?: string }) {

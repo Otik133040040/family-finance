@@ -8,8 +8,7 @@ function matches(pathname: string, prefix: string) {
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
 }
 
-export function isPublicPath(pathname: string, { dev = false } = {}) {
-  if (dev && matches(pathname, "/dev")) return true;
+export function isPublicPath(pathname: string) {
   return PUBLIC_PREFIXES.some((p) => matches(pathname, p));
 }
 

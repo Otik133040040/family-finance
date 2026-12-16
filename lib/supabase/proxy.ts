@@ -50,7 +50,7 @@ export async function updateSession(request: NextRequest) {
     return redirect;
   };
 
-  if (!isLoggedIn && !isPublicPath(pathname, { dev: process.env.NODE_ENV === "development" })) {
+  if (!isLoggedIn && !isPublicPath(pathname)) {
     return redirectTo("/masuk");
   }
   if (isLoggedIn && isGuestOnlyPath(pathname)) {

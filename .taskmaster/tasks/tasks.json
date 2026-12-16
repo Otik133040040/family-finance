@@ -1431,7 +1431,7 @@
         "id": "14",
         "title": "Rapikan & rilis MVP (BUILD_PLAN Langkah 11, PRD §9 Tahap 1, §10, §11)",
         "description": "Audit kriteria penerimaan Tahap 1 dan kebutuhan non-fungsional, uji isolasi data, deploy produksi.",
-        "status": "pending",
+        "status": "in-progress",
         "priority": "high",
         "dependencies": [
           "8",
@@ -1449,60 +1449,66 @@
             "title": "Audit checklist F1–F8",
             "description": "Daftar celah lalu perbaiki.",
             "details": "Telusuri setiap butir kriteria penerimaan Tahap 1; catat yang belum terpenuhi sebagai subtask/issue; perbaiki.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 14,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T06:27:53.286Z"
           },
           {
             "id": 2,
             "title": "Audit teks, uang, tanggal",
             "description": "Konsistensi PRD §6.",
             "details": "Semua teks UI Bahasa Indonesia sentence case; semua nominal lewat formatRupiah/Money dengan tabular-nums; tanggal \"14 Des 2026\"/\"Hari ini\"/\"Kemarin\"; tidak ada hex di komponen.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 14,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T06:27:59.666Z"
           },
           {
             "id": 3,
             "title": "Aksesibilitas",
             "description": "PRD §10.",
             "details": "aria-label untuk semua tombol ikon; label semua input; fokus terlihat; target sentuh ≥ 44px; kontras AA (cek warna teal/oranye di atas putih); navigasi keyboard Dialog/Sheet.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 14,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T06:28:06.185Z"
           },
           {
             "id": 4,
             "title": "Halaman error, not-found, metadata",
             "description": "Kualitas akhir.",
             "details": "error.tsx & not-found.tsx ramah dalam Bahasa Indonesia; metadata judul \"<Halaman> — Dompet Keluarga\"; favicon & ikon dasar.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 14,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T06:28:12.629Z"
           },
           {
             "id": 5,
             "title": "Keamanan akhir",
             "description": "Verifikasi PRD §10.",
             "details": "Grep repo: tidak ada service_role/secret; semua Server Action memvalidasi zod dan mengambil family_id dari sesi; struk hanya via signed URL 1 jam; jalankan supabase/tests; uji manual 2 akun di 2 keluarga.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 14,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T06:28:19.602Z"
           },
           {
             "id": 6,
             "title": "Kinerja & browser",
             "description": "Beranda < 2 detik di 4G.",
             "details": "Uji DevTools throttling Fast 4G; periksa query N+1; uji di Chrome, Edge, Safari macOS, Safari iOS 16+ pada lebar 390/820/1440.",
-            "status": "pending",
+            "status": "in-progress",
             "dependencies": [],
             "parentTaskId": 14,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T06:28:26.113Z"
           },
           {
             "id": 7,
@@ -1522,7 +1528,7 @@
             "parentId": "undefined"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-16T06:28:26.113Z"
       },
       {
         "id": "15",
@@ -2022,7 +2028,7 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-16T06:04:30.954Z",
+      "lastModified": "2026-12-16T06:28:26.113Z",
       "taskCount": 22,
       "completedCount": 13,
       "tags": [

@@ -11,7 +11,6 @@ describe("routes", () => {
     expect(isPublicPath("/masukan")).toBe(false);
     expect(isPublicPath("/onboarding")).toBe(false);
     expect(isPublicPath("/dev/tokens")).toBe(false);
-    expect(isPublicPath("/dev/tokens", { dev: true })).toBe(true);
   });
 
   it("rute khusus tamu", () => {

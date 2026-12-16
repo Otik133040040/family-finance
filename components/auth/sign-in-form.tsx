@@ -37,7 +37,7 @@ export function SignInForm() {
       />
       <Link
         href="/lupa-password"
-        className="self-end font-label text-label-md text-light-primary hover:underline"
+        className="-my-gutter-sm inline-flex min-h-11 items-center self-end font-label text-label-md text-light-primary hover:underline"
       >
         Lupa password?
       </Link>

@@ -9,7 +9,7 @@ export function WalletStrip({ wallets }: { wallets: WalletWithBalance[] }) {
     <section aria-label="Dompet keluarga">
       <div className="mb-gutter-sm flex items-center justify-between">
         <h2 className="font-headline text-title-md text-light-on-surface">Dompet</h2>
-        <Link href="/dompet" className="inline-flex min-h-11 items-center font-label text-label-md text-light-primary">
+        <Link href="/dompet" className="inline-flex min-h-11 min-w-11 items-center justify-end font-label text-label-md text-light-primary">
           Lihat semua
         </Link>
       </div>

@@ -1,15 +1,41 @@
-# Paket PRD — Dompet Keluarga
+# Dompet Keluarga
 
-Isi paket ini disalin ke root repo `dompet-keluarga` sebelum mulai vibe-coding.
+Aplikasi pencatat keuangan keluarga: transaksi, dompet, anggaran per kategori, dan alokasi gaji.
+Satu web app responsif (HP, tablet, desktop). Spesifikasi ada di [PRD.md](PRD.md).
 
-| File | Untuk apa |
+**Stack:** Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS v4, Supabase (Auth, Postgres
+dengan RLS, Storage), Recharts, Vitest.
+
+## Menjalankan di komputer sendiri
+
+1. `npm install`
+2. Salin `.env.example` ke `.env.local`, isi `NEXT_PUBLIC_SUPABASE_URL` dan
+   `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Jangan pernah menaruh secret/service_role key di sini.
+3. `npm run dev`, lalu buka http://localhost:3000
+
+Untuk proyek Supabase baru (skema, auth, URL redirect), ikuti [docs/SETUP.md](docs/SETUP.md).
+
+## Perintah
+
+| Perintah | Kegunaan |
 |---|---|
-| `PRD.md` | Spesifikasi produk: peran, fitur per tahap + kriteria penerimaan, model data, rute, design system |
-| `AGENTS.md` | Aturan kerja AI agent (Copilot & Claude Code membacanya otomatis) |
-| `CLAUDE.md` | Penghubung untuk Claude Code (mengimpor AGENTS.md dan PRD.md) |
-| `docs/SETUP.md` | Langkah setup GitHub, Supabase, Vercel dari nol |
-| `docs/BUILD_PLAN.md` | 19 langkah pengerjaan, masing-masing dengan prompt siap tempel |
-| `supabase/migrations/0001_init.sql` | Skema database Tahap 1 + RLS + fungsi buat/gabung keluarga (sudah diuji di Postgres 16) |
-| `design/stitch/` | Desain asli Google Stitch (7 layar HP, 5 layar desktop, design system) |
+| `npm run dev` | Server pengembangan |
+| `npm run build` / `npm start` | Build dan jalankan versi produksi |
+| `npm run lint`, `npm run typecheck`, `npm test` | Pemeriksaan sebelum commit |
+| `npm run db:push` | Terapkan migrasi ke database |
+| `npm run db:types` | Perbarui `lib/database.types.ts` |
+| `npm run test:db` | Uji RLS dan integritas (selalu di-rollback) |
 
-Mulai dari `docs/SETUP.md`, lalu `docs/BUILD_PLAN.md` langkah 1.
+Perintah `db:*` dan `test:db` membaca kredensial dari `.env.db.local` (lihat `.env.db.example`).
+File itu tidak boleh di-commit.
+
+## Deploy ke Vercel
+
+Hubungkan repo ini ke proyek Vercel, set dua variabel `NEXT_PUBLIC_*` di atas, lalu tambahkan alamat
+produksi (beserta `/auth/callback`) di Supabase → Auth → URL Configuration.
+
+## Dokumen
+
+- [AGENTS.md](AGENTS.md): aturan kerja untuk AI agent
+- [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md): urutan pengerjaan
+- `design/stitch/`: desain referensi

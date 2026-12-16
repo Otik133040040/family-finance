@@ -154,7 +154,7 @@ export function WalletList({ wallets, className }: { wallets: WalletWithBalance[
     <article className={cn(card, "p-gutter-lg", className)}>
       <div className="mb-gutter-sm flex flex-wrap items-center justify-between gap-x-gutter-sm">
         <h2 className="font-headline text-title-md text-light-on-surface">Dompet Keluarga</h2>
-        <Link href="/dompet" className="font-label text-label-md text-light-primary">
+        <Link href="/dompet" className="inline-flex min-h-11 min-w-11 items-center justify-end font-label text-label-md text-light-primary">
           Lihat semua
         </Link>
       </div>
@@ -187,7 +187,7 @@ export function RecentTransactions({ items, className }: { items: TransactionIte
     <article className={cn(card, "p-gutter-md md:p-gutter-lg", className)}>
       <div className="mb-gutter-sm flex items-center justify-between">
         <h2 className="font-headline text-title-md text-light-on-surface">Transaksi Terbaru</h2>
-        <Link href="/transaksi" className="inline-flex min-h-11 items-center font-label text-label-md text-light-primary">
+        <Link href="/transaksi" className="inline-flex min-h-11 min-w-11 items-center justify-end font-label text-label-md text-light-primary">
           Semua
         </Link>
       </div>
