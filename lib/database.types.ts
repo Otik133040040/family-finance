@@ -200,6 +200,69 @@ export type Database = {
         };
         Relationships: [];
       };
+      goal_contributions: {
+        Row: {
+          amount: number;
+          contributed_on: string;
+          created_at: string;
+          family_id: string;
+          goal_id: string;
+          id: string;
+          member_id: string | null;
+          transaction_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount: number;
+          contributed_on: string;
+          created_at?: string;
+          family_id: string;
+          goal_id: string;
+          id?: string;
+          member_id?: string | null;
+          transaction_id?: string | null;
+        };
+        Update: {
+          amount?: number;
+          contributed_on?: string;
+          created_at?: string;
+          family_id?: string;
+          goal_id?: string;
+          id?: string;
+          member_id?: string | null;
+          transaction_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "goal_contributions_family_id_fkey";
+            columns: ["family_id"];
+            isOneToOne: false;
+            referencedRelation: "families";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "goal_contributions_goal_id_fkey";
+            columns: ["goal_id"];
+            isOneToOne: false;
+            referencedRelation: "savings_goals";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "goal_contributions_member_id_fkey";
+            columns: ["member_id"];
+            isOneToOne: false;
+            referencedRelation: "members";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "goal_contributions_transaction_id_fkey";
+            columns: ["transaction_id"];
+            isOneToOne: false;
+            referencedRelation: "transactions";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       investment_holdings: {
         Row: {
           asset_type: string;
@@ -422,6 +485,65 @@ export type Database = {
           },
         ];
       };
+      savings_goals: {
+        Row: {
+          completed_at: string | null;
+          created_at: string;
+          family_id: string;
+          icon: string;
+          id: string;
+          name: string;
+          target_amount: number;
+          target_date: string;
+          wallet_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          completed_at?: string | null;
+          created_at?: string;
+          family_id: string;
+          icon?: string;
+          id?: string;
+          name: string;
+          target_amount: number;
+          target_date: string;
+          wallet_id?: string | null;
+        };
+        Update: {
+          completed_at?: string | null;
+          created_at?: string;
+          family_id?: string;
+          icon?: string;
+          id?: string;
+          name?: string;
+          target_amount?: number;
+          target_date?: string;
+          wallet_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "savings_goals_family_id_fkey";
+            columns: ["family_id"];
+            isOneToOne: false;
+            referencedRelation: "families";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "savings_goals_wallet_id_fkey";
+            columns: ["wallet_id"];
+            isOneToOne: false;
+            referencedRelation: "wallet_balances";
+            referencedColumns: ["wallet_id"];
+          },
+          {
+            foreignKeyName: "savings_goals_wallet_id_fkey";
+            columns: ["wallet_id"];
+            isOneToOne: false;
+            referencedRelation: "wallets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       transactions: {
         Row: {
           amount: number;
@@ -622,6 +744,17 @@ export type Database = {
       };
     };
     Functions: {
+      add_contribution: {
+        Args: {
+          p_amount: number;
+          p_date: string;
+          p_goal_id: string;
+          p_member_id: string;
+          p_occurred_at: string;
+          p_source_wallet: string;
+        };
+        Returns: undefined;
+      };
       add_holding: {
         Args: {
           p_asset_type: string;

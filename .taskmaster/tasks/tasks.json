@@ -1717,7 +1717,7 @@
         "id": "17",
         "title": "Target tabungan (BUILD_PLAN Langkah 14, PRD F10)",
         "description": "Halaman /target: target, setoran, cincin progres, saran nabung.",
-        "status": "pending",
+        "status": "done",
         "priority": "medium",
         "dependencies": [
           "14"
@@ -1730,48 +1730,52 @@
             "title": "Migrasi 0006_goals.sql + tipe",
             "description": "Tabel & RLS.",
             "details": "family_id + RLS; nominal ≤ MAX; tes supabase/tests.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 17,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T08:47:50.397Z"
           },
           {
             "id": 2,
             "title": "lib/calc/goals.ts + tes",
             "description": "Saran nabung & persen.",
             "details": "Sesuai rumus PRD §7.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 17,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T08:47:58.720Z"
           },
           {
             "id": 3,
             "title": "Halaman /target",
             "description": "Ringkasan & kartu target.",
             "details": "Total Terkumpul + jumlah target aktif; kartu: ikon, nama, target tanggal, terkumpul / target, cincin progres persen, \"Saran nabung: RpX/bln\".",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1,
               2
             ],
             "parentTaskId": 17,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T08:48:07.007Z"
           },
           {
             "id": 4,
             "title": "Tambah target & setoran",
             "description": "Aksi pengguna.",
             "details": "Tambah/ubah target; tambah setoran (opsional membuat transfer ke dompet tabungan); tandai selesai.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               3
             ],
             "parentTaskId": 17,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T08:48:24.794Z"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-16T08:48:24.794Z"
       },
       {
         "id": "18",
@@ -2041,9 +2045,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-16T08:27:17.280Z",
+      "lastModified": "2026-12-16T08:48:24.794Z",
       "taskCount": 22,
-      "completedCount": 16,
+      "completedCount": 17,
       "tags": [
         "master"
       ]
