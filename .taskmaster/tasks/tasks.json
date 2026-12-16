@@ -1121,7 +1121,7 @@
         "id": "11",
         "title": "Beranda dashboard (BUILD_PLAN Langkah 8, PRD F6, §7)",
         "description": "Beranda: sapaan, kekayaan bersih & perubahan, ringkasan bulan, tren 12 bulan, donut kategori, insight, kartu dompet, transaksi terbaru, keadaan kosong.",
-        "status": "pending",
+        "status": "done",
         "priority": "high",
         "dependencies": [
           "10"
@@ -1134,90 +1134,97 @@
             "title": "lib/calc/dashboard.ts + tes",
             "description": "Fungsi hitung murni.",
             "details": "monthSummary (pemasukan, pengeluaran, sisa; transfer tidak dihitung); netWorthChange (nominal & %; tanpa % jika akhir bulan lalu ≤ 0); expenseShareOfIncome ('—' bila pemasukan 0); topCategories (5 teratas + \"Lainnya\"); insight (kenaikan % terbesar vs bulan lalu, selisih ≥ Rp100.000, abaikan kategori bulan lalu Rp0, hanya kenaikan).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 11,
             "testStrategy": "Tes setiap rumus dan kasus tepi §7.1.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:47:53.375Z"
           },
           {
             "id": 2,
             "title": "lib/queries/dashboard.ts",
             "description": "Agregat untuk bulan terpilih.",
             "details": "Kekayaan bersih sekarang (dompet aktif), net_worth_series 6 bulan, monthly totals 12 bulan, pengeluaran per kategori bulan ini & lalu, 5 transaksi terbaru. Paralelkan query (Promise.all). RPC tersedia (0002): net_worth_series(p_months, p_end_month) dan monthly_totals(p_months, p_end_month), bulan dalam WIB.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1
             ],
             "parentTaskId": 11,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:48:06.037Z"
           },
           {
             "id": 3,
             "title": "Komponen grafik",
             "description": "components/charts (client).",
             "details": "Sparkline kekayaan 6 bulan (HP), TrendChart pemasukan vs pengeluaran 12 bulan (desktop), DonutChart dengan total di tengah. Hormati useHideAmounts (label sumbu, tooltip, total).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 11,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:48:19.150Z"
           },
           {
             "id": 4,
             "title": "Kartu Kekayaan Bersih & sapaan",
             "description": "Header Beranda.",
             "details": "\"Halo, {nama}\" + nama keluarga; total kekayaan, \"+Rp6.450.000\" & \"+4,5%\" bulan ini (warna sesuai tanda), sparkline di HP; tombol mata di HP.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               2,
               3
             ],
             "parentTaskId": 11,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:48:33.098Z"
           },
           {
             "id": 5,
             "title": "Ringkasan bulan",
             "description": "Pemasukan, Pengeluaran, Sisa.",
             "details": "Desktop: pengeluaran dengan \"% dari pemasukan\". Sisa negatif merah dengan tanda -.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               2
             ],
             "parentTaskId": 11,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:48:45.930Z"
           },
           {
             "id": 6,
             "title": "Tren, donut, insight",
             "description": "Kartu analitik.",
             "details": "Tren 12 bulan (desktop), donut \"Pengeluaran Kategori\", kartu insight (\"Pengeluaran makan naik 30% dari bulan lalu\") disembunyikan jika tidak ada.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               2,
               3
             ],
             "parentTaskId": 11,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:48:57.952Z"
           },
           {
             "id": 7,
             "title": "Kartu dompet dan Transaksi Terbaru",
             "description": "Integrasi komponen.",
             "details": "WalletCards (task 8) + 5 transaksi terakhir dengan format baris yang sama seperti /transaksi dan tautan \"Semua\".",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               2
             ],
             "parentTaskId": 11,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:49:10.312Z"
           },
           {
             "id": 8,
             "title": "Keadaan kosong & loading",
             "description": "Keluarga baru dan skeleton.",
             "details": "Tanpa transaksi: ajakan \"Catat transaksi pertama\" dengan tombol ke /transaksi/baru. loading.tsx dengan Skeleton sesuai tata letak.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               4,
               5,
@@ -1225,10 +1232,11 @@
               7
             ],
             "parentTaskId": 11,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T05:49:23.698Z"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-16T05:49:23.698Z"
       },
       {
         "id": "12",
@@ -2001,9 +2009,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-16T05:34:42.321Z",
+      "lastModified": "2026-12-16T05:49:23.699Z",
       "taskCount": 22,
-      "completedCount": 10,
+      "completedCount": 11,
       "tags": [
         "master"
       ]

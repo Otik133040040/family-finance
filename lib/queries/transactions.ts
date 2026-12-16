@@ -156,3 +156,15 @@ export async function getFilterOptions() {
     })),
   };
 }
+
+/** 5 transaksi terakhir sebelum `before` (Beranda). */
+export async function recentTransactions(before: Date, limit = 5): Promise<TransactionItem[]> {
+  const { query } = await baseSelect();
+  const { data, error } = await query
+    .lt("occurred_at", before.toISOString())
+    .order("occurred_at", { ascending: false })
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  if (error) throw new Error("Gagal memuat transaksi terbaru");
+  return data.map(toItem);
+}

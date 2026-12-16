@@ -2,30 +2,19 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useSyncExternalStore } from "react";
 
 import { Icon } from "@/components/ui/icon";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import type { TransactionFormData } from "@/lib/queries/transaction-form";
+import { DESKTOP_QUERY, useMediaQuery } from "@/lib/use-media-query";
 import { TransactionDetailView, type Detail } from "./transaction-detail";
-
-const DESKTOP = "(min-width: 1024px)";
-const subscribe = (callback: () => void) => {
-  const media = window.matchMedia(DESKTOP);
-  media.addEventListener("change", callback);
-  return () => media.removeEventListener("change", callback);
-};
 
 /** Detail dari ?id=: panel kanan di desktop, bottom sheet di HP & tablet. */
 export function DetailPanel({ detail, formData }: { detail: Detail | null; formData: TransactionFormData | null }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const isDesktop = useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(DESKTOP).matches,
-    () => true,
-  );
+  const isDesktop = useMediaQuery(DESKTOP_QUERY, true);
 
   const closeHref = () => {
     const params = new URLSearchParams(searchParams);

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 
-import { HideAmountsProvider } from "@/components/money/hide-amounts";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { MonthKey } from "@/lib/dates";
@@ -23,7 +22,6 @@ export function AppShell({
   children: ReactNode;
 }) {
   return (
-    <HideAmountsProvider>
       <TooltipProvider>
         <div className="flex min-h-dvh w-full bg-light-background">
           <Sidebar familyName={familyName} />
@@ -38,6 +36,5 @@ export function AppShell({
           <Toaster theme="light" position="top-center" />
         </div>
       </TooltipProvider>
-    </HideAmountsProvider>
   );
 }
