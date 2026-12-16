@@ -11,7 +11,7 @@ import type { WalletWithBalance } from "@/lib/wallets";
  */
 export const getWallets = cache(async (): Promise<WalletWithBalance[]> => {
   const supabase = await createClient();
-  const [wallets, balances, investments] = await Promise.all([
+  const [wallets, balances, investments, debts] = await Promise.all([
     supabase
       .from("wallets")
       .select("id, name, type, opening_balance, is_archived")
@@ -19,13 +19,16 @@ export const getWallets = cache(async (): Promise<WalletWithBalance[]> => {
       .order("created_at"),
     supabase.from("wallet_balances").select("wallet_id, balance"),
     supabase.from("investment_wallets").select("wallet_id, cash_change, value"),
+    supabase.from("debt_wallets").select("wallet_id, cash_change"),
   ]);
-  if (wallets.error || balances.error || investments.error) throw new Error("Gagal memuat dompet");
+  if (wallets.error || balances.error || investments.error || debts.error) throw new Error("Gagal memuat dompet");
 
   const byId = new Map(balances.data.map((b) => [b.wallet_id, b.balance ?? 0]));
   const invested = new Map(investments.data.map((i) => [i.wallet_id, i]));
+  const lent = new Map(debts.data.map((d) => [d.wallet_id, d.cash_change ?? 0]));
   return wallets.data.map((w) => {
-    const recorded = byId.get(w.id) ?? w.opening_balance;
+    // Saldo dari transaksi + pinjaman/pelunasan yang lewat dompet ini.
+    const recorded = (byId.get(w.id) ?? w.opening_balance) + (lent.get(w.id) ?? 0);
     const trades = invested.get(w.id);
     const investment =
       w.type === "investment"

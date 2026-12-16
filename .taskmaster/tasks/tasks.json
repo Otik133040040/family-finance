@@ -1833,7 +1833,7 @@
         "id": "19",
         "title": "Utang & piutang (BUILD_PLAN Langkah 16, PRD F13)",
         "description": "Catat utang/piutang, cicilan, sisa, jatuh tempo; masuk ke kekayaan bersih.",
-        "status": "pending",
+        "status": "done",
         "priority": "low",
         "dependencies": [
           "14"
@@ -1846,48 +1846,52 @@
             "title": "Migrasi 0007_debts.sql + tipe",
             "description": "Tabel & RLS.",
             "details": "family_id + RLS; nominal ≤ MAX; tes supabase/tests.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 19,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T09:11:25.315Z"
           },
           {
             "id": 2,
             "title": "lib/calc/debts.ts + tes",
             "description": "Sisa & status.",
             "details": "Sisa = pokok − total pembayaran; status lunas otomatis.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 19,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T09:11:31.748Z"
           },
           {
             "id": 3,
             "title": "Halaman /utang",
             "description": "Tab Utang / Piutang.",
             "details": "Daftar dengan sisa, jatuh tempo, progres; tambah/ubah; catat cicilan (opsional membuat transaksi).",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               1,
               2
             ],
             "parentTaskId": 19,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T09:11:38.041Z"
           },
           {
             "id": 4,
             "title": "Integrasi kekayaan bersih",
             "description": "Perbarui kalkulasi & RPC.",
             "details": "Beranda dan net_worth_series memperhitungkan sisa utang/piutang.",
-            "status": "pending",
+            "status": "done",
             "dependencies": [
               2
             ],
             "parentTaskId": 19,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-16T09:11:47.383Z"
           }
         ],
-        "updatedAt": "2026-12-15T15:08:24.463Z"
+        "updatedAt": "2026-12-16T09:11:47.383Z"
       },
       {
         "id": "20",
@@ -2048,9 +2052,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-16T08:55:24.840Z",
+      "lastModified": "2026-12-16T09:11:47.384Z",
       "taskCount": 22,
-      "completedCount": 18,
+      "completedCount": 19,
       "tags": [
         "master"
       ]

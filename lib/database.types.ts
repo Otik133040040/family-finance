@@ -175,6 +175,138 @@ export type Database = {
           },
         ];
       };
+      debt_payments: {
+        Row: {
+          amount: number;
+          created_at: string;
+          debt_id: string;
+          family_id: string;
+          id: string;
+          paid_on: string;
+          transaction_id: string | null;
+          wallet_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount: number;
+          created_at?: string;
+          debt_id: string;
+          family_id: string;
+          id?: string;
+          paid_on: string;
+          transaction_id?: string | null;
+          wallet_id?: string | null;
+        };
+        Update: {
+          amount?: number;
+          created_at?: string;
+          debt_id?: string;
+          family_id?: string;
+          id?: string;
+          paid_on?: string;
+          transaction_id?: string | null;
+          wallet_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "debt_payments_debt_id_fkey";
+            columns: ["debt_id"];
+            isOneToOne: false;
+            referencedRelation: "debts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "debt_payments_family_id_fkey";
+            columns: ["family_id"];
+            isOneToOne: false;
+            referencedRelation: "families";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "debt_payments_transaction_id_fkey";
+            columns: ["transaction_id"];
+            isOneToOne: false;
+            referencedRelation: "transactions";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "debt_payments_wallet_id_fkey";
+            columns: ["wallet_id"];
+            isOneToOne: false;
+            referencedRelation: "wallet_balances";
+            referencedColumns: ["wallet_id"];
+          },
+          {
+            foreignKeyName: "debt_payments_wallet_id_fkey";
+            columns: ["wallet_id"];
+            isOneToOne: false;
+            referencedRelation: "wallets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      debts: {
+        Row: {
+          created_at: string;
+          debt_date: string;
+          direction: string;
+          due_date: string | null;
+          family_id: string;
+          id: string;
+          note: string | null;
+          party: string;
+          principal: number;
+          wallet_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          debt_date: string;
+          direction: string;
+          due_date?: string | null;
+          family_id: string;
+          id?: string;
+          note?: string | null;
+          party: string;
+          principal: number;
+          wallet_id?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          debt_date?: string;
+          direction?: string;
+          due_date?: string | null;
+          family_id?: string;
+          id?: string;
+          note?: string | null;
+          party?: string;
+          principal?: number;
+          wallet_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "debts_family_id_fkey";
+            columns: ["family_id"];
+            isOneToOne: false;
+            referencedRelation: "families";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "debts_wallet_id_fkey";
+            columns: ["wallet_id"];
+            isOneToOne: false;
+            referencedRelation: "wallet_balances";
+            referencedColumns: ["wallet_id"];
+          },
+          {
+            foreignKeyName: "debts_wallet_id_fkey";
+            columns: ["wallet_id"];
+            isOneToOne: false;
+            referencedRelation: "wallets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       families: {
         Row: {
           allocation: NonNullable<Json>;
@@ -693,6 +825,15 @@ export type Database = {
       };
     };
     Views: {
+      debt_wallets: {
+        Row: {
+          cash_change: number | null;
+          family_id: string | null;
+          wallet_id: string | null;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
       investment_wallets: {
         Row: {
           cash_change: number | null;
@@ -808,6 +949,18 @@ export type Database = {
           p_due: string;
           p_member_id: string;
           p_next: string;
+          p_occurred_at: string;
+          p_wallet_id: string;
+        };
+        Returns: undefined;
+      };
+      pay_debt: {
+        Args: {
+          p_amount: number;
+          p_category_id: string;
+          p_date: string;
+          p_debt_id: string;
+          p_member_id: string;
           p_occurred_at: string;
           p_wallet_id: string;
         };
