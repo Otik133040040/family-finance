@@ -89,8 +89,8 @@ export function PortfolioSummary({
               </p>
               {w.investment!.cash < 0 && (
                 <p className="mt-gutter-xs font-body text-body-sm text-warning">
-                  Pembelian lebih besar dari uang yang tercatat masuk ke dompet ini. Jika uangnya dari rekening bank,
-                  catat transfer dari rekening itu ke dompet ini, atau pilih rekening itu di “Sumber dana” saat membeli.
+                  Uang di dompet ini kurang <Money value={-w.investment!.cash} /> untuk pembelian yang sudah dicatat. Pindahkan
+                  uangnya dari rekening bank: Tambah Transaksi → Transfer → dari rekening ke dompet ini.
                 </p>
               )}
             </article>
