@@ -349,6 +349,7 @@ Format: **[ID] Fitur** — kriteria yang harus benar sebelum fitur dianggap sele
 - [ ] Daftar Kepemilikan Aset: nama produk, jenis, unit/lot/gram, nilai saat ini, imbal hasil % (hijau/merah).
 - [ ] Tombol Beli / Jual: mencatat trade; opsi otomatis membuat transfer dari dompet bank ke dompet investasi (atau sebaliknya).
 - [ ] "Perbarui nilai": input nilai terkini per produk; tersimpan di riwayat. Grafik "Riwayat Nilai Portofolio" 6 bulan dari riwayat itu.
+- [ ] Khusus emas berjumlah gram, "Perbarui nilai" punya pilihan "Harga emas hari ini": nilai = gram × harga beli kembali per gram dari acuan yang dipilih (Antam, UBS, atau Galeri 24; data dari Logam Mulia API pihak ketiga, hanya perkiraan). Kartu aset menulis dasar nilainya ("Harga beli kembali Antam (Aneka Logam), 17 Des 2026") atau "diisi manual".
 - [ ] Saldo dompet bertipe Investasi = kas belum diinvestasikan + nilai holding (rumus di §7). Halaman Investasi dan kartu dompet menampilkan "Nilai investasi" dan "Kas belum diinvestasikan"; kas minus memberi peringatan, tidak diblokir.
 
 **F10. Target tabungan**

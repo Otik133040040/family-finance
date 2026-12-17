@@ -406,6 +406,7 @@ export type Database = {
           name: string;
           quantity: number;
           unit_label: string;
+          value_source: string | null;
           value_updated_at: string;
           wallet_id: string;
         };
@@ -420,6 +421,7 @@ export type Database = {
           name: string;
           quantity?: number;
           unit_label?: string;
+          value_source?: string | null;
           value_updated_at?: string;
           wallet_id: string;
         };
@@ -433,6 +435,7 @@ export type Database = {
           name?: string;
           quantity?: number;
           unit_label?: string;
+          value_source?: string | null;
           value_updated_at?: string;
           wallet_id?: string;
         };
@@ -1084,7 +1087,12 @@ export type Database = {
       };
       restore_backup: { Args: { p: Json }; Returns: undefined };
       set_holding_value: {
-        Args: { p_date: string; p_holding_id: string; p_value: number };
+        Args: {
+          p_date: string;
+          p_holding_id: string;
+          p_source?: string;
+          p_value: number;
+        };
         Returns: undefined;
       };
     };

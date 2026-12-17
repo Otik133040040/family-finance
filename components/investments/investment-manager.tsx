@@ -13,7 +13,7 @@ import { deleteHolding } from "@/lib/actions/investments";
 import { ASSET_TYPE_META, formatQuantity, returnPercent } from "@/lib/calc/investments";
 import { categoryTone } from "@/lib/categories";
 import type { DateKey } from "@/lib/dates";
-import { formatPercent } from "@/lib/format";
+import { formatPercent, formatTanggal } from "@/lib/format";
 import type { Holding } from "@/lib/queries/investments";
 import { cn } from "@/lib/utils";
 import { HoldingDialog, TradeDialog, ValueDialog, type Option } from "./investment-dialogs";
@@ -116,6 +116,9 @@ export function InvestmentManager({
             </div>
           </dl>
         )}
+        <p className="font-body text-body-sm text-light-on-surface-variant">
+          Nilai per {formatTanggal(h.valueUpdatedAt)} · {h.valueSource ?? "diisi manual"}
+        </p>
       </li>
     );
   };

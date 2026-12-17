@@ -16,6 +16,9 @@ export type Holding = {
   unitLabel: string;
   costBasis: number;
   currentValue: number;
+  /** Dasar nilai bila disinkronkan (mis. "Harga beli kembali Antam…"); null = diisi manual. */
+  valueSource: string | null;
+  valueUpdatedAt: string;
 };
 
 export async function getPortfolio() {
@@ -39,6 +42,8 @@ export async function getPortfolio() {
         unitLabel: h.unit_label,
         costBasis: h.cost_basis,
         currentValue: h.current_value,
+        valueSource: h.value_source,
+        valueUpdatedAt: h.value_updated_at,
       }),
     ),
     series: series.data.map((r) => ({ month: monthKeyOf(`${r.month}T12:00:00+07:00`), value: r.value })),

@@ -8,7 +8,9 @@ import { resolveOccurredAt, todayWIB } from "@/lib/dates";
 import { dbErrorMessage, fail, fromZodError, ok, type ActionResult } from "@/lib/errors";
 import { getSession } from "@/lib/queries/session";
 import { createClient } from "@/lib/supabase/server";
-import { holdingSchema, newHoldingSchema, tradeSchema, valueSchema } from "./schemas/investment";
+import { canSyncGold, goldSourceText, goldValue } from "@/lib/calc/gold";
+import { getGoldPrices } from "@/lib/queries/gold";
+import { goldSyncSchema, holdingSchema, newHoldingSchema, tradeSchema, valueSchema } from "./schemas/investment";
 
 const NOT_SIGNED_IN = "Sesi sudah berakhir. Silakan masuk lagi";
 const NOT_FOUND = "Aset investasi tidak ditemukan";
@@ -126,4 +128,37 @@ export async function setHoldingValue(input: unknown): Promise<ActionResult> {
     p_date: parsed.data.date,
   });
   return error ? fail(dbErrorMessage(error)) : done();
+}
+
+/** Nilai emas = harga beli kembali per gram hari ini × gram. Harga diambil ulang di server, bukan dari browser. */
+export async function syncGoldValue(input: unknown): Promise<ActionResult<{ value: number }>> {
+  const parsed = goldSyncSchema.safeParse(input);
+  if (!parsed.success) return fromZodError(parsed.error);
+  const ctx = await memberContext();
+  if (!ctx) return fail(NOT_SIGNED_IN);
+
+  const { data: holding } = await ctx.supabase
+    .from("investment_holdings")
+    .select("id, asset_type, unit_label, quantity")
+    .eq("id", parsed.data.holdingId)
+    .maybeSingle();
+  if (!holding) return fail(NOT_FOUND);
+  if (!canSyncGold({ assetType: holding.asset_type, unitLabel: holding.unit_label, quantity: holding.quantity })) {
+    return fail("Sinkron harga hanya untuk emas dalam satuan gram");
+  }
+
+  const { prices } = await getGoldPrices();
+  const price = prices.find((p) => p.id === parsed.data.sourceId);
+  if (!price) return fail("Harga emas belum bisa diambil. Coba lagi nanti atau isi manual");
+
+  const value = goldValue(price, holding.quantity);
+  const { error } = await ctx.supabase.rpc("set_holding_value", {
+    p_holding_id: holding.id,
+    p_value: value,
+    p_date: todayWIB(),
+    p_source: goldSourceText(price),
+  });
+  if (error) return fail(dbErrorMessage(error));
+  revalidatePath("/", "layout");
+  return ok({ value });
 }

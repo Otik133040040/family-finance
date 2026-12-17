@@ -49,6 +49,11 @@ export const tradeSchema = z
     message: "Pilih aset",
   });
 
+export const goldSyncSchema = z.object({
+  holdingId: z.uuid(),
+  sourceId: z.enum(["antam", "ubs", "galeri24"]),
+});
+
 export const valueSchema = z.object({
   holdingId: z.uuid(),
   value: nonNegativeAmountSchema,
