@@ -253,7 +253,7 @@ export function TradeDialog({
         {isNew && (
           <>
             {identity.fields((key) => fieldError(`product.${key}`))}
-            <SelectField label="Dompet investasi" value={walletId} onChange={setWalletId} options={investmentWallets} />
+            <SelectField label="Aset disimpan di" value={walletId} onChange={setWalletId} options={investmentWallets} />
           </>
         )}
         <AmountField
@@ -269,7 +269,7 @@ export function TradeDialog({
           </p>
         )}
         <SelectField
-          label={buying ? "Sumber dana" : "Hasil jual masuk ke"}
+          label={buying ? "Uang pembelian diambil dari" : "Hasil jual masuk ke"}
           value={otherWalletId}
           onChange={setOtherWalletId}
           options={[
