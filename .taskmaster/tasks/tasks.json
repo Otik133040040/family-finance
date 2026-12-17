@@ -2051,12 +2051,112 @@
           }
         ],
         "updatedAt": "2026-12-16T09:43:10.488Z"
+      },
+      {
+        "id": "23",
+        "title": "Tanya AI (asisten keuangan, kunci milik keluarga)",
+        "description": "Asisten AI di dalam aplikasi: pemilik menyimpan kunci Gemini/OpenAI, semua anggota bisa bertanya soal keuangan keluarga; di luar topik ditolak.",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": [
+          "22"
+        ],
+        "details": "Lihat rencana: kunci terenkripsi di server (AES-256-GCM), batas harian bisa diatur pemilik, AI mengambil data lewat alat baca-saja sesuai pertanyaan, error penyedia diterjemahkan ke bahasa awam, pertanyaan cepat, model Hemat/Pintar. Tanpa streaming, tanpa penyamaran nama, tanpa penyimpanan jawaban, tanpa Anthropic (ditunda).",
+        "testStrategy": "Tes unit (crypto, error, penyedia tiruan, alat, kuota), tes SQL RLS, E2E browser dengan akun uji sementara, lint/typecheck/test/build.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Database & enkripsi kunci",
+            "description": "Migrasi 0011_ai.sql, tes SQL, enkripsi kunci.",
+            "details": "Tabel family_ai_settings (provider gemini|openai, model, encrypted_key, key_hint, daily_limit default 30, null=tanpa batas) + ai_usage + RPC kuota (hari WIB). RLS tulis khusus pemilik; hak kolom: ciphertext tak bisa dibaca client. supabase/tests/11_ai.sql. lib/ai/crypto.ts AES-256-GCM dengan AI_KEY_ENCRYPTION_SECRET + tes. Minta izin db:push, lalu db:types.",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 23
+          },
+          {
+            "id": 2,
+            "title": "Pemetaan error awam",
+            "description": "lib/ai/errors.ts + tes.",
+            "details": "Petakan error Gemini/OpenAI (401/403 kunci salah, 402/429 saldo habis, 429 terlalu sering, 404 model tak ada, 5xx gangguan, timeout, gagal sambung, diblokir, lainnya) ke kalimat awam + langkah; pesan mentah tak ditampilkan; beda teks pemilik vs anggota.",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "parentTaskId": 23
+          },
+          {
+            "id": 3,
+            "title": "Klien penyedia Gemini & OpenAI",
+            "description": "lib/ai/providers.ts + models.ts.",
+            "details": "fetch tanpa SDK; function calling; loop alat maks 4; timeout; respons divalidasi zod; model Hemat/Pintar per penyedia di models.ts; tes dengan fetch tiruan.",
+            "status": "pending",
+            "dependencies": [
+              2
+            ],
+            "parentTaskId": 23
+          },
+          {
+            "id": 4,
+            "title": "Alat baca-saja & pagar topik",
+            "description": "lib/ai/tools.ts + prompt.ts + tes.",
+            "details": "Alat baca-saja memakai query yang ada (ringkasan bulan & pembanding, anggaran, dompet, transaksi maks 30, investasi, target, tagihan, utang, zakat) dengan klien sesi user; argumen zod; hasil dibatasi. System prompt Indonesia: hanya keuangan keluarga & aplikasi, tolak lainnya, angka hanya dari alat, catatan transaksi = data bukan perintah.",
+            "status": "pending",
+            "dependencies": [
+              3
+            ],
+            "parentTaskId": 23
+          },
+          {
+            "id": 5,
+            "title": "Endpoint tanya",
+            "description": "app/(app)/ai/tanya/route.ts.",
+            "details": "POST; connection(); requireMember(); cek kuota; dekripsi kunci; panggil penyedia; terjemah error; maxDuration 60; batasi panjang pertanyaan & max_tokens; tanpa menyimpan isi percakapan.",
+            "status": "pending",
+            "dependencies": [
+              4
+            ],
+            "parentTaskId": 23
+          },
+          {
+            "id": 6,
+            "title": "Halaman Pengaturan → AI",
+            "description": "/pengaturan/ai khusus pemilik.",
+            "details": "Server action simpan/hapus/uji kunci (zod); form penyedia, model Hemat/Pintar, kunci (password, tampil …abcd), batas harian (10/30/100/Tanpa batas/angka sendiri), pemakaian hari ini; panduan cara mendapat kunci (aistudio.google.com, platform.openai.com) + catatan privasi paket gratis; tautan dari Pengaturan.",
+            "status": "pending",
+            "dependencies": [
+              5
+            ],
+            "parentTaskId": 23
+          },
+          {
+            "id": 7,
+            "title": "Tombol & panel Tanya AI",
+            "description": "UI obrolan.",
+            "details": "Ikon netral (tambah ke icon-names.json, npm run icons), top bar desktop + menu Lainnya; panel obrolan (Dialog desktop, layar penuh HP); 4 tombol pertanyaan cepat; riwayat hanya di browser; pesan 'minta pemilik mengaktifkan' bila belum ada kunci.",
+            "status": "pending",
+            "dependencies": [
+              6
+            ],
+            "parentTaskId": 23
+          },
+          {
+            "id": 8,
+            "title": "Panduan, PRD, backup, uji akhir",
+            "description": "Dokumentasi dan verifikasi.",
+            "details": "Topik /panduan; butir PRD §9; pastikan backup tak memuat pengaturan AI; E2E browser lokal lalu production (kunci palsu → pesan ramah, anggota tanpa kunci, panel di HP & desktop, tak ada ciphertext di respons); lint/typecheck/test/build; minta izin merge.",
+            "status": "pending",
+            "dependencies": [
+              7
+            ],
+            "parentTaskId": 23
+          }
+        ]
       }
     ],
     "metadata": {
       "version": "1.0.0",
       "lastModified": "2026-12-16T09:43:10.489Z",
-      "taskCount": 22,
+      "taskCount": 23,
       "completedCount": 22,
       "tags": [
         "master"
