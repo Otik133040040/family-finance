@@ -212,11 +212,16 @@ export function TradeDialog({
   const [amount, setAmount] = useState<number | null>(null);
   const [quantity, setQuantity] = useState("");
   const [date, setDate] = useState<DateKey>(today);
-  const [otherWalletId, setOtherWalletId] = useState("");
+  const [chosenOther, setOtherWalletId] = useState("");
   const { pending, error, fieldError, submit } = useSubmit(onClose);
 
   const isNew = holdingId === NEW_PRODUCT;
   const selected = holdings.find((h) => h.id === holdingId);
+  // Dompet investasi yang dipakai transaksi ini; sumber/tujuan dana bisa dompet lain mana pun (termasuk dompet investasi lain).
+  const tradeWalletId = isNew ? walletId : (selected?.walletId ?? "");
+  const tradeWalletName = investmentWallets.find((w) => w.id === tradeWalletId)?.name ?? "dompet investasi";
+  const sources = otherWallets.filter((w) => w.id !== tradeWalletId);
+  const otherWalletId = sources.some((w) => w.id === chosenOther) ? chosenOther : "";
   const unit = isNew ? identity.values.unitLabel : (selected?.unitLabel ?? "Unit");
 
   const onSubmit = (event: React.FormEvent) => {
@@ -270,9 +275,9 @@ export function TradeDialog({
           options={[
             {
               id: "",
-              name: buying ? "Kas yang sudah ada di dompet investasi" : "Tetap di dompet investasi (jadi kas)",
+              name: buying ? `Kas yang sudah ada di ${tradeWalletName}` : `Tetap di ${tradeWalletName} (jadi kas)`,
             },
-            ...otherWallets.map((w) => ({
+            ...sources.map((w) => ({
               id: w.id,
               name: buying ? `Dari ${w.name} (otomatis dicatat transfer)` : `Ke ${w.name} (otomatis dicatat transfer)`,
             })),
@@ -280,8 +285,8 @@ export function TradeDialog({
         />
         {buying && otherWalletId === "" && (
           <p className="font-body text-body-sm text-light-on-surface-variant">
-            Pembelian mengurangi kas yang sudah ada di dompet investasi. Jika kasnya kurang, atau uangnya masih di rekening
-            bank, pilih rekeningnya di atas.
+            Pembelian mengurangi kas yang sudah ada di {tradeWalletName}. Jika kasnya kurang, atau uangnya ada di dompet lain,
+            pilih dompetnya di atas.
           </p>
         )}
         <DateRow label="Tanggal" value={date} today={today} onChange={setDate} />

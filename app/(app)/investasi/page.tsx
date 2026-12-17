@@ -38,7 +38,7 @@ async function Portfolio() {
     <InvestmentManager
       holdings={holdings}
       investmentWallets={investmentWallets.map(({ id, name }) => ({ id, name }))}
-      otherWallets={active.filter((w) => !w.investment).map(({ id, name }) => ({ id, name }))}
+      otherWallets={active.map(({ id, name }) => ({ id, name }))}
       today={todayWIB()}
     >
       <PortfolioSummary holdings={holdings} series={series} wallets={investmentWallets} />
