@@ -23,27 +23,31 @@ export const DAILY_LIMIT_PRESETS = [10, 30, 100] as const;
 export const DAILY_LIMIT_MAX = 100_000;
 
 /** Versi terbesar dari nama seperti "gemini-2.5-flash" / "gpt-5-mini"; model bernama lain (preview, tts, image…) dilewati. */
-const PATTERNS: Record<AiProvider, Record<AiTier, RegExp>> = {
+const PATTERNS: Record<AiProvider, Record<AiTier, RegExp[]>> = {
+  // Model "flash" terbaru Gemini banyak berpikir dan bisa butuh puluhan detik, jadi Hemat memakai "flash-lite"
+  // (1–2 detik) dan baru turun ke "flash" bila tidak ada. Pintar memakai "flash" terbaru, lalu "pro".
   gemini: {
-    hemat: /^gemini-(\d+(?:\.\d+)?)-flash$/,
-    pintar: /^gemini-(\d+(?:\.\d+)?)-pro$/,
+    hemat: [/^gemini-(\d+(?:\.\d+)?)-flash-lite$/, /^gemini-(\d+(?:\.\d+)?)-flash$/],
+    pintar: [/^gemini-(\d+(?:\.\d+)?)-flash$/, /^gemini-(\d+(?:\.\d+)?)-pro$/],
   },
   openai: {
-    hemat: /^gpt-(\d+(?:\.\d+)?)-mini$/,
-    pintar: /^gpt-(\d+(?:\.\d+)?)$/,
+    hemat: [/^gpt-(\d+(?:\.\d+)?)-mini$/],
+    pintar: [/^gpt-(\d+(?:\.\d+)?)$/],
   },
 };
 
 /** Pilih model terbaru untuk satu tingkat dari daftar id model; null bila tidak ada yang cocok. */
 export function pickModel(provider: AiProvider, tier: AiTier, modelIds: string[]): string | null {
-  const pattern = PATTERNS[provider][tier];
-  let best: { id: string; version: number } | null = null;
-  for (const raw of modelIds) {
-    const id = raw.replace(/^models\//, "");
-    const match = pattern.exec(id);
-    if (!match) continue;
-    const version = Number(match[1]);
-    if (!best || version > best.version) best = { id, version };
+  for (const pattern of PATTERNS[provider][tier]) {
+    let best: { id: string; version: number } | null = null;
+    for (const raw of modelIds) {
+      const id = raw.replace(/^models\//, "");
+      const match = pattern.exec(id);
+      if (!match) continue;
+      const version = Number(match[1]);
+      if (!best || version > best.version) best = { id, version };
+    }
+    if (best) return best.id;
   }
-  return best?.id ?? null;
+  return null;
 }
