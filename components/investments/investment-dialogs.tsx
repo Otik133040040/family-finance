@@ -268,10 +268,16 @@ export function TradeDialog({
           value={otherWalletId}
           onChange={setOtherWalletId}
           options={[
-            { id: "", name: "Kas di dompet investasi" },
+            { id: "", name: buying ? "Kas di dompet investasi (sudah ditransfer)" : "Kas di dompet investasi" },
             ...otherWallets.map((w) => ({ id: w.id, name: `${w.name} (catat transfer)` })),
           ]}
         />
+        {buying && otherWalletId === "" && (
+          <p className="font-body text-body-sm text-light-on-surface-variant">
+            Memakai kas yang sudah ada di dompet ini. Jika uangnya masih di rekening bank, pilih rekeningnya di atas supaya
+            saldo rekening ikut berkurang.
+          </p>
+        )}
         <DateRow label="Tanggal" value={date} today={today} onChange={setDate} />
         <SubmitButton pending={pending} pendingText="Menyimpan…">
           {buying ? "Simpan pembelian" : "Simpan penjualan"}

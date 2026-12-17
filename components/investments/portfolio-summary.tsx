@@ -89,7 +89,8 @@ export function PortfolioSummary({
               </p>
               {w.investment!.cash < 0 && (
                 <p className="mt-gutter-xs font-body text-body-sm text-warning">
-                  Kas minus. Catat transfer dari rekening yang dipakai membeli.
+                  Pembelian lebih besar dari uang yang tercatat masuk ke dompet ini. Jika uangnya dari rekening bank,
+                  catat transfer dari rekening itu ke dompet ini, atau pilih rekening itu di “Sumber dana” saat membeli.
                 </p>
               )}
             </article>
