@@ -118,6 +118,11 @@ export function InvestmentManager({
         )}
         <p className="font-body text-body-sm text-light-on-surface-variant">
           Nilai per {formatTanggal(h.valueUpdatedAt)} · {h.valueSource ?? "diisi manual"}
+          {h.valueSource && (
+            <span className="block">
+              Perkiraan dari harga beli kembali, bukan harga resmi. Harga jual sebenarnya bisa berbeda di tiap toko.
+            </span>
+          )}
         </p>
       </li>
     );
