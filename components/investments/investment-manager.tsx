@@ -53,7 +53,8 @@ export function InvestmentManager({
     const meta = ASSET_TYPE_META[h.assetType];
     const percent = returnPercent(h.currentValue, h.costBasis);
     return (
-      <li key={h.id} className="flex items-center gap-gutter-sm py-gutter-sm">
+      <li key={h.id} className="flex flex-col gap-gutter-sm py-gutter-sm">
+        <div className="flex items-center gap-gutter-sm">
         <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-md", categoryTone(meta.color))}>
           <Icon name={meta.icon} className="text-title-md" />
         </span>
@@ -64,19 +65,11 @@ export function InvestmentManager({
             {h.quantity > 0 && ` · ${formatQuantity(h.quantity)} ${h.unitLabel}`}
           </span>
         </span>
-        <span className="flex flex-col items-end">
-          <Money value={h.currentValue} className="font-headline text-title-sm text-light-on-surface" />
-          {percent !== null && (
-            <span className={cn("font-label text-label-md tabular-nums", percent < 0 ? "text-expense" : "text-income")}>
-              {formatPercent(percent, { sign: true })}
-            </span>
-          )}
-        </span>
         <DropdownMenu>
           <DropdownMenuTrigger aria-label={`Menu ${h.name}`} className={iconButtonClass} disabled={pending}>
             <Icon name="more_vert" className="text-title-lg" />
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="bg-light-surface-container-lowest">
+          <DropdownMenuContent align="end" className="min-w-48 bg-light-surface-container-lowest">
             <DropdownMenuItem className="min-h-11" onSelect={() => setDialog({ type: "value", holding: h })}>
               <Icon name="refresh" /> Perbarui nilai
             </DropdownMenuItem>
@@ -96,6 +89,33 @@ export function InvestmentManager({
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
+        </div>
+        {percent !== null && (
+          // Nilai sekarang = angka yang terakhir diisi lewat "Perbarui nilai"; modal = total uang yang dipakai membeli.
+          <dl className="grid grid-cols-3 gap-gutter-sm rounded-md bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-sm">
+            <div>
+              <dt className="text-light-on-surface-variant">Nilai sekarang</dt>
+              <dd className="font-headline text-title-sm text-light-on-surface">
+                <Money value={h.currentValue} />
+              </dd>
+            </div>
+            <div>
+              <dt className="text-light-on-surface-variant">Modal</dt>
+              <dd className="font-headline text-title-sm text-light-on-surface">
+                <Money value={h.costBasis} />
+              </dd>
+            </div>
+            <div>
+              <dt className="text-light-on-surface-variant">{h.currentValue >= h.costBasis ? "Untung" : "Rugi"}</dt>
+              <dd className="font-headline text-title-sm">
+                <Money value={Math.abs(h.currentValue - h.costBasis)} sign={h.currentValue >= h.costBasis ? "income" : "expense"} />
+                <span className={cn("block font-label text-label-md", percent < 0 ? "text-expense" : "text-income")}>
+                  {formatPercent(percent, { sign: true })}
+                </span>
+              </dd>
+            </div>
+          </dl>
+        )}
       </li>
     );
   };
