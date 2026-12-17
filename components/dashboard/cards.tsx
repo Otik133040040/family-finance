@@ -99,7 +99,7 @@ export function SummaryCards({
       value: balance,
       dot: "bg-brand-teal",
       color: balance < 0 ? "text-expense" : "text-light-primary",
-      icon: "savings",
+      icon: "account_balance_wallet",
       tone: "bg-brand-teal-soft text-light-primary",
       note: balance < 0 ? "Pengeluaran melebihi pemasukan" : "Siap dialokasikan",
     },

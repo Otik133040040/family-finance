@@ -6,7 +6,7 @@ import { amountSchema } from "@/lib/money";
 export const GOAL_NAME_MAX = 60;
 
 export const GOAL_ICONS = [
-  { id: "savings", name: "Tabungan" },
+  { id: "flag", name: "Target umum" },
   { id: "school", name: "Pendidikan" },
   { id: "flight", name: "Liburan / Umrah" },
   { id: "home", name: "Rumah" },

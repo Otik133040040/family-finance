@@ -9,7 +9,7 @@ export const WALLET_TYPE_META: Record<WalletType, { label: string; icon: string;
   cash: { label: "Tunai", icon: "payments", tone: "bg-cat-health-bg text-cat-health-fg" },
   bank: { label: "Bank", icon: "account_balance", tone: "bg-transfer-container text-transfer" },
   ewallet: { label: "E-Wallet", icon: "account_balance_wallet", tone: "bg-cat-transport-bg text-cat-transport-fg" },
-  savings: { label: "Tabungan", icon: "savings", tone: "bg-cat-edu-bg text-cat-edu-fg" },
+  savings: { label: "Tabungan", icon: "account_balance_wallet", tone: "bg-cat-edu-bg text-cat-edu-fg" },
   investment: { label: "Investasi", icon: "trending_up", tone: "bg-brand-teal-soft text-light-primary" },
 };
 

@@ -29,7 +29,7 @@ export function GoalFormDialog({
   onClose: () => void;
 }) {
   const [name, setName] = useState(goal?.name ?? "");
-  const [icon, setIcon] = useState(goal?.icon ?? "savings");
+  const [icon, setIcon] = useState(goal?.icon === undefined || goal.icon === "savings" ? "flag" : goal.icon);
   const [targetAmount, setTargetAmount] = useState<number | null>(goal?.targetAmount ?? null);
   const [targetDate, setTargetDate] = useState(goal?.targetDate ?? `${Number(today.slice(0, 4)) + 1}${today.slice(4, 7)}-01`);
   const [walletId, setWalletId] = useState(targetWallets.find((w) => w.id === goal?.walletId)?.id ?? "");

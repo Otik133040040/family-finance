@@ -13,7 +13,7 @@ export const MAIN_NAV: NavItem[] = [
   { href: "/anggaran", label: "Anggaran", icon: "pie_chart", monthAware: true },
   { href: "/dompet", label: "Dompet", icon: "account_balance_wallet" },
   { href: "/investasi", label: "Investasi", icon: "trending_up" },
-  { href: "/target", label: "Target Tabungan", icon: "savings" },
+  { href: "/target", label: "Target Tabungan", icon: "flag" },
   { href: "/tagihan", label: "Tagihan", icon: "event_repeat" },
   { href: "/utang", label: "Utang & Piutang", icon: "swap_horizontal_circle" },
   { href: "/zakat", label: "Zakat & Sedekah", icon: "volunteer_activism" },

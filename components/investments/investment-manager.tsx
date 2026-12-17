@@ -157,7 +157,7 @@ export function InvestmentManager({
           <Icon name="payments" className="text-title-md" /> Jual
         </button>
         <button type="button" onClick={() => setDialog({ type: "holding", holding: null })} className={secondary}>
-          <Icon name="savings" className="text-title-md" /> Tambah aset
+          <Icon name="add" className="text-title-md" /> Tambah aset
         </button>
       </div>
 

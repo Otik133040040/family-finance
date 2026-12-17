@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Lainnya" };
 
 const SHORTCUTS = [
   { href: "/investasi", label: "Investasi", icon: "trending_up", tone: "bg-brand-teal-soft text-light-primary" },
-  { href: "/target", label: "Target Tabungan", icon: "savings", tone: "bg-cat-edu-bg text-cat-edu-fg" },
+  { href: "/target", label: "Target Tabungan", icon: "flag", tone: "bg-cat-edu-bg text-cat-edu-fg" },
 ];
 
 const MENU = [

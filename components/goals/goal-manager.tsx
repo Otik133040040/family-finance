@@ -157,7 +157,7 @@ export function GoalManager({
 
       {active.length === 0 ? (
         <div className={cn(card, "flex flex-col items-center gap-gutter-sm p-gutter-xl text-center")}>
-          <Icon name="savings" className="text-display-lg text-brand-teal" />
+          <Icon name="flag" className="text-display-lg text-brand-teal" />
           <p className="font-headline text-title-md text-light-on-surface">Belum ada target aktif</p>
           <p className="max-w-sm font-body text-body-md text-light-on-surface-variant">
             Buat target seperti dana darurat, pendidikan anak, atau liburan.

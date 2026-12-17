@@ -10,7 +10,7 @@ type IconProps = Omit<ComponentProps<"span">, "children"> & {
   label?: string;
 };
 
-/** Ikon Material Symbols Outlined. Ukuran mengikuti font-size, mis. className="text-headline-md". */
+/** Ikon Material Symbols Outlined. "savings" (celengan) dari data lama ditampilkan sebagai bendera target. Ukuran mengikuti font-size, mis. className="text-headline-md". */
 export function Icon({ name, filled = false, label, className, ...props }: IconProps) {
   return (
     <span
@@ -21,7 +21,7 @@ export function Icon({ name, filled = false, label, className, ...props }: IconP
       role={label ? "img" : undefined}
       {...props}
     >
-      {name}
+      {name === "savings" ? "flag" : name}
     </span>
   );
 }

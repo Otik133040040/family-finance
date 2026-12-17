@@ -29,7 +29,7 @@ export const CATEGORY_ICONS = [
   "storefront",
   "work",
   "trending_up",
-  "savings",
+  "diamond",
   "more_horiz",
 ] as const;
 

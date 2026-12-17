@@ -5,7 +5,7 @@ export type AssetType = (typeof ASSET_TYPES)[number];
 export const ASSET_TYPE_META: Record<AssetType, { label: string; icon: string; color: string | null; unit: string }> = {
   reksa_dana: { label: "Reksa Dana", icon: "pie_chart", color: "health", unit: "Unit" },
   saham: { label: "Saham", icon: "bar_chart", color: "transport", unit: "Lot" },
-  emas: { label: "Emas", icon: "savings", color: "food", unit: "gram" },
+  emas: { label: "Emas", icon: "diamond", color: "food", unit: "gram" },
   deposito: { label: "Deposito", icon: "account_balance", color: "edu", unit: "Bulan" },
   obligasi: { label: "Obligasi", icon: "receipt_long", color: "shopping", unit: "Unit" },
   kripto: { label: "Kripto", icon: "bolt", color: "bills", unit: "Unit" },
