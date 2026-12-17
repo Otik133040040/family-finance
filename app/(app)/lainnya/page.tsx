@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AskAiButton } from "@/components/ai/ask-ai-button";
 import { AccountCard } from "@/components/auth/account-card";
 import { MemberAvatar } from "@/components/layout/member-avatars";
 import { PageHeader } from "@/components/layout/page-header";
@@ -69,6 +70,7 @@ export default async function MorePage() {
       </section>
 
       <nav aria-label="Menu lainnya" className={cn(card, "flex flex-col divide-y divide-light-outline-variant px-gutter-md py-gutter-xs")}>
+        <AskAiButton variant="row" />
         {MENU.map((item) => (
           <Link key={item.href} href={item.href} className="flex min-h-11 items-center justify-between gap-gutter-md py-gutter-md">
             <span className="flex items-center gap-gutter-md">

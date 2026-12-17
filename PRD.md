@@ -352,6 +352,12 @@ Format: **[ID] Fitur** — kriteria yang harus benar sebelum fitur dianggap sele
 - [ ] Khusus emas berjumlah gram, "Perbarui nilai" punya pilihan "Harga emas hari ini": nilai = gram × harga beli kembali per gram dari acuan yang dipilih (Antam, UBS, atau Galeri 24; data dari Logam Mulia API pihak ketiga, hanya perkiraan). Kartu aset menulis dasar nilainya ("Harga beli kembali Antam (Aneka Logam), 17 Des 2026") atau "diisi manual".
 - [ ] Saldo dompet bertipe Investasi = kas belum diinvestasikan + nilai holding (rumus di §7). Halaman Investasi dan kartu dompet menampilkan "Nilai investasi" dan "Kas belum diinvestasikan"; kas minus memberi peringatan, tidak diblokir.
 
+**F9b. Tanya AI (di luar rencana awal)**
+- [ ] Pemilik menyimpan kunci API Google Gemini atau OpenAI di Pengaturan → Tanya AI (terenkripsi di server, tidak pernah dikirim ke browser; hanya 4 karakter terakhir yang tampil). Semua anggota bisa bertanya lewat tombol "Tanya AI".
+- [ ] AI hanya membaca data lewat alat baca-saja sesuai pertanyaan (ringkasan bulan, anggaran, dompet, transaksi, investasi, target, tagihan, utang) dan hanya menjawab soal keuangan keluarga atau cara memakai aplikasi; di luar itu menolak.
+- [ ] Batas pertanyaan per hari per keluarga (bawaan 30, dapat diatur pemilik, boleh tanpa batas). Error dari penyedia (kunci salah, saldo habis, terlalu sering, gangguan, dll.) ditampilkan dengan bahasa awam beserta langkahnya.
+- [ ] Data keuangan dikirim ke pihak ketiga (penyedia AI) hanya saat ada yang bertanya; riwayat obrolan tidak disimpan. Pengaturan AI tidak ikut backup.
+
 **F10. Target tabungan**
 - [ ] Total Terkumpul + jumlah target aktif.
 - [ ] Kartu tiap target: ikon, nama, target tanggal, terkumpul / target, persen (cincin progres), "Saran nabung: RpX/bln".

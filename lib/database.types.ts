@@ -9,6 +9,46 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      ai_usage: {
+        Row: {
+          created_at: string;
+          family_id: string;
+          id: string;
+          member_id: string | null;
+          used_on: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          family_id: string;
+          id?: string;
+          member_id?: string | null;
+          used_on?: string;
+        };
+        Update: {
+          created_at?: string;
+          family_id?: string;
+          id?: string;
+          member_id?: string | null;
+          used_on?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "ai_usage_family_id_fkey";
+            columns: ["family_id"];
+            isOneToOne: false;
+            referencedRelation: "families";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "ai_usage_member_id_fkey";
+            columns: ["member_id"];
+            isOneToOne: false;
+            referencedRelation: "members";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       bills: {
         Row: {
           amount: number;
@@ -331,6 +371,48 @@ export type Database = {
           name?: string;
         };
         Relationships: [];
+      };
+      family_ai_settings: {
+        Row: {
+          daily_limit: number | null;
+          encrypted_key: string;
+          family_id: string;
+          key_hint: string;
+          model_id: string;
+          model_tier: string;
+          provider: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          daily_limit?: number | null;
+          encrypted_key: string;
+          family_id: string;
+          key_hint: string;
+          model_id: string;
+          model_tier?: string;
+          provider: string;
+          updated_at?: string;
+        };
+        Update: {
+          daily_limit?: number | null;
+          encrypted_key?: string;
+          family_id?: string;
+          key_hint?: string;
+          model_id?: string;
+          model_tier?: string;
+          provider?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "family_ai_settings_family_id_fkey";
+            columns: ["family_id"];
+            isOneToOne: true;
+            referencedRelation: "families";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       goal_contributions: {
         Row: {
@@ -990,6 +1072,24 @@ export type Database = {
           p_wallet_id: string;
         };
         Returns: string;
+      };
+      ai_get_key: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          encrypted_key: string;
+          provider: string;
+        }[];
+      };
+      ai_take_turn: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          allowed: boolean;
+          daily_limit: number;
+          encrypted_key: string;
+          model_id: string;
+          provider: string;
+          used_today: number;
+        }[];
       };
       create_family: {
         Args: { p_display_name: string; p_family_name: string };

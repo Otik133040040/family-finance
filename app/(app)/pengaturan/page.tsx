@@ -24,6 +24,7 @@ const LINKS = [
     icon: "family_restroom",
   },
   { href: "/pengaturan/kategori", label: "Kategori", icon: "category" },
+  { href: "/pengaturan/ai", label: "Tanya AI", icon: "forum" },
 ];
 
 export default async function SettingsPage() {

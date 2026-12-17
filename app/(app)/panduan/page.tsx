@@ -83,6 +83,17 @@ const TOPICS: { title: string; icon: string; points: string[] }[] = [
       "Di Impor & Backup Anda bisa mengunduh seluruh data. Foto struk tidak ikut tersimpan di file backup.",
     ],
   },
+  {
+    title: "Tanya AI",
+    icon: "forum",
+    points: [
+      "Tombol Tanya AI (di bagian atas layar, atau di menu Lainnya di HP) membuka asisten yang menjawab pertanyaan soal keuangan keluarga Anda, misalnya “Apakah bulan ini boros?”.",
+      "Pemilik keluarga mengaktifkannya sekali di Pengaturan → Tanya AI dengan kunci AI milik sendiri (Google Gemini atau OpenAI). Halaman itu menjelaskan cara mendapatkan kuncinya.",
+      "Semua anggota keluarga bisa bertanya. Ada batas pertanyaan per hari yang bisa diatur pemilik, supaya biaya di akun penyedia terkendali.",
+      "AI hanya membaca data; ia tidak mencatat atau mengubah apa pun. Pertanyaan di luar keuangan keluarga dan cara memakai aplikasi tidak dijawab.",
+      "Data hanya dikirim ke penyedia AI saat Anda bertanya, dan hanya bagian yang dibutuhkan untuk jawabannya. Jawaban AI berupa saran umum dan bisa keliru.",
+    ],
+  },
 ];
 
 export default function GuidePage() {

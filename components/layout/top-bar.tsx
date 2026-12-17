@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
+import { AskAiButton } from "@/components/ai/ask-ai-button";
 import { Icon } from "@/components/ui/icon";
 import type { MonthKey } from "@/lib/dates";
 import type { Bill } from "@/lib/queries/bills";
@@ -68,6 +69,7 @@ export function TopBar({
       </div>
 
       <div className="flex items-center gap-gutter-md">
+        <AskAiButton variant="topbar" />
         <HideAmountsButton />
         <NotificationsButton bills={dueBills} />
         <AccountMenu members={members} name={memberName} familyName={familyName} />
