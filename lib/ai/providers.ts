@@ -11,7 +11,8 @@ export const MAX_ROUNDS = 4;
 export const MAX_OUTPUT_TOKENS = 4000;
 const TIMEOUT_MS = 50_000;
 /** Batas seluruh pertanyaan, termasuk semua putaran alat. */
-const TOTAL_TIMEOUT_MS = 48_000;
+const TOTAL_TIMEOUT_MS = 48_000;
+const RETRY_DELAY_MS = 1_500;
 const MAX_TOOL_CHARS = 12_000;
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -31,8 +32,19 @@ type Deps = { fetchImpl?: FetchLike; signal?: AbortSignal };
 const GEMINI = "https://generativelanguage.googleapis.com/v1beta";
 const OPENAI = "https://api.openai.com/v1";
 
-/** Panggil penyedia; semua kegagalan menjadi AiProviderError dengan jenis yang jelas. */
-async function call(url: string, init: RequestInit, { fetchImpl = fetch, signal }: Deps): Promise<unknown> {
+/** Panggil penyedia; gangguan sesaat (500/502/503) dicoba sekali lagi. Semua kegagalan menjadi AiProviderError. */
+async function call(url: string, init: RequestInit, deps: Deps): Promise<unknown> {
+  try {
+    return await callOnce(url, init, deps);
+  } catch (error) {
+    const transient = error instanceof AiProviderError && (error.status === 500 || error.status === 502 || error.status === 503);
+    if (!transient || deps.signal?.aborted) throw error;
+    await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+    return callOnce(url, init, deps);
+  }
+}
+
+async function callOnce(url: string, init: RequestInit, { fetchImpl = fetch, signal }: Deps): Promise<unknown> {
   let response: Response;
   try {
     response = await fetchImpl(url, { ...init, signal: signal ?? AbortSignal.timeout(TIMEOUT_MS), cache: "no-store" });

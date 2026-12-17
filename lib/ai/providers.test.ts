@@ -25,6 +25,14 @@ const openaiText = (content: string) => json({ choices: [{ finish_reason: "stop"
 const openaiCall = (name: string, args: string) =>
   json({ choices: [{ finish_reason: "tool_calls", message: { content: null, tool_calls: [{ id: "c1", type: "function", function: { name, arguments: args } }] } }] });
 
+describe("gangguan sesaat", () => {
+  it("503 sekali dicoba ulang dan berhasil", async () => {
+    const f = fake(json({}, 503), geminiText("Berhasil"));
+    expect(await askAi({ ...base, provider: "gemini", model: "m", fetchImpl: f })).toBe("Berhasil");
+    expect(f).toHaveBeenCalledTimes(2);
+  });
+});
+
 describe("Gemini", () => {
   it("menjawab langsung; kunci di header, bukan di URL", async () => {
     const f = fake(geminiText("Jawaban"));
