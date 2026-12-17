@@ -10,6 +10,8 @@ import type { AiProvider } from "./models";
 export const MAX_ROUNDS = 4;
 export const MAX_OUTPUT_TOKENS = 4000;
 const TIMEOUT_MS = 50_000;
+/** Batas seluruh pertanyaan, termasuk semua putaran alat. */
+const TOTAL_TIMEOUT_MS = 48_000;
 const MAX_TOOL_CHARS = 12_000;
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -107,7 +109,10 @@ export type AskOptions = Deps & {
 };
 
 export async function askAi(options: AskOptions): Promise<string> {
-  return options.provider === "gemini" ? askGemini(options) : askOpenAI(options);
+  // Satu batas waktu untuk seluruh pertanyaan (semua putaran alat), di bawah batas fungsi Vercel 60 detik,
+  // supaya kegagalan tampil sebagai pesan ramah dan fungsi tidak diputus paksa.
+  const withDeadline = { ...options, signal: options.signal ?? AbortSignal.timeout(TOTAL_TIMEOUT_MS) };
+  return options.provider === "gemini" ? askGemini(withDeadline) : askOpenAI(withDeadline);
 }
 
 const geminiResponse = z.object({
